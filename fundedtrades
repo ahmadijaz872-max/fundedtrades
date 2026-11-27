@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUNDEDTRADES | Trade Our Capital, Keep Up To 95% Profits</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060918;
+      --bg-card: #0d132b;
+      --bg-card-hover: #131b3d;
+      --primary: #3b82f6;
+      --accent: #00f2fe;
+      --gradient: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+      --gradient-glow: linear-gradient(135deg, rgba(79,70,229,0.25) 0%, rgba(6,182,212,0.25) 100%);
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+    body { background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
+
+    /* Background Glow Orbs */
+    .glow-orb {
+      position: fixed; width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, rgba(6,9,24,0) 70%);
+      pointer-events: none; z-index: -1;
+    }
+    .orb-1 { top: -150px; left: -100px; }
+    .orb-2 { bottom: -150px; right: -100px; background: radial-gradient(circle, rgba(6,182,212,0.12) 0%, rgba(6,9,24,0) 70%); }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(6, 9, 24, 0.85); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 5%; display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .logo-badge { background: var(--gradient); color: #fff; font-size: 0.7rem; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+    
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+    .btn {
+      padding: 10px 22px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; transition: all 0.3s ease; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: #fff; }
+    .btn-outline:hover { border-color: var(--accent); background: rgba(0, 242, 254, 0.05); }
+    .btn-primary { background: var(--gradient); color: #fff; box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(6, 182, 212, 0.45); }
+
+    /* Hero Section */
+    .hero { padding: 80px 5% 60px; text-align: center; max-width: 1100px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; color: var(--accent); margin-bottom: 24px;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 20px; }
+    .hero h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--text-muted); font-size: 1.15rem; max-width: 720px; margin: 0 auto 36px; }
+    .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 50px; }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+    }
+    .stat-item h3 { font-size: 2rem; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-item p { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
+
+    /* Section Styling */
+    section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 50px; }
+    .section-header h2 { font-size: 2.4rem; font-weight: 800; margin-bottom: 12px; }
+    .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+    /* Interactive Challenge Selector (FundedNext Style) */
+    .selector-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    .tabs-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .tab-btn {
+      padding: 12px 24px; border-radius: 12px; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); color: var(--text-muted); font-weight: 600; cursor: pointer; transition: 0.3s;
+    }
+    .tab-btn.active { background: var(--gradient); color: #fff; border-color: transparent; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4); }
+
+    .size-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+    .size-btn {
+      padding: 10px 22px; border-radius: 10px; background: #080c21;
+      border: 1px solid var(--border); color: #fff; font-weight: 700; cursor: pointer; transition: 0.25s;
+    }
+    .size-btn.active { border-color: var(--accent); background: rgba(0, 242, 254, 0.12); color: var(--accent); }
+
+    .table-wrapper { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 18px 22px; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    th { background: rgba(255,255,255,0.03); color: var(--text-muted); font-weight: 600; }
+    td:first-child { font-weight: 600; color: #e2e8f0; }
+    tr:last-child td { border-bottom: none; }
+    .highlight-val { color: var(--accent); font-weight: 700; }
+
+    .checkout-bar {
+      margin-top: 30px; padding: 24px; border-radius: 16px; background: var(--gradient-glow);
+      border: 1px solid rgba(59, 130, 246, 0.3); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+    .price-tag { font-size: 2rem; font-weight: 800; }
+    .price-tag span { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
+
+    /* Features / Rules Cards */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .feature-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-5px); border-color: rgba(0, 242, 254, 0.4); background: var(--bg-card-hover); }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 12px; background: var(--gradient-glow);
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 18px; color: var(--accent);
+    }
+    .feature-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .feature-card p { color: var(--text-muted); font-size: 0.92rem; }
+
+    /* FAQ Accordion */
+    .faq-item {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px; overflow: hidden;
+    }
+    .faq-q {
+      padding: 20px 24px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-a { padding: 0 24px 20px; color: var(--text-muted); font-size: 0.95rem; display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Trader Dashboard View (SPA Toggle) */
+    #dashboard-view { display: none; padding: 40px 5%; max-width: 1100px; margin: 0 auto; min-height: 85vh; }
+    .dash-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; margin-bottom: 24px; }
+    .cred-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+    .cred-box { background: #060918; padding: 16px; border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .copy-btn { background: rgba(59,130,246,0.2); color: var(--accent); border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+      display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px;
+    }
+    .modal-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 32px; width: 100%; max-width: 420px; }
+    .input-group { margin-bottom: 16px; }
+    .input-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
+    .input-group input {
+      width: 100%; padding: 12px 14px; border-radius: 10px; background: #060918;
+      border: 1px solid var(--border); color: #fff; font-size: 0.95rem;
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 50px 5% 30px; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 50px; }
+      .selector-box { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo" onclick="showLanding()">
+      FUNDED<span>TRADES</span> <span class="logo-badge">PRO</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#models" onclick="showLanding()">Models & Pricing</a></li>
+      <li><a href="#rules" onclick="showLanding()">Trading Rules</a></li>
+      <li><a href="#payouts" onclick="showLanding()">Payouts</a></li>
+      <li><a href="#faq" onclick="showLanding()">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="openLoginModal()">Trader Login</button>
+      <a href="#models" class="btn btn-primary" onclick="showLanding()">Start Challenge</a>
+    </div>
+  </nav>
+
+  <!-- LANDING PAGE VIEW -->
+  <div id="landing-view">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-pill">⚡ 15% Profit Share From Challenge Phase • 24-Hour Payout Guarantee</div>
+      <h1>Empowering Promising Traders With <span>Up To $300K</span> Capital</h1>
+      <p>Trade on raw spreads, zero time limits, balance-based drawdown, and keep up to 95% of your simulated profits with FUNDEDTRADES.</p>
+      <div class="hero-btns">
+        <a href="#models" class="btn btn-primary">Get Funded Now →</a>
+        <button class="btn btn-outline" onclick="openLoginModal()">Open Trader Dashboard</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item"><h3>$45M+</h3><p>Total Simulated Payouts</p></div>
+        <div class="stat-item"><h3>140+</h3><p>Countries Covered</p></div>
+        <div class="stat-item"><h3>&lt; 24 Hrs</h3><p>Avg. Payout Processing</p></div>
+        <div class="stat-item"><h3>Up to 95%</h3><p>Trader Profit Split</p></div>
+      </div>
+    </div>
+
+    <!-- MODELS & PRICING TABLE (FUNDEDNEXT STYLE) -->
+    <section id="models">
+      <div class="section-header">
+        <h2>Choose Your Funding Model</h2>
+        <p>Select your preferred evaluation model and account size. One-time refundable fee with your first payout.</p>
+      </div>
+
+      <div class="selector-box">
+        <!-- Model Tabs -->
+        <div class="tabs-row">
+          <button class="tab-btn active" onclick="selectModel('stellar2', this)">Stellar 2-Step</button>
+          <button class="tab-btn" onclick="selectModel('stellar1', this)">Stellar 1-Step</button>
+          <button class="tab-btn" onclick="selectModel('express', this)">Express Model</button>
+        </div>
+
+        <!-- Account Size Buttons -->
+        <div class="size-row">
+          <button class="size-btn" onclick="selectSize(5000, this)">$5,000</button>
+          <button class="size-btn active" onclick="selectSize(10000, this)">$10,000</button>
+          <button class="size-btn" onclick="selectSize(25000, this)">$25,000</button>
+          <button class="size-btn" onclick="selectSize(50000, this)">$50,000</button>
+          <button class="size-btn" onclick="selectSize(100000, this)">$100,000</button>
+          <button class="size-btn" onclick="selectSize(200000, this)">$200,000</button>
+        </div>
+
+        <!-- Dynamic Rules Table -->
+        <div class="table-wrapper">
+          <table id="rules-table">
+            <thead>
+              <tr>
+                <th>Trading Objective</th>
+                <th id="col-p1">Phase 1 (Challenge)</th>
+                <th id="col-p2">Phase 2 (Verification)</th>
+                <th>Funded Account</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Checkout Bar -->
+        <div class="checkout-bar">
+          <div>
+            <div style="color: var(--text-muted); font-size: 0.9rem;">Selected Plan: <strong id="selected-summary" style="color:#fff;">Stellar 2-Step — $10,000</strong></div>
+            <div class="price-tag" id="plan-price">$99 <span>/ One-Time Fee (100% Refundable)</span></div>
+          </div>
+          <button class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem;" onclick="proceedToOdooCheckout()">
+            Proceed to Checkout →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY FUNDEDTRADES (CORE RULES) -->
+    <section id="rules">
+      <div class="section-header">
+        <h2>Why Traders Choose FUNDEDTRADES</h2>
+        <p>Built by traders, for traders—with the most flexible rules in the prop trading industry.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>15% Profit Share From Phase 1</h3>
+          <p>Earn 15% of the profits you generate during your Evaluation phases once you reach the Funded stage.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚖️</div>
+          <h3>Balance-Based Drawdown</h3>
+          <p>Your daily drawdown is calculated based on your starting day balance—not trailing equity—giving your trades room to breathe.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⏳</div>
+          <h3>No Time Limits</h3>
+          <p>Trade at your own pace without pressure. Take as many days as you need to pass Phase 1 and Phase 2.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📰</div>
+          <h3>News & Weekend Holding</h3>
+          <p>Execute trades during high-impact news releases and hold positions over the weekend without restrictions.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>24-Hour Payout Promise</h3>
+          <p>Request your payout via Crypto (USDT) or Bank Transfer and receive funds within 24 hours guaranteed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>EAs & Copy Trading Allowed</h3>
+          <p>Use your own Expert Advisors (EAs), risk management bots, and trade copiers across your personal accounts.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">How fast do I receive my MT5 account after payment? <span>+</span></div>
+        <div class="faq-a">Instantly! Our automated pool system assigns your MT5 credentials within 5 seconds of payment confirmation, visible immediately inside your Trader Dashboard.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">Which trading platform and server do you use? <span>+</span></div>
+        <div class="faq-a">We provide MetaTrader 5 (MT5) accounts with raw institutional spreads and low commissions. Your exact Server Name, Login ID, and Password are displayed in your dashboard.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">How is Daily Drawdown calculated? <span>+</span></div>
+        <div class="faq-a">Daily Drawdown (5% on Stellar 2-Step) is strictly balance-based, resetting every day at 00:00 server time. Floating profits do not shrink your daily loss limit.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CLIENT TRADER DASHBOARD VIEW (CONNECTED TO GOOGLE SHEETS) -->
+  <div id="dashboard-view">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:24px;">
+      <div>
+        <h2 id="dash-welcome">Welcome back, Trader</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;">FUNDEDTRADES Client Portal • Real-Time Account Sync</p>
+      </div>
+      <button class="btn btn-outline" onclick="logoutTrader()">Logout</button>
+    </div>
+
+    <div class="dash-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Active MT5 Account Credentials</h3>
+        <span id="dash-status" style="background:rgba(16,185,129,0.15); color:var(--success); padding:5px 12px; border-radius:20px; font-size:0.8rem; font-weight:700;">ACTIVE</span>
+      </div>
+      <p style="color:var(--text-muted); font-size:0.85rem; margin-top:6px;">Open MetaTrader 5 $\rightarrow$ Search Broker $\rightarrow$ Enter these exact credentials:</p>
+
+      <div class="cred-grid">
+        <div class="cred-box">
+          <div><small style="color:var(--text-muted);">MT5 Login ID</small><div id="cred-login" style="font-weight:700; font-size:1.1rem;">--</div></div>
+          <button class="copy-btn" onclick="copyText('cred-login')">Copy</button>
+        </div>
+        <div class="cred-box">
+          <div><small style="color:var(--text-muted);">Master Password</small><div id="cred-pass" style="font-weight:700; font-size:1.1rem;">--</div></div>
+          <button class="copy-btn" onclick="copyText('cred-pass')">Copy</button>
+        </div>
+        <div class="cred-box">
+          <div><small style="color:var(--text-muted);">Broker / Server</small><div id="cred-server" style="font-weight:700; font-size:1.1rem;">--</div></div>
+          <button class="copy-btn" onclick="copyText('cred-server')">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-item"><h3 id="dash-plan">$10,000</h3><p>Account Size & Model</p></div>
+      <div class="stat-item"><h3 id="dash-balance">$10,000.00</h3><p>Current Balance</p></div>
+      <div class="stat-item"><h3 id="dash-equity">$10,000.00</h3><p>Current Equity</p></div>
+      <div class="stat-item"><h3 id="dash-dd">0.00%</h3><p>Daily Drawdown Used</p></div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:8px;">Trader Portal Login</h3>
+      <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:20px;">Enter the email address used during checkout to access your MT5 credentials.</p>
+      <div class="input-group">
+        <label>Registered Email</label>
+        <input type="email" id="login-email" placeholder="trader@example.com" />
+      </div>
+      <div style="display:flex; gap:10px; margin-top:20px;">
+        <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="fetchTraderAccount()">Access Dashboard</button>
+        <button class="btn btn-outline" onclick="closeLoginModal()">Cancel</button>
+      </div>
+      <p id="login-msg" style="color:var(--accent); font-size:0.85rem; margin-top:12px;"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>FUNDEDTRADES</strong> — Simulated Proprietary Trading Evaluation Platform.</p>
+    <p style="margin-top:8px; max-width:800px; margin-inline:auto;">Disclaimer: All accounts provided by FUNDEDTRADES are demo accounts with simulated funds in a simulated trading environment. Past performance is not indicative of future results.</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // CONFIGURATION (APNE LINKS YAHAN DALEIN)
+    // ==========================================
+    const GOOGLE_APPS_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+    
+    // Odoo Product Checkout URLs (Har size ke liye apna Odoo link yahan lagayein)
+    const ODOO_CHECKOUT_LINKS = {
+      5000: "https://your-odoo-site.com/shop/5k-challenge",
+      10000: "https://your-odoo-site.com/shop/10k-challenge",
+      25000: "https://your-odoo-site.com/shop/25k-challenge",
+      50000: "https://your-odoo-site.com/shop/50k-challenge",
+      100000: "https://your-odoo-site.com/shop/100k-challenge",
+      200000: "https://your-odoo-site.com/shop/200k-challenge"
+    };
+
+    // FundedNext Exact Pricing & Rules Matrix
+    const MODELS = {
+      stellar2: {
+        name: "Stellar 2-Step",
+        prices: { 5000: 59, 10000: 99, 25000: 199, 50000: 299, 100000: 549, 200000: 999 },
+        hasPhase2: true,
+        rows: [
+          ["Profit Target", "8%", "5%", "Unlimited"],
+          ["Maximum Daily Loss", "5%", "5%", "5%"],
+          ["Maximum Overall Loss", "10%", "10%", "10%"],
+          ["Minimum Trading Days", "5 Days", "5 Days", "None"],
+          ["Trading Period", "Unlimited", "Unlimited", "Unlimited"],
+          ["Profit Split", "15% (From P1)", "15% (From P2)", "Up to 95%"],
+          ["Leverage", "1:100", "1:100", "1:100"]
+        ]
+      },
+      stellar1: {
+        name: "Stellar 1-Step",
+        prices: { 5000: 65, 10000: 119, 25000: 229, 50000: 329, 100000: 599, 200000: 1099 },
+        hasPhase2: false,
+        rows: [
+          ["Profit Target", "10%", "-", "Unlimited"],
+          ["Maximum Daily Loss", "3%", "-", "3%"],
+          ["Maximum Overall Loss", "6%", "-", "6%"],
+          ["Minimum Trading Days", "2 Days", "-", "None"],
+          ["Trading Period", "Unlimited", "-", "Unlimited"],
+          ["Profit Split", "15% (From P1)", "-", "Up to 95%"],
+          ["Leverage", "1:30", "-", "1:30"]
+        ]
+      },
+      express: {
+        name: "Express Model",
+        prices: { 5000: 55, 10000: 95, 25000: 189, 50000: 289, 100000: 519, 200000: 949 },
+        hasPhase2: false,
+        rows: [
+          ["Profit Target", "25%", "-", "Unlimited"],
+          ["Maximum Daily Loss", "5%", "-", "5%"],
+          ["Maximum Overall Loss", "10%", "-", "10%"],
+          ["Minimum Trading Days", "10 Days", "-", "None"],
+          ["Trading Period", "Unlimited", "-", "Unlimited"],
+          ["Profit Split", "15% Monthly", "-", "Up to 95%"],
+          ["Leverage", "1:100", "-", "1:100"]
+        ]
+      }
+    };
+
+    let currentModel = "stellar2";
+    let currentSize = 10000;
+
+    function renderTable() {
+      const m = MODELS[currentModel];
+      const tbody = document.getElementById("table-body");
+      document.getElementById("col-p2").style.display = m.hasPhase2 ? "table-cell" : "none";
+
+      tbody.innerHTML = m.rows.map(r => `
+        <tr>
+          <td>${r[0]}</td>
+          <td class="highlight-val">${r[1]}</td>
+          ${m.hasPhase2 ? `<td>${r[2]}</td>` : ""}
+          <td>${r[3]}</td>
+        </tr>
+      `).join("");
+
+      const price = m.prices[currentSize];
+      document.getElementById("selected-summary").innerText = `${m.name} — $${currentSize.toLocaleString()}`;
+      document.getElementById("plan-price").innerHTML = `$${price} <span>/ One-Time Fee (100% Refundable)</span>`;
+    }
+
+    function selectModel(modelKey, btn) {
+      currentModel = modelKey;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTable();
+    }
+
+    function selectSize(size, btn) {
+      currentSize = size;
+      document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTable();
+    }
+
+    function proceedToOdooCheckout() {
+      const url = ODOO_CHECKOUT_LINKS[currentSize];
+      if (url.includes("your-odoo-site.com")) {
+        alert(`Redirecting to Odoo Checkout for:\n${MODELS[currentModel].name} ($${currentSize.toLocaleString()}) - $${MODELS[currentModel].prices[currentSize]}\n\n(Note: Code mein ODOO_CHECKOUT_LINKS mein apna real Odoo product link lagayein)`);
+      } else {
+        window.location.href = url;
+      }
+    }
+
+    // Modal & Dashboard Logic
+    function openLoginModal() { document.getElementById("login-modal").style.display = "flex"; }
+    function closeLoginModal() { document.getElementById("login-modal").style.display = "none"; }
+
+    function showLanding() {
+      document.getElementById("landing-view").style.display = "block";
+      document.getElementById("dashboard-view").style.display = "none";
+    }
+
+    async function fetchTraderAccount() {
+      const email = document.getElementById("login-email").value.trim();
+      const msg = document.getElementById("login-msg");
+      if (!email) { msg.innerText = "Please enter your email."; return; }
+
+      msg.innerText = "Connecting to FUNDEDTRADES Server...";
+
+      // Demo Preview Mode agar abhi Google Script URL nahi lagaya
+      if (GOOGLE_APPS_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+        setTimeout(() => {
+          closeLoginModal();
+          document.getElementById("landing-view").style.display = "none";
+          document.getElementById("dashboard-view").style.display = "block";
+          document.getElementById("dash-welcome").innerText = `Welcome, ${email}`;
+          document.getElementById("cred-login").innerText = "184920145";
+          document.getElementById("cred-pass").innerText = "Funded@2026";
+          document.getElementById("cred-server").innerText = "Exness-MT5Trial8";
+          document.getElementById("dash-plan").innerText = "$10,000 Stellar";
+          document.getElementById("dash-balance").innerText = "$10,420.00";
+          document.getElementById("dash-equity").innerText = "$10,420.00";
+          document.getElementById("dash-dd").innerText = "0.00% / 5.00%";
+        }, 700);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${GOOGLE_APPS_SCRIPT_URL}?action=getAccount&email=${encodeURIComponent(email)}`);
+        const data = await res.json();
+        if (data.success) {
+          closeLoginModal();
+          document.getElementById("landing-view").style.display = "none";
+          document.getElementById("dashboard-view").style.display = "block";
+          document.getElementById("dash-welcome").innerText = `Welcome, ${data.name || email}`;
+          document.getElementById("cred-login").innerText = data.login;
+          document.getElementById("cred-pass").innerText = data.password;
+          document.getElementById("cred-server").innerText = data.server;
+          document.getElementById("dash-plan").innerText = data.plan;
+          document.getElementById("dash-balance").innerText = `$${data.balance}`;
+          document.getElementById("dash-equity").innerText = `$${data.equity}`;
+          document.getElementById("dash-dd").innerText = `${data.daily_dd}%`;
+        } else {
+          msg.innerText = "No active account found for this email.";
+        }
+      } catch (e) {
+        msg.innerText = "Connection error. Check Google Script URL.";
+      }
+    }
+
+    function logoutTrader() { showLanding(); }
+
+    function copyText(id) {
+      const txt = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(txt);
+      alert("Copied: " + txt);
+    }
+
+    // Initialize Table
+    renderTable();
+  </script>
+</body>
+</html>
