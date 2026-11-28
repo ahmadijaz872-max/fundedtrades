@@ -15,14 +15,13 @@
       --primary: #5b5ce6;
       --primary-hover: #494ad4;
       --accent: #00f2fe;
-      --gradient: linear-gradient(135deg, #5b5ce6 0%, #3b82f6 100%);
       --text-main: #ffffff;
       --text-muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.08);
       --success: #10b981;
       --danger: #ef4444;
 
-      /* Light Dashboard Theme (Matches Reference Screenshot) */
+      /* Light Dashboard Theme */
       --dash-bg: #f3f5f9;
       --dash-sidebar: #eef1f8;
       --dash-card: #ffffff;
@@ -36,11 +35,9 @@
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
     body { background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
 
-    /* Views Management (Zero Popups - Full Page Views) */
     .app-view { display: none; min-height: 100vh; }
     .app-view.active-view { display: block; }
 
-    /* Live Ticker */
     .live-ticker {
       background: linear-gradient(90deg, rgba(16,185,129,0.12), rgba(91,92,230,0.15));
       border-bottom: 1px solid rgba(16,185,129,0.25); padding: 8px 0; overflow: hidden; white-space: nowrap; font-size: 0.82rem;
@@ -50,7 +47,6 @@
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-    /* Top Nav (Landing & Full Pages) */
     .top-nav {
       position: sticky; top: 0; z-index: 100;
       background: rgba(5, 8, 20, 0.92); backdrop-filter: blur(16px);
@@ -73,7 +69,6 @@
     .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 16px rgba(91, 92, 230, 0.35); }
     .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
 
-    /* Hero */
     .hero { padding: 65px 5% 45px; text-align: center; max-width: 1150px; margin: 0 auto; }
     .hero-pill {
       display: inline-flex; align-items: center; gap: 8px;
@@ -109,7 +104,6 @@
     .section-header h2 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); font-weight: 800; margin-bottom: 10px; }
     .section-header p { color: var(--text-muted); max-width: 620px; margin: 0 auto; }
 
-    /* Models Selector */
     .selector-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 32px; }
     .tabs-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
     .tab-btn {
@@ -138,7 +132,6 @@
     .price-tag { font-size: 2rem; font-weight: 800; }
     .price-tag span { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; }
 
-    /* Rule Boxes */
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
     .feature-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 26px;
@@ -153,7 +146,6 @@
     .feature-card p { color: var(--text-muted); font-size: 0.9rem; }
     .rule-more { display: inline-block; margin-top: 12px; color: #818cf8; font-size: 0.82rem; font-weight: 700; }
 
-    /* FULL-PAGE SUB-VIEWS (RULE DETAIL, AUTH, FULL CHECKOUT) */
     .fullpage-container { max-width: 1050px; margin: 0 auto; padding: 40px 5% 80px; }
     .back-bar { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; }
     .full-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 34px; }
@@ -178,9 +170,7 @@
     .summary-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.92rem; }
     .summary-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.25rem; color: #fff; padding-top: 14px; }
 
-    /* =====================================================================
-       REFERENCE-MATCHED TRADER DASHBOARD (LIGHT SLATE & ROYAL INDIGO THEME)
-       ===================================================================== */
+    /* LIGHT DASHBOARD THEME */
     #view-dashboard { background: var(--dash-bg); color: var(--dash-text); }
 
     .fn-topbar {
@@ -202,7 +192,6 @@
 
     .fn-shell { display: grid; grid-template-columns: 245px 1fr 310px; min-height: calc(100vh - 64px); }
 
-    /* Left Menubar */
     .fn-sidebar {
       background: var(--dash-sidebar); border-right: 1px solid var(--dash-border);
       padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between;
@@ -219,7 +208,6 @@
       background: #e2e8f0; border-radius: 12px; padding: 14px; margin-top: 20px; font-size: 0.82rem; color: #1e293b;
     }
 
-    /* Center Main Content */
     .fn-main { padding: 24px 28px; }
     .fn-subtabs { display: flex; gap: 22px; border-bottom: 1px solid var(--dash-border); margin-bottom: 20px; }
     .fn-subtab {
@@ -246,7 +234,6 @@
       display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 16px;
     }
 
-    /* Account Card Inside Center Workspace */
     .acc-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--dash-border); padding-bottom: 16px; margin-bottom: 18px; }
     .acc-badge-active { background: #dcfce7; color: #15803d; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
     .acc-badge-pending { background: #fef3c7; color: #b45309; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
@@ -265,7 +252,6 @@
     .fn-bar-bg { height: 8px; background: #e2e8f0; border-radius: 8px; overflow: hidden; }
     .fn-bar-fill { height: 100%; background: var(--primary); border-radius: 8px; }
 
-    /* Right Widgets Column */
     .fn-right-col { padding: 24px 20px 24px 0; display: flex; flex-direction: column; gap: 18px; }
     .fn-promo-banner {
       background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #fff;
@@ -283,7 +269,6 @@
     }
     .fn-calc-btn:hover { border-color: var(--primary); color: var(--primary); background: #eef2ff; }
 
-    /* Dashboard Light Form Inputs */
     .fn-input {
       width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--dash-border);
       background: #f8fafc; color: #0f172a; font-size: 0.9rem; margin-top: 4px;
@@ -305,9 +290,7 @@
 </head>
 <body>
 
-  <!-- =====================================================================
-       VIEW 1: LANDING PAGE
-       ===================================================================== -->
+  <!-- VIEW 1: LANDING PAGE -->
   <div id="view-landing" class="app-view active-view">
     <div class="live-ticker">
       <div class="ticker-track">
@@ -367,7 +350,6 @@
       </div>
     </div>
 
-    <!-- MODELS & PRICING -->
     <section id="models">
       <div class="section-header">
         <h2>Choose Your Funding Model</h2>
@@ -416,7 +398,6 @@
       </div>
     </section>
 
-    <!-- CLICKABLE RULE BOXES (OPENS FULL WINDOW) -->
     <section id="rules">
       <div class="section-header">
         <h2>Trading Rules & Guidelines</h2>
@@ -479,9 +460,7 @@
     </footer>
   </div>
 
-  <!-- =====================================================================
-       VIEW 2: FULL-PAGE RULE BOOK VIEW (NO POPUP)
-       ===================================================================== -->
+  <!-- VIEW 2: FULL-PAGE RULE BOOK VIEW -->
   <div id="view-rule" class="app-view">
     <nav class="top-nav">
       <div class="logo" onclick="switchView('view-landing')">FUNDED<span>TRADES</span></div>
@@ -501,9 +480,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       VIEW 3: FULL-PAGE SIGN IN & SIGN UP VIEW (NO POPUP)
-       ===================================================================== -->
+  <!-- VIEW 3: FULL-PAGE SIGN IN & SIGN UP VIEW -->
   <div id="view-auth" class="app-view">
     <nav class="top-nav">
       <div class="logo" onclick="switchView('view-landing')">FUNDED<span>TRADES</span></div>
@@ -560,9 +537,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       VIEW 4: FULL-PAGE PLAN CHECKOUT VIEW (NO POPUP)
-       ===================================================================== -->
+  <!-- VIEW 4: FULL-PAGE PLAN CHECKOUT VIEW -->
   <div id="view-checkout" class="app-view">
     <nav class="top-nav">
       <div class="logo" onclick="switchView('view-landing')">FUNDED<span>TRADES</span></div>
@@ -575,7 +550,6 @@
       </div>
 
       <div class="checkout-grid">
-        <!-- Left Column: Billing & Payment -->
         <div class="full-card">
           <h3 style="margin-bottom:16px;">1. Trader Registration & Account Details</h3>
           <div class="input-group">
@@ -591,7 +565,7 @@
             <input type="tel" id="order-phone" placeholder="+923001234567" />
           </div>
           <div class="input-group">
-            <label>Create Dashboard Password (So you can sign in anytime)</label>
+            <label>Create Dashboard Password</label>
             <input type="password" id="order-pass" placeholder="Create password" />
           </div>
 
@@ -650,7 +624,6 @@
           <p id="order-msg" style="color:#818cf8; font-size:0.88rem; margin-top:12px;"></p>
         </div>
 
-        <!-- Right Column: Sticky Plan Summary & Coupon -->
         <div class="full-card">
           <h3 style="margin-bottom:14px;">Order Summary</h3>
           <div class="summary-line"><span>Funding Model</span><strong id="sum-model" style="color:#fff;">Stellar 2-Step</strong></div>
@@ -673,9 +646,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       VIEW 5: REFERENCE-MATCHED TRADER DASHBOARD (LIGHT FUNDEDNEXT STYLE)
-       ===================================================================== -->
+  <!-- VIEW 5: LIGHT FUNDEDNEXT-STYLE TRADER DASHBOARD -->
   <div id="view-dashboard" class="app-view">
     <div class="fn-topbar">
       <div class="fn-logo">FUNDED<span>TRADES</span></div>
@@ -687,7 +658,6 @@
     </div>
 
     <div class="fn-shell">
-      <!-- LEFT MENUBAR -->
       <aside class="fn-sidebar">
         <div>
           <div class="fn-menu-label">MENUBAR</div>
@@ -707,9 +677,7 @@
         </div>
       </aside>
 
-      <!-- CENTER MAIN AREA -->
       <main class="fn-main">
-        <!-- SECTION: ACCOUNTS -->
         <div id="fn-sec-accounts">
           <div class="fn-subtabs">
             <div class="fn-subtab active">CFDs</div>
@@ -725,7 +693,6 @@
             <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">+ New Challenge</button>
           </div>
 
-          <!-- Empty State (Shown only when user has NO active or pending account) -->
           <div id="fn-empty-accounts" class="fn-center-card fn-empty-state">
             <div class="fn-empty-icon">+</div>
             <h3 style="font-size:1.2rem; margin-bottom:6px;">You don't have any accounts yet</h3>
@@ -736,7 +703,6 @@
             </div>
           </div>
 
-          <!-- Active / Pending Account Card (Automatically shown when client buys an account) -->
           <div id="fn-account-card" class="fn-center-card" style="display:none;">
             <div class="acc-header-row">
               <div>
@@ -779,7 +745,6 @@
           </div>
         </div>
 
-        <!-- SECTION: PAYOUT -->
         <div id="fn-sec-payout" style="display:none;">
           <div class="fn-center-card">
             <h3 style="margin-bottom:6px;">Request Profit Payout</h3>
@@ -807,7 +772,6 @@
           </div>
         </div>
 
-        <!-- OTHER MENUBAR SECTIONS -->
         <div id="fn-sec-other" style="display:none;">
           <div class="fn-center-card">
             <h3 id="fn-other-title" style="margin-bottom:8px;">Section</h3>
@@ -816,7 +780,6 @@
         </div>
       </main>
 
-      <!-- RIGHT WIDGETS COLUMN (MATCHES REFERENCE SCREENSHOT) -->
       <aside class="fn-right-col">
         <div class="fn-promo-banner">
           <span style="background:rgba(255,255,255,0.14); padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700;">LIMITED OFFER</span>
@@ -856,7 +819,7 @@
   </div>
 
   <script>
-    const GOOGLE_APPS_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+    const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzs785rfiGEjGidlgmUG-jpfVYJRhKurGtkKp9fKcoZydejfcHx7sGLt0xgMQ3o88ra7w/exec";
     const OFFICIAL_WALLET_ADDRESS = "TYourOfficialTRC20WalletAddressHere";
     const INSTANT_AUTO_ASSIGN = false;
 
@@ -873,7 +836,6 @@
       window.scrollTo(0, 0);
     }
 
-    // Rule Details
     const RULE_DETAILS = {
       profit_share: {
         title: "15% Profit Share From Phase 1",
@@ -1023,7 +985,6 @@
       renderTable();
     }
 
-    // AUTH FULL PAGE
     function openAuthView(tab) {
       switchAuthTab(tab || "signin");
       switchView("view-auth");
@@ -1068,7 +1029,7 @@
         }
       } catch (e) {
         msg.style.color = "var(--danger)";
-        msg.innerText = "Paste your deployed Google Apps Script URL first.";
+        msg.innerText = "Connection error: Ensure Apps Script is deployed as Web App with 'Who has access: Anyone'.";
       }
     }
 
@@ -1099,11 +1060,10 @@
         }
       } catch (e) {
         msg.style.color = "var(--danger)";
-        msg.innerText = "Paste your deployed Google Apps Script URL first.";
+        msg.innerText = "Connection error: Ensure Apps Script is deployed as Web App with 'Who has access: Anyone'.";
       }
     }
 
-    // CHECKOUT FULL PAGE
     function updateCheckoutSummary() {
       const m = MODELS[currentModel];
       const base = m.prices[currentSize];
@@ -1195,7 +1155,6 @@
 
       const m = MODELS[currentModel];
       try {
-        // Also ensure user is registered if not signed in
         if (!currentUser) {
           await fetch(`${GOOGLE_APPS_SCRIPT_URL}?action=registerUser&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&country=Global&password=${encodeURIComponent(pass)}`);
         }
@@ -1206,7 +1165,6 @@
 
         if (data.success) {
           currentUser = { name: name, email: email, phone: phone };
-          // Automatically redirect straight into the Trader Dashboard showing their newly bought account!
           const pendingObj = {
             order_id: data.orderId,
             model: m.name,
@@ -1220,11 +1178,10 @@
         }
       } catch (e) {
         msg.style.color = "var(--danger)";
-        msg.innerText = "Paste your deployed Google Apps Script URL in code first.";
+        msg.innerText = "Connection error: Ensure Apps Script is deployed as Web App with 'Who has access: Anyone'.";
       }
     }
 
-    // RENDER LIGHT FUNDEDNEXT-STYLE DASHBOARD
     function renderTraderDashboard(user, account, pendingOrder) {
       document.getElementById("fn-user-badge").innerText = `${user.name} (${user.email})`;
 
