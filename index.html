@@ -6,346 +6,360 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FUNDEDTRADES" />
-  <title>FUNDEDTRADES | Trade Our Capital, Keep Up To 95% Profits</title>
+  <title>FUNDEDTRADES | Prop Trading & Trader Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #050814;
       --bg-card: #0c1229;
-      --bg-card-hover: #131d42;
-      --primary: #3b82f6;
+      --primary: #5b5ce6;
+      --primary-hover: #494ad4;
       --accent: #00f2fe;
-      --gradient: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
-      --gradient-glow: linear-gradient(135deg, rgba(79,70,229,0.22) 0%, rgba(6,182,212,0.22) 100%);
+      --gradient: linear-gradient(135deg, #5b5ce6 0%, #3b82f6 100%);
       --text-main: #ffffff;
       --text-muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.08);
       --success: #10b981;
       --danger: #ef4444;
+
+      /* Light Dashboard Theme (Matches Reference Screenshot) */
+      --dash-bg: #f3f5f9;
+      --dash-sidebar: #eef1f8;
+      --dash-card: #ffffff;
+      --dash-text: #111827;
+      --dash-muted: #6b7280;
+      --dash-border: #e2e8f0;
+      --dash-active-pill: #dfe3fa;
+      --dash-active-text: #4f46e5;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-    body {
-      background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; line-height: 1.6;
-      background-image:
-        radial-gradient(rgba(59, 130, 246, 0.07) 1px, transparent 1px),
-        radial-gradient(rgba(6, 182, 212, 0.05) 1px, var(--bg-dark) 1px);
-      background-size: 40px 40px;
-      background-position: 0 0, 20px 20px;
-    }
+    body { background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
 
-    .glow-orb {
-      position: fixed; width: 550px; height: 550px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(79,70,229,0.18) 0%, rgba(5,8,20,0) 70%);
-      pointer-events: none; z-index: -1; animation: floatOrb 12s ease-in-out infinite alternate;
-    }
-    .orb-1 { top: -150px; left: -120px; }
-    .orb-2 { bottom: -150px; right: -120px; background: radial-gradient(circle, rgba(6,182,212,0.16) 0%, rgba(5,8,20,0) 70%); animation-delay: -6s; }
-    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, 30px) scale(1.12); } }
-
-    .reveal { opacity: 0; transform: translateY(28px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Views Management (Zero Popups - Full Page Views) */
+    .app-view { display: none; min-height: 100vh; }
+    .app-view.active-view { display: block; }
 
     /* Live Ticker */
     .live-ticker {
-      background: linear-gradient(90deg, rgba(16,185,129,0.12), rgba(6,182,212,0.12), rgba(79,70,229,0.12));
+      background: linear-gradient(90deg, rgba(16,185,129,0.12), rgba(91,92,230,0.15));
       border-bottom: 1px solid rgba(16,185,129,0.25); padding: 8px 0; overflow: hidden; white-space: nowrap; font-size: 0.82rem;
     }
     .ticker-track { display: inline-block; animation: marquee 28s linear infinite; }
     .ticker-item { display: inline-flex; align-items: center; gap: 6px; margin: 0 24px; color: #e2e8f0; }
-    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); animation: pulseDot 1.5s infinite; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
 
-    /* Navbar */
-    nav {
-      position: sticky; top: 0; z-index: 1000;
-      background: rgba(5, 8, 20, 0.88); backdrop-filter: blur(18px);
+    /* Top Nav (Landing & Full Pages) */
+    .top-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(5, 8, 20, 0.92); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
     }
-    .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .logo span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .logo-badge { background: var(--gradient); color: #fff; font-size: 0.7rem; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+    .logo { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; cursor: pointer; color: #fff; }
+    .logo span { color: #6366f1; }
+    .logo-badge { background: var(--primary); color: #fff; font-size: 0.68rem; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
 
     .nav-links { display: flex; gap: 26px; list-style: none; }
-    .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.92rem; transition: 0.3s; }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.92rem; transition: 0.25s; cursor: pointer; }
+    .nav-links a:hover { color: #fff; }
 
-    .nav-actions { display: flex; gap: 10px; align-items: center; }
     .btn {
       padding: 10px 20px; border-radius: 10px; font-weight: 600; font-size: 0.88rem;
-      cursor: pointer; transition: all 0.3s ease; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      cursor: pointer; transition: all 0.25s ease; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
     }
-    .btn-outline { background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: #fff; }
-    .btn-outline:hover { border-color: var(--accent); background: rgba(0, 242, 254, 0.08); }
-    .btn-primary { background: var(--gradient); color: #fff; box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(6, 182, 212, 0.5); }
+    .btn-outline { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: #fff; }
+    .btn-outline:hover { border-color: #6366f1; background: rgba(99, 102, 241, 0.12); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 16px rgba(91, 92, 230, 0.35); }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
 
     /* Hero */
     .hero { padding: 65px 5% 45px; text-align: center; max-width: 1150px; margin: 0 auto; }
     .hero-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.35);
-      padding: 6px 18px; border-radius: 50px; font-size: 0.85rem; color: var(--accent); margin-bottom: 22px;
+      background: rgba(91, 92, 230, 0.15); border: 1px solid rgba(91, 92, 230, 0.4);
+      padding: 6px 18px; border-radius: 50px; font-size: 0.85rem; color: #a5b4fc; margin-bottom: 22px;
     }
-    .hero h1 { font-size: clamp(2.3rem, 5vw, 4.2rem); font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 20px; }
-    .hero h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--text-muted); font-size: 1.12rem; max-width: 720px; margin: 0 auto 32px; }
-    .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 46px; }
+    .hero h1 { font-size: clamp(2.3rem, 5vw, 4.1rem); font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 20px; }
+    .hero h1 span { color: #6366f1; }
+    .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 720px; margin: 0 auto 32px; }
+    .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 44px; }
 
-    /* Live Payout Showcase */
     .payout-showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-bottom: 28px; text-align: left; }
     .payout-card {
       background: linear-gradient(145deg, #0e1633 0%, #090e22 100%);
-      border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 22px; padding: 26px;
-      position: relative; overflow: hidden; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45); transition: 0.35s;
+      border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 20px; padding: 26px;
     }
-    .payout-card:hover { transform: translateY(-5px); border-color: var(--accent); }
     .payout-badge {
       display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700;
       padding: 4px 12px; border-radius: 20px; background: rgba(16, 185, 129, 0.15); color: var(--success); margin-bottom: 12px;
     }
-    .payout-amount {
-      font-size: clamp(2.1rem, 4vw, 2.9rem); font-weight: 800; letter-spacing: -1px;
-      background: linear-gradient(135deg, #ffffff 0%, #00f2fe 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .payout-sub { color: var(--text-muted); font-size: 0.86rem; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .payout-amount { font-size: clamp(2.1rem, 4vw, 2.8rem); font-weight: 800; color: #fff; }
+    .payout-sub { color: var(--text-muted); font-size: 0.86rem; margin-top: 6px; display: flex; justify-content: space-between; }
 
-    /* Stats */
     .stats-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
     }
-    .stat-item h3 { font-size: 1.85rem; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-item h3 { font-size: 1.8rem; font-weight: 800; color: #818cf8; }
     .stat-item p { color: var(--text-muted); font-size: 0.86rem; margin-top: 4px; }
 
-    section { padding: 70px 5%; max-width: 1200px; margin: 0 auto; }
-    .section-header { text-align: center; margin-bottom: 44px; }
+    section { padding: 65px 5%; max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 40px; }
     .section-header h2 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); font-weight: 800; margin-bottom: 10px; }
     .section-header p { color: var(--text-muted); max-width: 620px; margin: 0 auto; }
 
-    /* Selector */
-    .selector-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 32px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+    /* Models Selector */
+    .selector-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 32px; }
     .tabs-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
     .tab-btn {
       padding: 11px 22px; border-radius: 12px; background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border); color: var(--text-muted); font-weight: 600; cursor: pointer; transition: 0.3s;
+      border: 1px solid var(--border); color: var(--text-muted); font-weight: 600; cursor: pointer;
     }
-    .tab-btn.active { background: var(--gradient); color: #fff; border-color: transparent; box-shadow: 0 4px 18px rgba(79, 70, 229, 0.45); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: transparent; }
 
-    .size-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+    .size-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
     .size-btn {
       padding: 10px 20px; border-radius: 10px; background: #070b1e;
-      border: 1px solid var(--border); color: #fff; font-weight: 700; cursor: pointer; transition: 0.25s;
+      border: 1px solid var(--border); color: #fff; font-weight: 700; cursor: pointer;
     }
-    .size-btn.active { border-color: var(--accent); background: rgba(0, 242, 254, 0.14); color: var(--accent); }
+    .size-btn.active { border-color: #6366f1; background: rgba(99, 102, 241, 0.18); color: #a5b4fc; }
 
     .table-wrapper { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; text-align: left; }
     th, td { padding: 15px 20px; border-bottom: 1px solid var(--border); font-size: 0.94rem; }
     th { background: rgba(255,255,255,0.03); color: var(--text-muted); font-weight: 600; }
-    td:first-child { font-weight: 600; color: #e2e8f0; }
-    tr:last-child td { border-bottom: none; }
-    .highlight-val { color: var(--accent); font-weight: 700; }
+    .highlight-val { color: #818cf8; font-weight: 700; }
 
     .checkout-bar {
-      margin-top: 26px; padding: 22px; border-radius: 16px; background: var(--gradient-glow);
-      border: 1px solid rgba(59, 130, 246, 0.35); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+      margin-top: 24px; padding: 22px; border-radius: 16px; background: rgba(91, 92, 230, 0.12);
+      border: 1px solid rgba(91, 92, 230, 0.35); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
     }
     .price-tag { font-size: 2rem; font-weight: 800; }
     .price-tag span { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; }
 
-    /* Clickable Rule Boxes */
+    /* Rule Boxes */
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
     .feature-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 26px;
-      transition: 0.35s; cursor: pointer; position: relative;
+      transition: 0.25s; cursor: pointer;
     }
-    .feature-card:hover { transform: translateY(-6px); border-color: var(--accent); background: var(--bg-card-hover); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    .feature-card:hover { transform: translateY(-5px); border-color: #6366f1; background: #131b3a; }
     .feature-icon {
-      width: 46px; height: 46px; border-radius: 12px; background: var(--gradient-glow);
-      display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; margin-bottom: 14px; color: var(--accent);
+      width: 46px; height: 46px; border-radius: 12px; background: rgba(91, 92, 230, 0.18);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; margin-bottom: 14px; color: #a5b4fc;
     }
-    .feature-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .feature-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
     .feature-card p { color: var(--text-muted); font-size: 0.9rem; }
-    .rule-more { display: inline-block; margin-top: 12px; color: var(--accent); font-size: 0.82rem; font-weight: 700; }
+    .rule-more { display: inline-block; margin-top: 12px; color: #818cf8; font-size: 0.82rem; font-weight: 700; }
 
-    /* Countries */
-    .countries-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 34px; text-align: center; }
-    .country-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
-    .country-pill {
-      background: #070b1e; border: 1px solid var(--border); padding: 9px 16px; border-radius: 50px;
-      font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: 0.3s;
-    }
-    .country-pill:hover { border-color: var(--accent); transform: translateY(-2px); }
+    /* FULL-PAGE SUB-VIEWS (RULE DETAIL, AUTH, FULL CHECKOUT) */
+    .fullpage-container { max-width: 1050px; margin: 0 auto; padding: 40px 5% 80px; }
+    .back-bar { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; }
+    .full-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 34px; }
 
-    /* Reviews */
-    .rating-banner {
-      display: inline-flex; align-items: center; gap: 12px; background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 20px; border-radius: 50px; margin-bottom: 22px; font-size: 0.9rem; font-weight: 600;
-    }
-    .stars { color: #10b981; letter-spacing: 2px; font-size: 1.05rem; }
-    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-    .review-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .reviewer { display: flex; align-items: center; gap: 10px; }
-    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-weight: 800; }
-    .payout-tag { background: rgba(16, 185, 129, 0.15); color: var(--success); font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
-    .review-text { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 16px; font-style: italic; }
-    .review-footer { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 12px; }
-
-    /* FAQ */
-    .faq-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
-    .faq-q { padding: 18px 22px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .faq-a { padding: 0 22px 18px; color: var(--text-muted); font-size: 0.92rem; display: none; }
-    .faq-item.open .faq-a { display: block; }
-
-    /* FundedNext Style Trader Dashboard */
-    #dashboard-view { display: none; padding: 36px 5%; max-width: 1160px; margin: 0 auto; min-height: 85vh; }
-    .dash-top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 24px; }
-    .dash-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
-    .dash-tab {
-      padding: 10px 20px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border);
-      color: var(--text-muted); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: 0.25s;
-    }
-    .dash-tab.active { background: var(--gradient); color: #fff; border-color: transparent; }
-
-    .dash-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 26px; margin-bottom: 22px; }
-    .cred-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
-    .cred-box { background: #060918; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .copy-btn { background: rgba(59,130,246,0.2); color: var(--accent); border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 700; }
-
-    .progress-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 16px; }
-    .prog-box { background: #060918; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .prog-head { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 8px; font-weight: 600; }
-    .prog-bar { width: 100%; height: 9px; background: rgba(255,255,255,0.07); border-radius: 10px; overflow: hidden; }
-    .prog-fill { height: 100%; border-radius: 10px; background: var(--gradient); transition: width 0.5s ease; }
-    .prog-fill.danger { background: linear-gradient(90deg, #f59e0b, #ef4444); }
-    .prog-fill.success { background: linear-gradient(90deg, #10b981, #00f2fe); }
-
-    /* Modals */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
-      display: none; justify-content: center; align-items: center; z-index: 2000; padding: 16px; overflow-y: auto;
-    }
-    .modal-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 28px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .close-x { background: rgba(255,255,255,0.06); border: none; color: #fff; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: 700; }
-
-    .pay-method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .checkout-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; align-items: start; }
+    .pay-method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
     .pay-tab {
-      padding: 10px; border-radius: 10px; background: #060918; border: 1px solid var(--border);
-      color: var(--text-muted); font-weight: 700; font-size: 0.86rem; cursor: pointer; text-align: center;
+      padding: 12px; border-radius: 10px; background: #060918; border: 1px solid var(--border);
+      color: var(--text-muted); font-weight: 700; font-size: 0.88rem; cursor: pointer; text-align: center;
     }
-    .pay-tab.active { border-color: var(--accent); color: var(--accent); background: rgba(0,242,254,0.1); }
+    .pay-tab.active { border-color: #6366f1; color: #fff; background: rgba(91, 92, 230, 0.22); }
 
-    .coupon-row { display: flex; gap: 8px; }
-    .coupon-row input { flex: 1; }
-
-    .summary-box { background: #060918; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 16px; font-size: 0.88rem; }
-    .summary-line { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--text-muted); }
-    .summary-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.05rem; color: #fff; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 6px; }
-
-    .input-group { margin-bottom: 14px; }
-    .input-group label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 5px; }
+    .input-group { margin-bottom: 15px; }
+    .input-group label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
     .input-group input, .input-group select {
-      width: 100%; padding: 11px 14px; border-radius: 10px; background: #060918;
+      width: 100%; padding: 12px 14px; border-radius: 10px; background: #060918;
       border: 1px solid var(--border); color: #fff; font-size: 0.94rem;
     }
-    .wallet-box {
-      background: #060918; border: 1px dashed rgba(0,242,254,0.4); padding: 12px; border-radius: 10px;
-      margin-bottom: 14px; font-size: 0.84rem; word-break: break-all;
+    .coupon-row { display: flex; gap: 10px; }
+    .coupon-row input { flex: 1; }
+
+    .summary-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.92rem; }
+    .summary-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.25rem; color: #fff; padding-top: 14px; }
+
+    /* =====================================================================
+       REFERENCE-MATCHED TRADER DASHBOARD (LIGHT SLATE & ROYAL INDIGO THEME)
+       ===================================================================== */
+    #view-dashboard { background: var(--dash-bg); color: var(--dash-text); }
+
+    .fn-topbar {
+      background: #ffffff; border-bottom: 1px solid var(--dash-border);
+      padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 90;
     }
-    .rule-list { margin: 12px 0 18px 18px; color: #cbd5e1; font-size: 0.92rem; }
-    .rule-list li { margin-bottom: 8px; }
+    .fn-logo { font-size: 1.35rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+    .fn-logo span { color: var(--primary); }
+    .fn-top-actions { display: flex; align-items: center; gap: 12px; }
+    .fn-btn-primary {
+      background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 8px;
+      font-weight: 600; font-size: 0.86rem; cursor: pointer;
+    }
+    .fn-btn-primary:hover { background: var(--primary-hover); }
+    .fn-btn-soft {
+      background: #f1f5f9; color: #1e293b; border: 1px solid var(--dash-border); padding: 9px 16px;
+      border-radius: 8px; font-weight: 600; font-size: 0.86rem; cursor: pointer;
+    }
 
-    footer { border-top: 1px solid var(--border); padding: 45px 5% 30px; text-align: center; color: var(--text-muted); font-size: 0.84rem; }
+    .fn-shell { display: grid; grid-template-columns: 245px 1fr 310px; min-height: calc(100vh - 64px); }
 
+    /* Left Menubar */
+    .fn-sidebar {
+      background: var(--dash-sidebar); border-right: 1px solid var(--dash-border);
+      padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .fn-menu-label { font-size: 0.72rem; font-weight: 700; color: #64748b; letter-spacing: 0.8px; padding: 0 12px 10px; }
+    .fn-nav-item {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px;
+      color: #334155; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-bottom: 4px; transition: 0.2s;
+    }
+    .fn-nav-item:hover { background: rgba(91, 92, 230, 0.08); color: var(--primary); }
+    .fn-nav-item.active { background: var(--dash-active-pill); color: var(--dash-active-text); font-weight: 700; }
+
+    .fn-promo-box {
+      background: #e2e8f0; border-radius: 12px; padding: 14px; margin-top: 20px; font-size: 0.82rem; color: #1e293b;
+    }
+
+    /* Center Main Content */
+    .fn-main { padding: 24px 28px; }
+    .fn-subtabs { display: flex; gap: 22px; border-bottom: 1px solid var(--dash-border); margin-bottom: 20px; }
+    .fn-subtab {
+      padding: 8px 4px 12px; font-weight: 700; font-size: 0.92rem; color: var(--dash-muted);
+      cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .fn-subtab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .fn-filter-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .fn-pills { display: flex; gap: 8px; }
+    .fn-pill {
+      padding: 6px 14px; border-radius: 8px; border: 1px solid var(--dash-border); background: #fff;
+      color: #475569; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .fn-pill.active { background: var(--dash-active-pill); color: var(--dash-active-text); border-color: #c7d2fe; }
+
+    .fn-center-card {
+      background: #ffffff; border: 1px solid var(--dash-border); border-radius: 16px;
+      padding: 32px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); margin-bottom: 22px;
+    }
+    .fn-empty-state { text-align: center; padding: 40px 20px; }
+    .fn-empty-icon {
+      width: 68px; height: 68px; border-radius: 16px; background: #eef2ff; color: var(--primary);
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 16px;
+    }
+
+    /* Account Card Inside Center Workspace */
+    .acc-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--dash-border); padding-bottom: 16px; margin-bottom: 18px; }
+    .acc-badge-active { background: #dcfce7; color: #15803d; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+    .acc-badge-pending { background: #fef3c7; color: #b45309; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+
+    .fn-cred-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .fn-cred-item { background: #f8fafc; border: 1px solid var(--dash-border); border-radius: 10px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .fn-copy { background: #e0e7ff; color: var(--primary); border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+
+    .fn-metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .fn-metric-box { background: #f8fafc; border: 1px solid var(--dash-border); border-radius: 12px; padding: 14px; }
+    .fn-metric-box small { color: var(--dash-muted); font-size: 0.78rem; font-weight: 600; }
+    .fn-metric-box h4 { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
+
+    .fn-prog-wrap { margin-bottom: 14px; }
+    .fn-prog-top { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
+    .fn-bar-bg { height: 8px; background: #e2e8f0; border-radius: 8px; overflow: hidden; }
+    .fn-bar-fill { height: 100%; background: var(--primary); border-radius: 8px; }
+
+    /* Right Widgets Column */
+    .fn-right-col { padding: 24px 20px 24px 0; display: flex; flex-direction: column; gap: 18px; }
+    .fn-promo-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #fff;
+      border-radius: 16px; padding: 20px; position: relative; overflow: hidden;
+    }
+    .fn-widget-card { background: #ffffff; border: 1px solid var(--dash-border); border-radius: 16px; padding: 18px; }
+    .fn-week-strip { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 4px; font-size: 0.75rem; }
+    .fn-day { padding: 6px 2px; border-radius: 8px; color: #475569; font-weight: 600; }
+    .fn-day.today { background: var(--primary); color: #fff; }
+
+    .fn-calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .fn-calc-btn {
+      background: #f8fafc; border: 1px solid var(--dash-border); border-radius: 10px; padding: 10px 4px;
+      text-align: center; font-size: 0.74rem; font-weight: 700; color: #334155; cursor: pointer;
+    }
+    .fn-calc-btn:hover { border-color: var(--primary); color: var(--primary); background: #eef2ff; }
+
+    /* Dashboard Light Form Inputs */
+    .fn-input {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--dash-border);
+      background: #f8fafc; color: #0f172a; font-size: 0.9rem; margin-top: 4px;
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 40px 5%; text-align: center; color: var(--text-muted); font-size: 0.84rem; }
+
+    @media (max-width: 1050px) {
+      .fn-shell { grid-template-columns: 220px 1fr; }
+      .fn-right-col { display: none; }
+    }
     @media (max-width: 768px) {
       .nav-links { display: none; }
-      .hero { padding-top: 40px; }
-      .selector-box { padding: 18px; }
+      .checkout-grid { grid-template-columns: 1fr; }
+      .fn-shell { grid-template-columns: 1fr; }
+      .fn-sidebar { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
-
-  <!-- LIVE TICKER -->
-  <div class="live-ticker">
-    <div class="ticker-track">
-      <span class="ticker-item"><span class="live-dot"></span> UAE Tariq M. received <strong>$4,850</strong> USDT Payout</span>
-      <span class="ticker-item"><span class="live-dot"></span> UK Oliver W. received <strong>$9,200</strong> Bank Payout</span>
-      <span class="ticker-item"><span class="live-dot"></span> Pakistan Hamza K. received <strong>$2,410</strong> USDT Payout</span>
-      <span class="ticker-item"><span class="live-dot"></span> Germany Lukas B. received <strong>$6,750</strong> Crypto Payout</span>
-      <span class="ticker-item"><span class="live-dot"></span> Saudi Arabia Faisal A. received <strong>$11,300</strong> USDT Payout</span>
-      <span class="ticker-item"><span class="live-dot"></span> USA Daniel R. received <strong>$5,120</strong> Card Payout</span>
-      <span class="ticker-item"><span class="live-dot"></span> UAE Tariq M. received <strong>$4,850</strong> USDT Payout</span>
-      <span class="ticker-item"><span class="live-dot"></span> UK Oliver W. received <strong>$9,200</strong> Bank Payout</span>
-      <span class="ticker-item"><span class="live-dot"></span> Pakistan Hamza K. received <strong>$2,410</strong> USDT Payout</span>
-      <span class="ticker-item"><span class="live-dot"></span> Germany Lukas B. received <strong>$6,750</strong> Crypto Payout</span>
-      <span class="ticker-item"><span class="live-dot"></span> Saudi Arabia Faisal A. received <strong>$11,300</strong> USDT Payout</span>
-      <span class="ticker-item"><span class="live-dot"></span> USA Daniel R. received <strong>$5,120</strong> Card Payout</span>
+  <!-- =====================================================================
+       VIEW 1: LANDING PAGE
+       ===================================================================== -->
+  <div id="view-landing" class="app-view active-view">
+    <div class="live-ticker">
+      <div class="ticker-track">
+        <span class="ticker-item"><span class="live-dot"></span> UAE Tariq M. received <strong>$4,850</strong> USDT Payout</span>
+        <span class="ticker-item"><span class="live-dot"></span> UK Oliver W. received <strong>$9,200</strong> Bank Payout</span>
+        <span class="ticker-item"><span class="live-dot"></span> Pakistan Hamza K. received <strong>$2,410</strong> USDT Payout</span>
+        <span class="ticker-item"><span class="live-dot"></span> Germany Lukas B. received <strong>$6,750</strong> Crypto Payout</span>
+        <span class="ticker-item"><span class="live-dot"></span> Saudi Arabia Faisal A. received <strong>$11,300</strong> USDT Payout</span>
+        <span class="ticker-item"><span class="live-dot"></span> UAE Tariq M. received <strong>$4,850</strong> USDT Payout</span>
+        <span class="ticker-item"><span class="live-dot"></span> UK Oliver W. received <strong>$9,200</strong> Bank Payout</span>
+        <span class="ticker-item"><span class="live-dot"></span> Pakistan Hamza K. received <strong>$2,410</strong> USDT Payout</span>
+      </div>
     </div>
-  </div>
 
-  <!-- NAVIGATION -->
-  <nav>
-    <div class="logo" onclick="showLanding()">
-      FUNDED<span>TRADES</span> <span class="logo-badge">PRO</span>
-    </div>
-    <ul class="nav-links">
-      <li><a href="#models" onclick="showLanding()">Models & Pricing</a></li>
-      <li><a href="#rules" onclick="showLanding()">Trading Rules</a></li>
-      <li><a href="#countries" onclick="showLanding()">Countries</a></li>
-      <li><a href="#reviews" onclick="showLanding()">Reviews</a></li>
-      <li><a href="#faq" onclick="showLanding()">FAQ</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button class="btn btn-outline" onclick="openAuthModal('signin')">Sign In</button>
-      <a href="#models" class="btn btn-primary" onclick="showLanding()">Start Challenge</a>
-    </div>
-  </nav>
+    <nav class="top-nav">
+      <div class="logo" onclick="switchView('view-landing')">FUNDED<span>TRADES</span> <span class="logo-badge">PRO</span></div>
+      <ul class="nav-links">
+        <li><a href="#models">Models & Pricing</a></li>
+        <li><a href="#rules">Trading Rules</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-outline" onclick="openAuthView('signin')">Sign In</button>
+        <a href="#models" class="btn btn-primary">Start Challenge</a>
+      </div>
+    </nav>
 
-  <!-- LANDING VIEW -->
-  <div id="landing-view">
     <div class="hero">
       <div class="hero-pill">15% Profit Share From Challenge Phase / 24-Hour Payout Guarantee</div>
       <h1>Empowering Promising Traders With <span>Up To $300K</span> Capital</h1>
       <p>Trade on raw spreads, zero time limits, balance-based drawdown, and keep up to 95% of your simulated profits with FUNDEDTRADES.</p>
       <div class="hero-btns">
         <a href="#models" class="btn btn-primary">Get Funded Now</a>
-        <button class="btn btn-outline" onclick="openAuthModal('signup')">Create Trader Account</button>
+        <button class="btn btn-outline" onclick="openAuthView('signup')">Create Trader Account</button>
       </div>
 
-      <div class="payout-showcase reveal">
+      <div class="payout-showcase">
         <div class="payout-card">
           <div class="payout-badge"><span class="live-dot"></span> VERIFIED CUMULATIVE WITHDRAWALS</div>
           <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 4px;">Total Paid Out to FUNDEDTRADES Traders</div>
-          <div class="payout-amount" id="total-paid-counter">$500,000+</div>
-          <div class="payout-sub">
-            <span>100% On-Time Crypto & Card Settlements</span>
-            <span style="color: var(--accent); font-weight: 700;">Live Verified</span>
-          </div>
+          <div class="payout-amount">$500,000+</div>
+          <div class="payout-sub"><span>100% On-Time Crypto & Card Settlements</span><span style="color: #818cf8; font-weight: 700;">Live Verified</span></div>
         </div>
-
         <div class="payout-card">
-          <div class="payout-badge" style="background: rgba(0,242,254,0.14); color: var(--accent);">
-            <span class="live-dot" style="background: var(--accent);"></span> LIVE DAILY DISBURSEMENT
-          </div>
+          <div class="payout-badge"><span class="live-dot"></span> LIVE DAILY DISBURSEMENT</div>
           <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 4px;">Today's Processed Payouts (<span id="today-date-label">Live</span>)</div>
           <div class="payout-amount" id="today-payout-amount">$8,000+</div>
-          <div class="payout-sub">
-            <span>Avg. Processing Time: <strong>4 hrs 18 mins</strong></span>
-            <span style="color: var(--success); font-weight: 700;">Active Today</span>
-          </div>
+          <div class="payout-sub"><span>Avg. Processing Time: <strong>4 hrs 18 mins</strong></span><span style="color: var(--success); font-weight: 700;">Active Today</span></div>
         </div>
       </div>
 
-      <div class="stats-grid reveal">
+      <div class="stats-grid">
         <div class="stat-item"><h3>140+</h3><p>Supported Countries</p></div>
         <div class="stat-item"><h3>Under 24 Hrs</h3><p>Payout Guarantee</p></div>
         <div class="stat-item"><h3>Up to 95%</h3><p>Trader Profit Split</p></div>
@@ -354,10 +368,10 @@
     </div>
 
     <!-- MODELS & PRICING -->
-    <section id="models" class="reveal">
+    <section id="models">
       <div class="section-header">
         <h2>Choose Your Funding Model</h2>
-        <p>Select your preferred evaluation model and account size. One-time refundable fee with your first payout.</p>
+        <p>Select your preferred evaluation model and account size. Click Proceed to Checkout to open the full checkout page.</p>
       </div>
 
       <div class="selector-box">
@@ -377,11 +391,11 @@
         </div>
 
         <div class="table-wrapper">
-          <table id="rules-table">
+          <table>
             <thead>
               <tr>
                 <th>Trading Objective</th>
-                <th id="col-p1">Phase 1 (Challenge)</th>
+                <th>Phase 1 (Challenge)</th>
                 <th id="col-p2">Phase 2 (Verification)</th>
                 <th>Funded Account</th>
               </tr>
@@ -395,452 +409,451 @@
             <div style="color: var(--text-muted); font-size: 0.9rem;">Selected Plan: <strong id="selected-summary" style="color:#fff;">Stellar 2-Step / $10,000</strong></div>
             <div class="price-tag" id="plan-price">$99 <span>/ One-Time Fee (100% Refundable)</span></div>
           </div>
-          <button class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem;" onclick="openCheckoutModal()">
+          <button class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem;" onclick="openCheckoutView()">
             Proceed to Checkout
           </button>
         </div>
       </div>
     </section>
 
-    <!-- CLICKABLE TRADING RULE BOXES -->
-    <section id="rules" class="reveal">
+    <!-- CLICKABLE RULE BOXES (OPENS FULL WINDOW) -->
+    <section id="rules">
       <div class="section-header">
-        <h2>Why Traders Choose FUNDEDTRADES</h2>
-        <p>Click any rule box below to open its complete rulebook and FundedNext-style guidelines.</p>
+        <h2>Trading Rules & Guidelines</h2>
+        <p>Click any rule card below to open its full rulebook page.</p>
       </div>
       <div class="features-grid">
-        <div class="feature-card" onclick="openRuleModal('profit_share')">
+        <div class="feature-card" onclick="openRuleView('profit_share')">
           <div class="feature-icon">15%</div>
           <h3>15% Profit Share From Phase 1</h3>
-          <p>Earn 15% of the profits generated during evaluation phases once you reach the Funded account stage.</p>
-          <span class="rule-more">View Full Rule Details</span>
+          <p>Earn 15% of the profits generated during evaluation phases once you reach the Funded stage.</p>
+          <span class="rule-more">Open Full Rule Page</span>
         </div>
-
-        <div class="feature-card" onclick="openRuleModal('daily_dd')">
+        <div class="feature-card" onclick="openRuleView('daily_dd')">
           <div class="feature-icon">DD</div>
           <h3>Balance-Based Drawdown</h3>
-          <p>Daily loss limit is based on your starting daily balance rather than floating equity peaks.</p>
-          <span class="rule-more">View Full Rule Details</span>
+          <p>Daily loss limit is calculated on starting daily balance rather than floating equity peaks.</p>
+          <span class="rule-more">Open Full Rule Page</span>
         </div>
-
-        <div class="feature-card" onclick="openRuleModal('time_limit')">
+        <div class="feature-card" onclick="openRuleView('time_limit')">
           <div class="feature-icon">∞</div>
           <h3>No Time Limits</h3>
           <p>Complete your profit target at your own pace with zero time restrictions across phases.</p>
-          <span class="rule-more">View Full Rule Details</span>
+          <span class="rule-more">Open Full Rule Page</span>
         </div>
-
-        <div class="feature-card" onclick="openRuleModal('news_weekend')">
+        <div class="feature-card" onclick="openRuleView('news_weekend')">
           <div class="feature-icon">NEWS</div>
           <h3>News & Weekend Holding</h3>
           <p>Trade high-impact news events and hold trades over weekends without forced closures.</p>
-          <span class="rule-more">View Full Rule Details</span>
+          <span class="rule-more">Open Full Rule Page</span>
         </div>
-
-        <div class="feature-card" onclick="openRuleModal('payout_24h')">
+        <div class="feature-card" onclick="openRuleView('payout_24h')">
           <div class="feature-icon">24H</div>
           <h3>24-Hour Payout Promise</h3>
           <p>Receive profit withdrawals within 24 hours via Crypto (USDT) or Card/Bank settlement.</p>
-          <span class="rule-more">View Full Rule Details</span>
+          <span class="rule-more">Open Full Rule Page</span>
         </div>
-
-        <div class="feature-card" onclick="openRuleModal('eas_copy')">
+        <div class="feature-card" onclick="openRuleView('eas_copy')">
           <div class="feature-icon">EA</div>
           <h3>EAs & Copy Trading Allowed</h3>
           <p>Run Expert Advisors, risk bots, and trade copiers across your personal accounts.</p>
-          <span class="rule-more">View Full Rule Details</span>
+          <span class="rule-more">Open Full Rule Page</span>
         </div>
       </div>
     </section>
 
-    <!-- COUNTRIES -->
-    <section id="countries" class="reveal">
-      <div class="countries-box">
-        <div class="hero-pill" style="margin-bottom: 14px;">Global Trading Community</div>
-        <h2 style="font-size: 2.1rem; font-weight: 800; margin-bottom: 10px;">Traders From 140+ Countries Trade With Us</h2>
-        <p style="color: var(--text-muted); max-width: 650px; margin: 0 auto;">Instant USDT (TRC20/BEP20), Card, and Bank payouts supported worldwide.</p>
-        <div class="country-pills">
-          <span class="country-pill">United Arab Emirates</span>
-          <span class="country-pill">United Kingdom</span>
-          <span class="country-pill">Pakistan</span>
-          <span class="country-pill">Saudi Arabia</span>
-          <span class="country-pill">United States</span>
-          <span class="country-pill">Germany</span>
-          <span class="country-pill">India</span>
-          <span class="country-pill">Canada</span>
-          <span class="country-pill">Australia</span>
-          <span class="country-pill">Qatar</span>
-          <span class="country-pill">Turkey</span>
-          <span class="country-pill">Malaysia</span>
-          <span class="country-pill">+128 More Countries</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVIEWS -->
-    <section id="reviews" class="reveal">
-      <div class="section-header">
-        <div class="rating-banner"><span class="stars">★★★★★</span><span>Rated <strong>4.9 / 5</strong> Based on 1,840+ Verified Trader Reviews</span></div>
-        <h2>What Our Funded Traders Say</h2>
-        <p>Real stories and verified payouts from traders scaling their capital with FUNDEDTRADES.</p>
-      </div>
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div>
-            <div class="review-header">
-              <div class="reviewer"><div class="avatar">TM</div><div><div style="font-weight: 700;">Tariq Mahmood</div><div style="font-size: 0.78rem; color: var(--text-muted);">Dubai, UAE</div></div></div>
-              <span class="payout-tag">Paid $4,850</span>
-            </div>
-            <div class="stars" style="font-size: 0.9rem; margin-bottom: 8px;">★★★★★</div>
-            <p class="review-text">"Received my MT5 credentials fast and got my first $4,850 USDT payout in just 6 hours. Balance-based drawdown makes a huge difference on Gold."</p>
-          </div>
-          <div class="review-footer"><span>$100K Stellar 2-Step</span><span style="color: var(--success);">Verified Payout</span></div>
-        </div>
-
-        <div class="review-card">
-          <div>
-            <div class="review-header">
-              <div class="reviewer"><div class="avatar">HK</div><div><div style="font-weight: 700;">Hamza Khalid</div><div style="font-size: 0.78rem; color: var(--text-muted);">Lahore, Pakistan</div></div></div>
-              <span class="payout-tag">Paid $2,410</span>
-            </div>
-            <div class="stars" style="font-size: 0.9rem; margin-bottom: 8px;">★★★★★</div>
-            <p class="review-text">"Best prop firm experience so far. Raw spreads on XAUUSD, no hidden rules, and my 15% challenge profit bonus was added right with my first withdrawal."</p>
-          </div>
-          <div class="review-footer"><span>$50K Stellar 2-Step</span><span style="color: var(--success);">Verified Payout</span></div>
-        </div>
-
-        <div class="review-card">
-          <div>
-            <div class="review-header">
-              <div class="reviewer"><div class="avatar">OW</div><div><div style="font-weight: 700;">Oliver Wright</div><div style="font-size: 0.78rem; color: var(--text-muted);">London, UK</div></div></div>
-              <span class="payout-tag">Paid $9,200</span>
-            </div>
-            <div class="stars" style="font-size: 0.9rem; margin-bottom: 8px;">★★★★★</div>
-            <p class="review-text">"Passed the Stellar 1-Step in 4 days using my own EA. Support team is responsive and payouts hit my wallet the same afternoon."</p>
-          </div>
-          <div class="review-footer"><span>$200K Stellar 1-Step</span><span style="color: var(--success);">Verified Payout</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="reveal">
+    <section id="faq">
       <div class="section-header"><h2>Frequently Asked Questions</h2></div>
-      <div class="faq-item" onclick="this.classList.toggle('open')">
-        <div class="faq-q">Can I register multiple accounts with the same email or phone number? <span>+</span></div>
-        <div class="faq-a">No. To ensure fair evaluation and strict compliance, FUNDEDTRADES enforces a strict limit of 1 account per email address and 1 account per phone number.</div>
+      <div class="full-card" style="padding:22px; margin-bottom:12px;">
+        <strong>Can I register multiple accounts with the same email or phone number?</strong>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">No. Only 1 account per email address and 1 account per phone number is allowed.</p>
       </div>
-      <div class="faq-item" onclick="this.classList.toggle('open')">
-        <div class="faq-q">How fast do I receive my MT5 account after payment? <span>+</span></div>
-        <div class="faq-a">Once your payment is verified, our automated pool system assigns your MT5 credentials immediately, visible inside your Trader Dashboard and sent to your email.</div>
-      </div>
-      <div class="faq-item" onclick="this.classList.toggle('open')">
-        <div class="faq-q">How is Daily Drawdown calculated? <span>+</span></div>
-        <div class="faq-a">Daily Drawdown (5% on Stellar 2-Step) is balance-based, resetting every day at 00:00 server time. Floating profits do not reduce your daily loss allowance.</div>
+      <div class="full-card" style="padding:22px;">
+        <strong>Where does my purchased account appear?</strong>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">Immediately after completing checkout, you are redirected to your Trader Dashboard where your account order and MT5 credentials appear directly under Active Accounts.</p>
       </div>
     </section>
+
+    <footer>
+      <p><strong>FUNDEDTRADES</strong> / Simulated Proprietary Trading Evaluation Platform.</p>
+    </footer>
   </div>
 
-  <!-- FUNDEDNEXT STYLE TRADER DASHBOARD -->
-  <div id="dashboard-view">
-    <div class="dash-top-bar">
-      <div>
-        <h2 id="dash-welcome">Welcome back, Trader</h2>
-        <p style="color:var(--text-muted); font-size:0.88rem;" id="dash-user-meta">FUNDEDTRADES Trader Portal</p>
+  <!-- =====================================================================
+       VIEW 2: FULL-PAGE RULE BOOK VIEW (NO POPUP)
+       ===================================================================== -->
+  <div id="view-rule" class="app-view">
+    <nav class="top-nav">
+      <div class="logo" onclick="switchView('view-landing')">FUNDED<span>TRADES</span></div>
+      <button class="btn btn-outline" onclick="switchView('view-landing')">Back to Home</button>
+    </nav>
+    <div class="fullpage-container">
+      <div class="back-bar">
+        <button class="btn btn-outline" onclick="switchView('view-landing')">Back to Rules</button>
+        <button class="btn btn-primary" onclick="openCheckoutView()">Start Challenge</button>
       </div>
-      <div style="display:flex; gap:10px;">
-        <button class="btn btn-primary" onclick="openPayoutModal()">Request Payout</button>
-        <button class="btn btn-outline" onclick="logoutTrader()">Sign Out</button>
-      </div>
-    </div>
-
-    <div class="dash-tabs">
-      <button class="dash-tab active" onclick="switchDashTab('overview', this)">Account Overview</button>
-      <button class="dash-tab" onclick="switchDashTab('objectives', this)">Objectives & Daily DD</button>
-      <button class="dash-tab" onclick="switchDashTab('payouts', this)">Payouts & Profit Split</button>
-    </div>
-
-    <!-- TAB 1: OVERVIEW -->
-    <div id="dash-tab-overview">
-      <div id="no-account-banner" class="dash-card" style="display:none; border-color: rgba(0,242,254,0.35);">
-        <h3>No Active Challenge Found Yet</h3>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin:8px 0 16px;" id="no-account-text">Select a challenge plan to start trading with FUNDEDTRADES capital.</p>
-        <button class="btn btn-primary" onclick="showLanding(); location.href='#models';">Choose Challenge Plan</button>
-      </div>
-
-      <div id="active-account-panel">
-        <div class="dash-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>MT5 Trading Account Credentials</h3>
-            <span id="dash-status" style="background:rgba(16,185,129,0.15); color:var(--success); padding:5px 12px; border-radius:20px; font-size:0.8rem; font-weight:700;">ACTIVE</span>
-          </div>
-          <p style="color:var(--text-muted); font-size:0.84rem; margin-top:4px;">Use these details to connect your account in MetaTrader 5:</p>
-
-          <div class="cred-grid">
-            <div class="cred-box">
-              <div><small style="color:var(--text-muted);">MT5 Login ID</small><div id="cred-login" style="font-weight:700; font-size:1.1rem;">--</div></div>
-              <button class="copy-btn" onclick="copyText('cred-login')">Copy</button>
-            </div>
-            <div class="cred-box">
-              <div><small style="color:var(--text-muted);">Master Password</small><div id="cred-pass" style="font-weight:700; font-size:1.1rem;">--</div></div>
-              <button class="copy-btn" onclick="copyText('cred-pass')">Copy</button>
-            </div>
-            <div class="cred-box">
-              <div><small style="color:var(--text-muted);">Broker / Server</small><div id="cred-server" style="font-weight:700; font-size:1.1rem;">--</div></div>
-              <button class="copy-btn" onclick="copyText('cred-server')">Copy</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-item"><h3 id="dash-plan">$10,000</h3><p>Account Size & Model</p></div>
-          <div class="stat-item"><h3 id="dash-balance">$10,000.00</h3><p>Current Balance</p></div>
-          <div class="stat-item"><h3 id="dash-equity">$10,000.00</h3><p>Current Equity</p></div>
-          <div class="stat-item"><h3 id="dash-dd">0.00%</h3><p>Daily Drawdown Used</p></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 2: OBJECTIVES & DRAWDOWN -->
-    <div id="dash-tab-objectives" style="display:none;">
-      <div class="dash-card">
-        <h3>Trading Objectives & Daily Drawdown Monitor</h3>
-        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Real-time tracking of your profit target, daily loss limit, and max overall drawdown.</p>
-
-        <div class="progress-grid">
-          <div class="prog-box">
-            <div class="prog-head"><span>Profit Target Progress</span><span id="prog-profit-label" style="color:var(--success);">0.00% / 8.00%</span></div>
-            <div class="prog-bar"><div class="prog-fill success" id="prog-profit-bar" style="width:10%;"></div></div>
-          </div>
-
-          <div class="prog-box">
-            <div class="prog-head"><span>Daily Drawdown Limit</span><span id="prog-daily-label" style="color:var(--accent);">0.00% / 5.00%</span></div>
-            <div class="prog-bar"><div class="prog-fill" id="prog-daily-bar" style="width:5%;"></div></div>
-          </div>
-
-          <div class="prog-box">
-            <div class="prog-head"><span>Maximum Overall Drawdown</span><span id="prog-max-label" style="color:var(--danger);">0.00% / 10.00%</span></div>
-            <div class="prog-bar"><div class="prog-fill danger" id="prog-max-bar" style="width:5%;"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 3: PAYOUTS -->
-    <div id="dash-tab-payouts" style="display:none;">
-      <div class="dash-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-          <div>
-            <h3>Profit Split & Payout Center</h3>
-            <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">15% Challenge profit share + up to 95% Funded profit split with 24-hour processing.</p>
-          </div>
-          <button class="btn btn-primary" onclick="openPayoutModal()">New Withdrawal Request</button>
-        </div>
-        <div class="stats-grid" style="margin-top:18px;">
-          <div class="stat-item"><h3>Up to 95%</h3><p>Funded Profit Split</p></div>
-          <div class="stat-item"><h3>15%</h3><p>Challenge Phase Share</p></div>
-          <div class="stat-item"><h3>24 Hours</h3><p>Payout SLA</p></div>
-          <div class="stat-item"><h3>USDT / Card</h3><p>Supported Methods</p></div>
-        </div>
+      <div class="full-card">
+        <div class="hero-pill" style="margin-bottom:14px;">Official FUNDEDTRADES Rulebook</div>
+        <h1 id="rule-page-title" style="font-size:2rem; margin-bottom:10px;">Rule Title</h1>
+        <p id="rule-page-summary" style="color:#a5b4fc; font-size:1.05rem; margin-bottom:24px;"></p>
+        <div id="rule-page-bullets" style="display:flex; flex-direction:column; gap:14px;"></div>
       </div>
     </div>
   </div>
 
-  <!-- RULE DETAIL MODAL -->
-  <div class="modal-overlay" id="rule-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="rule-modal-title">Trading Rule Details</h3>
-        <button class="close-x" onclick="closeRuleModal()">X</button>
-      </div>
-      <p id="rule-modal-summary" style="color:var(--accent); font-size:0.9rem; font-weight:600; margin-bottom:10px;"></p>
-      <ul class="rule-list" id="rule-modal-bullets"></ul>
-      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="closeRuleModal()">Got It</button>
-    </div>
-  </div>
+  <!-- =====================================================================
+       VIEW 3: FULL-PAGE SIGN IN & SIGN UP VIEW (NO POPUP)
+       ===================================================================== -->
+  <div id="view-auth" class="app-view">
+    <nav class="top-nav">
+      <div class="logo" onclick="switchView('view-landing')">FUNDED<span>TRADES</span></div>
+      <button class="btn btn-outline" onclick="switchView('view-landing')">Back to Home</button>
+    </nav>
+    <div class="fullpage-container" style="max-width:520px;">
+      <div class="full-card">
+        <h2 id="auth-page-title" style="margin-bottom:6px;">Trader Sign In</h2>
+        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:20px;">1 Account per Email and Phone Number enforced.</p>
 
-  <!-- SIGN IN / SIGN UP MODAL (1 ACCOUNT PER EMAIL & PHONE) -->
-  <div class="modal-overlay" id="auth-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="auth-modal-title">Trader Sign In</h3>
-        <button class="close-x" onclick="closeAuthModal()">X</button>
-      </div>
+        <div class="pay-method-tabs">
+          <div class="pay-tab active" id="auth-tab-signin" onclick="switchAuthTab('signin')">Sign In</div>
+          <div class="pay-tab" id="auth-tab-signup" onclick="switchAuthTab('signup')">Sign Up (New)</div>
+        </div>
 
-      <div class="pay-method-tabs">
-        <div class="pay-tab active" id="auth-tab-signin" onclick="switchAuthTab('signin')">Sign In</div>
-        <div class="pay-tab" id="auth-tab-signup" onclick="switchAuthTab('signup')">Sign Up (New)</div>
-      </div>
-
-      <!-- SIGN IN FORM -->
-      <div id="signin-form">
-        <div class="input-group">
-          <label>Email Address</label>
-          <input type="email" id="signin-email" placeholder="demo@fundedtrades.com" />
-        </div>
-        <div class="input-group">
-          <label>Password</label>
-          <input type="password" id="signin-pass" placeholder="Demo@123" />
-        </div>
-        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="handleSignIn()">Sign In to Dashboard</button>
-      </div>
-
-      <!-- SIGN UP FORM -->
-      <div id="signup-form" style="display:none;">
-        <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:12px;">Strict Policy: Only 1 account is permitted per email address and phone number.</p>
-        <div class="input-group">
-          <label>Full Name</label>
-          <input type="text" id="reg-name" placeholder="Ali Raza" />
-        </div>
-        <div class="input-group">
-          <label>Email Address (Unique)</label>
-          <input type="email" id="reg-email" placeholder="trader@example.com" />
-        </div>
-        <div class="input-group">
-          <label>Phone Number with Country Code (Unique)</label>
-          <input type="tel" id="reg-phone" placeholder="+923001234567" />
-        </div>
-        <div class="input-group">
-          <label>Country</label>
-          <input type="text" id="reg-country" placeholder="Pakistan" />
-        </div>
-        <div class="input-group">
-          <label>Create Password</label>
-          <input type="password" id="reg-pass" placeholder="Minimum 6 characters" />
-        </div>
-        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="handleSignUp()">Register Trader Account</button>
-      </div>
-
-      <p id="auth-msg" style="color:var(--accent); font-size:0.84rem; margin-top:12px;"></p>
-    </div>
-  </div>
-
-  <!-- PLAN-SPECIFIC CHECKOUT MODAL (COUPON + CRYPTO + CARD) -->
-  <div class="modal-overlay" id="checkout-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="checkout-modal-title">Plan Checkout</h3>
-        <button class="close-x" onclick="closeCheckoutModal()">X</button>
-      </div>
-
-      <div class="summary-box">
-        <div class="summary-line"><span>Selected Model</span><strong id="sum-model" style="color:#fff;">Stellar 2-Step</strong></div>
-        <div class="summary-line"><span>Account Size</span><strong id="sum-size" style="color:#fff;">$10,000</strong></div>
-        <div class="summary-line"><span>Base Fee</span><span id="sum-base">$99.00</span></div>
-        <div class="summary-line"><span>Coupon Discount</span><span id="sum-discount" style="color:var(--success);">-$0.00</span></div>
-        <div class="summary-total"><span>Total Payable</span><span id="sum-final" style="color:var(--accent);">$99.00</span></div>
-      </div>
-
-      <div class="input-group">
-        <label>Coupon / Promo Code (Try FUNDED10 or SAVE5)</label>
-        <div class="coupon-row">
-          <input type="text" id="coupon-input" placeholder="Enter coupon code" />
-          <button class="btn btn-outline" type="button" onclick="applyCoupon()">Apply</button>
-        </div>
-        <small id="coupon-status" style="color:var(--success); font-size:0.78rem;"></small>
-      </div>
-
-      <div class="pay-method-tabs">
-        <div class="pay-tab active" id="tab-crypto" onclick="selectPayMethod('crypto')">Crypto (USDT)</div>
-        <div class="pay-tab" id="tab-card" onclick="selectPayMethod('card')">Credit / Debit Card</div>
-      </div>
-
-      <div id="crypto-fields">
-        <div class="input-group">
-          <label>Crypto Network</label>
-          <select id="crypto-network">
-            <option value="USDT (TRC20)">USDT (TRC20)</option>
-            <option value="USDT (BEP20)">USDT (BEP20)</option>
-            <option value="Binance Pay">Binance Pay</option>
-          </select>
-        </div>
-        <div class="wallet-box">
-          <div style="color:var(--text-muted); font-size:0.76rem; margin-bottom:4px;">Send exact total to official wallet:</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong id="official-wallet" style="color:#fff;">TYourOfficialTRC20WalletAddressHere</strong>
-            <button class="copy-btn" type="button" onclick="copyText('official-wallet')">Copy</button>
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Transaction Hash / TxID</label>
-          <input type="text" id="order-txid" placeholder="Enter TxID after transfer" />
-        </div>
-      </div>
-
-      <div id="card-fields" style="display:none;">
-        <div class="input-group">
-          <label>Cardholder Name</label>
-          <input type="text" id="card-holder" placeholder="Name on card" />
-        </div>
-        <div class="input-group">
-          <label>Card Number</label>
-          <input type="text" id="card-number" placeholder="4242 0000 0000 4242" maxlength="19" />
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div id="signin-form">
           <div class="input-group">
-            <label>Expiry (MM/YY)</label>
-            <input type="text" id="card-expiry" placeholder="12/28" maxlength="5" />
+            <label>Email Address</label>
+            <input type="email" id="signin-email" placeholder="demo@fundedtrades.com" />
           </div>
           <div class="input-group">
-            <label>CVC</label>
-            <input type="text" id="card-cvc" placeholder="123" maxlength="4" />
+            <label>Password</label>
+            <input type="password" id="signin-pass" placeholder="Demo@123" />
+          </div>
+          <button class="btn btn-primary" style="width:100%; justify-content:center; padding:13px;" onclick="handleSignIn()">Sign In to Trader Dashboard</button>
+        </div>
+
+        <div id="signup-form" style="display:none;">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="reg-name" placeholder="Ali Raza" />
+          </div>
+          <div class="input-group">
+            <label>Email Address (Unique)</label>
+            <input type="email" id="reg-email" placeholder="trader@example.com" />
+          </div>
+          <div class="input-group">
+            <label>Phone Number with Country Code (Unique)</label>
+            <input type="tel" id="reg-phone" placeholder="+923001234567" />
+          </div>
+          <div class="input-group">
+            <label>Country</label>
+            <input type="text" id="reg-country" placeholder="Pakistan" />
+          </div>
+          <div class="input-group">
+            <label>Create Password</label>
+            <input type="password" id="reg-pass" placeholder="Minimum 6 characters" />
+          </div>
+          <button class="btn btn-primary" style="width:100%; justify-content:center; padding:13px;" onclick="handleSignUp()">Create Account & Open Dashboard</button>
+        </div>
+
+        <p id="auth-msg" style="color:#818cf8; font-size:0.86rem; margin-top:14px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 4: FULL-PAGE PLAN CHECKOUT VIEW (NO POPUP)
+       ===================================================================== -->
+  <div id="view-checkout" class="app-view">
+    <nav class="top-nav">
+      <div class="logo" onclick="switchView('view-landing')">FUNDED<span>TRADES</span></div>
+      <button class="btn btn-outline" onclick="switchView('view-landing')">Change Plan</button>
+    </nav>
+    <div class="fullpage-container">
+      <div class="back-bar">
+        <h2 id="checkout-page-title">Plan Checkout</h2>
+        <button class="btn btn-outline" onclick="switchView('view-landing')">Back to Plans</button>
+      </div>
+
+      <div class="checkout-grid">
+        <!-- Left Column: Billing & Payment -->
+        <div class="full-card">
+          <h3 style="margin-bottom:16px;">1. Trader Registration & Account Details</h3>
+          <div class="input-group">
+            <label>Trader Full Name</label>
+            <input type="text" id="order-name" placeholder="Ali Raza" />
+          </div>
+          <div class="input-group">
+            <label>Trader Email (1 Account Per Email)</label>
+            <input type="email" id="order-email" placeholder="trader@example.com" />
+          </div>
+          <div class="input-group">
+            <label>Phone Number with Country Code (1 Account Per Phone)</label>
+            <input type="tel" id="order-phone" placeholder="+923001234567" />
+          </div>
+          <div class="input-group">
+            <label>Create Dashboard Password (So you can sign in anytime)</label>
+            <input type="password" id="order-pass" placeholder="Create password" />
+          </div>
+
+          <h3 style="margin:24px 0 14px;">2. Select Payment Method</h3>
+          <div class="pay-method-tabs">
+            <div class="pay-tab active" id="tab-crypto" onclick="selectPayMethod('crypto')">Crypto (USDT / Binance)</div>
+            <div class="pay-tab" id="tab-card" onclick="selectPayMethod('card')">Credit / Debit Card</div>
+          </div>
+
+          <div id="crypto-fields">
+            <div class="input-group">
+              <label>Crypto Network</label>
+              <select id="crypto-network">
+                <option value="USDT (TRC20)">USDT (TRC20)</option>
+                <option value="USDT (BEP20)">USDT (BEP20)</option>
+                <option value="Binance Pay">Binance Pay</option>
+              </select>
+            </div>
+            <div style="background:#060918; border:1px dashed #6366f1; padding:14px; border-radius:10px; margin-bottom:14px;">
+              <small style="color:var(--text-muted);">Send exact payable total to official wallet:</small>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+                <strong id="official-wallet" style="word-break:break-all;">TYourOfficialTRC20WalletAddressHere</strong>
+                <button class="btn btn-outline" style="padding:6px 12px; font-size:0.78rem;" type="button" onclick="copyText('official-wallet')">Copy</button>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Transaction Hash / TxID</label>
+              <input type="text" id="order-txid" placeholder="Paste your TxID here" />
+            </div>
+          </div>
+
+          <div id="card-fields" style="display:none;">
+            <div class="input-group">
+              <label>Cardholder Name</label>
+              <input type="text" id="card-holder" placeholder="Name on card" />
+            </div>
+            <div class="input-group">
+              <label>Card Number</label>
+              <input type="text" id="card-number" placeholder="4242 0000 0000 4242" maxlength="19" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="input-group">
+                <label>Expiry (MM/YY)</label>
+                <input type="text" id="card-expiry" placeholder="12/28" maxlength="5" />
+              </div>
+              <div class="input-group">
+                <label>CVC</label>
+                <input type="text" id="card-cvc" placeholder="123" maxlength="4" />
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%; justify-content:center; padding:15px; font-size:1rem; margin-top:10px;" onclick="submitOrderToSheet()">
+            Complete Payment & Open Trader Dashboard
+          </button>
+          <p id="order-msg" style="color:#818cf8; font-size:0.88rem; margin-top:12px;"></p>
+        </div>
+
+        <!-- Right Column: Sticky Plan Summary & Coupon -->
+        <div class="full-card">
+          <h3 style="margin-bottom:14px;">Order Summary</h3>
+          <div class="summary-line"><span>Funding Model</span><strong id="sum-model" style="color:#fff;">Stellar 2-Step</strong></div>
+          <div class="summary-line"><span>Account Size</span><strong id="sum-size" style="color:#fff;">$10,000</strong></div>
+          <div class="summary-line"><span>Profit Split</span><strong style="color:#fff;">Up to 95% + 15% P1</strong></div>
+          <div class="summary-line"><span>Base Fee</span><span id="sum-base">$99.00</span></div>
+          <div class="summary-line"><span>Coupon Discount</span><span id="sum-discount" style="color:var(--success);">-$0.00</span></div>
+          <div class="summary-total"><span>Total Due</span><span id="sum-final" style="color:#818cf8;">$99.00</span></div>
+
+          <div class="input-group" style="margin-top:22px;">
+            <label>Coupon Code (Try FUNDED10 or SAVE5)</label>
+            <div class="coupon-row">
+              <input type="text" id="coupon-input" placeholder="Enter coupon" />
+              <button class="btn btn-outline" type="button" onclick="applyCoupon()">Apply</button>
+            </div>
+            <small id="coupon-status" style="color:var(--success); font-size:0.8rem;"></small>
           </div>
         </div>
       </div>
-
-      <div class="input-group">
-        <label>Trader Full Name</label>
-        <input type="text" id="order-name" placeholder="Ali Raza" />
-      </div>
-      <div class="input-group">
-        <label>Trader Email (1 Account Per Email)</label>
-        <input type="email" id="order-email" placeholder="trader@example.com" />
-      </div>
-      <div class="input-group">
-        <label>Phone Number (1 Account Per Phone)</label>
-        <input type="tel" id="order-phone" placeholder="+923001234567" />
-      </div>
-
-      <button class="btn btn-primary" style="width:100%; justify-content:center; padding:13px;" onclick="submitOrderToSheet()">
-        Complete Order & Generate Account
-      </button>
-      <p id="order-msg" style="color:var(--accent); font-size:0.84rem; margin-top:10px;"></p>
     </div>
   </div>
 
-  <!-- PAYOUT MODAL -->
-  <div class="modal-overlay" id="payout-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Request Profit Payout</h3>
-        <button class="close-x" onclick="closePayoutModal()">X</button>
+  <!-- =====================================================================
+       VIEW 5: REFERENCE-MATCHED TRADER DASHBOARD (LIGHT FUNDEDNEXT STYLE)
+       ===================================================================== -->
+  <div id="view-dashboard" class="app-view">
+    <div class="fn-topbar">
+      <div class="fn-logo">FUNDED<span>TRADES</span></div>
+      <div class="fn-top-actions">
+        <span id="fn-user-badge" style="font-size:0.85rem; font-weight:600; color:#475569;">Trader</span>
+        <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">Start Challenge</button>
+        <button class="fn-btn-soft" onclick="logoutTrader()">Sign Out</button>
       </div>
-      <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:14px;">24-hour guaranteed processing directly to your wallet or card.</p>
-      <div class="input-group">
-        <label>Payout Amount (USD)</label>
-        <input type="number" id="pay-amount" placeholder="500" />
-      </div>
-      <div class="input-group">
-        <label>Payout Method</label>
-        <select id="pay-network">
-          <option value="USDT (TRC20)">USDT (TRC20)</option>
-          <option value="USDT (BEP20)">USDT (BEP20)</option>
-          <option value="Card / Bank Transfer">Card / Bank Transfer</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label>Wallet Address / Card Reference</label>
-        <input type="text" id="pay-wallet" placeholder="Paste receiving address" />
-      </div>
-      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="submitPayoutRequest()">Submit Payout Request</button>
-      <p id="pay-msg" style="color:var(--accent); font-size:0.84rem; margin-top:12px;"></p>
+    </div>
+
+    <div class="fn-shell">
+      <!-- LEFT MENUBAR -->
+      <aside class="fn-sidebar">
+        <div>
+          <div class="fn-menu-label">MENUBAR</div>
+          <div class="fn-nav-item active" onclick="switchFnSection('accounts', this)">Accounts</div>
+          <div class="fn-nav-item" onclick="switchFnSection('payout', this)">Payout</div>
+          <div class="fn-nav-item" onclick="switchFnSection('refer', this)">Refer & Earn</div>
+          <div class="fn-nav-item" onclick="switchFnSection('offers', this)">My Offers</div>
+          <div class="fn-nav-item" onclick="switchFnSection('competitions', this)">Competitions</div>
+          <div class="fn-nav-item" onclick="switchFnSection('certificates', this)">Certificates</div>
+          <div class="fn-nav-item" onclick="switchFnSection('transactions', this)">Transactions</div>
+          <div class="fn-nav-item" onclick="switchFnSection('support', this)">Help & Support</div>
+        </div>
+
+        <div class="fn-promo-box">
+          <strong>FT Markets</strong>
+          <p style="color:#475569; font-size:0.78rem; margin-top:4px;">Raw spreads & 24-hour guaranteed payouts on all funded accounts.</p>
+        </div>
+      </aside>
+
+      <!-- CENTER MAIN AREA -->
+      <main class="fn-main">
+        <!-- SECTION: ACCOUNTS -->
+        <div id="fn-sec-accounts">
+          <div class="fn-subtabs">
+            <div class="fn-subtab active">CFDs</div>
+            <div class="fn-subtab" onclick="alert('Futures evaluation coming soon.')">Futures</div>
+          </div>
+
+          <div class="fn-filter-bar">
+            <div class="fn-pills">
+              <button class="fn-pill active" onclick="filterAccounts('all', this)">Active</button>
+              <button class="fn-pill" onclick="filterAccounts('inactive', this)">Inactive</button>
+              <button class="fn-pill" onclick="filterAccounts('breached', this)">Breached</button>
+            </div>
+            <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">+ New Challenge</button>
+          </div>
+
+          <!-- Empty State (Shown only when user has NO active or pending account) -->
+          <div id="fn-empty-accounts" class="fn-center-card fn-empty-state">
+            <div class="fn-empty-icon">+</div>
+            <h3 style="font-size:1.2rem; margin-bottom:6px;">You don't have any accounts yet</h3>
+            <p style="color:var(--dash-muted); font-size:0.9rem; margin-bottom:20px;">Show your trading skills. Pass the evaluation process and earn a FUNDEDTRADES account.</p>
+            <div style="display:flex; justify-content:center; gap:12px;">
+              <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">Start Challenge</button>
+              <button class="fn-btn-soft" onclick="switchView('view-landing'); location.href='#rules';">View Rules</button>
+            </div>
+          </div>
+
+          <!-- Active / Pending Account Card (Automatically shown when client buys an account) -->
+          <div id="fn-account-card" class="fn-center-card" style="display:none;">
+            <div class="acc-header-row">
+              <div>
+                <h3 id="fn-acc-title" style="font-size:1.2rem;">$10,000 Stellar 2-Step</h3>
+                <small id="fn-acc-sub" style="color:var(--dash-muted);">Order ID: FT-100001</small>
+              </div>
+              <span id="fn-acc-badge" class="acc-badge-active">ACTIVE</span>
+            </div>
+
+            <div class="fn-cred-grid">
+              <div class="fn-cred-item">
+                <div><small style="color:var(--dash-muted);">MT5 Login</small><div id="fn-login" style="font-weight:800;">--</div></div>
+                <button class="fn-copy" onclick="copyText('fn-login')">Copy</button>
+              </div>
+              <div class="fn-cred-item">
+                <div><small style="color:var(--dash-muted);">Master Password</small><div id="fn-pass" style="font-weight:800;">--</div></div>
+                <button class="fn-copy" onclick="copyText('fn-pass')">Copy</button>
+              </div>
+              <div class="fn-cred-item">
+                <div><small style="color:var(--dash-muted);">Server</small><div id="fn-server" style="font-weight:800;">--</div></div>
+                <button class="fn-copy" onclick="copyText('fn-server')">Copy</button>
+              </div>
+            </div>
+
+            <div class="fn-metrics-row">
+              <div class="fn-metric-box"><small>Account Balance</small><h4 id="fn-balance">$10,000.00</h4></div>
+              <div class="fn-metric-box"><small>Current Equity</small><h4 id="fn-equity">$10,000.00</h4></div>
+              <div class="fn-metric-box"><small>Daily Drawdown</small><h4 id="fn-daily-dd">0.00%</h4></div>
+              <div class="fn-metric-box"><small>Max Drawdown</small><h4 id="fn-max-dd">0.00%</h4></div>
+            </div>
+
+            <div class="fn-prog-wrap">
+              <div class="fn-prog-top"><span>Profit Target (8.00%)</span><span id="fn-profit-txt">0.00%</span></div>
+              <div class="fn-bar-bg"><div class="fn-bar-fill" id="fn-profit-bar" style="width:5%;"></div></div>
+            </div>
+            <div class="fn-prog-wrap">
+              <div class="fn-prog-top"><span>Daily Loss Limit (5.00%)</span><span id="fn-dd-txt">0.00%</span></div>
+              <div class="fn-bar-bg"><div class="fn-bar-fill" id="fn-dd-bar" style="width:2%; background:#f59e0b;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION: PAYOUT -->
+        <div id="fn-sec-payout" style="display:none;">
+          <div class="fn-center-card">
+            <h3 style="margin-bottom:6px;">Request Profit Payout</h3>
+            <p style="color:var(--dash-muted); font-size:0.88rem; margin-bottom:18px;">24-hour guaranteed processing directly to your USDT wallet or Card.</p>
+            <div style="max-width:440px;">
+              <div style="margin-bottom:12px;">
+                <label style="font-size:0.84rem; font-weight:600;">Withdrawal Amount (USD)</label>
+                <input type="number" id="pay-amount" class="fn-input" placeholder="500" />
+              </div>
+              <div style="margin-bottom:12px;">
+                <label style="font-size:0.84rem; font-weight:600;">Payout Method</label>
+                <select id="pay-network" class="fn-input">
+                  <option value="USDT (TRC20)">USDT (TRC20)</option>
+                  <option value="USDT (BEP20)">USDT (BEP20)</option>
+                  <option value="Card / Bank Transfer">Card / Bank Transfer</option>
+                </select>
+              </div>
+              <div style="margin-bottom:16px;">
+                <label style="font-size:0.84rem; font-weight:600;">Wallet Address / Card Reference</label>
+                <input type="text" id="pay-wallet" class="fn-input" placeholder="Paste receiving address" />
+              </div>
+              <button class="fn-btn-primary" style="padding:11px 22px;" onclick="submitPayoutRequest()">Submit Payout Request</button>
+              <p id="pay-msg" style="color:var(--primary); font-size:0.86rem; margin-top:10px; font-weight:600;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- OTHER MENUBAR SECTIONS -->
+        <div id="fn-sec-other" style="display:none;">
+          <div class="fn-center-card">
+            <h3 id="fn-other-title" style="margin-bottom:8px;">Section</h3>
+            <p id="fn-other-desc" style="color:var(--dash-muted); font-size:0.92rem;">Details will appear here once your funded evaluation milestones are active.</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT WIDGETS COLUMN (MATCHES REFERENCE SCREENSHOT) -->
+      <aside class="fn-right-col">
+        <div class="fn-promo-banner">
+          <span style="background:rgba(255,255,255,0.14); padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700;">LIMITED OFFER</span>
+          <h4 style="font-size:1.1rem; margin:10px 0 6px;">10% OFF All Challenges</h4>
+          <p style="font-size:0.8rem; color:#cbd5e1; margin-bottom:12px;">Use code <strong>FUNDED10</strong> at checkout.</p>
+          <button class="fn-btn-primary" style="font-size:0.8rem; padding:7px 14px;" onclick="openCheckoutView()">Claim Offer</button>
+        </div>
+
+        <div class="fn-widget-card">
+          <div style="font-weight:700; font-size:0.88rem; margin-bottom:12px;">Economic Calendar</div>
+          <div class="fn-week-strip">
+            <div class="fn-day">SUN<br>22</div>
+            <div class="fn-day">MON<br>23</div>
+            <div class="fn-day">TUE<br>24</div>
+            <div class="fn-day">WED<br>25</div>
+            <div class="fn-day">THU<br>26</div>
+            <div class="fn-day">FRI<br>27</div>
+            <div class="fn-day today">SAT<br>28</div>
+          </div>
+          <p style="color:var(--dash-muted); font-size:0.8rem; text-align:center; margin-top:16px;">No high-impact news for today.</p>
+        </div>
+
+        <div class="fn-widget-card">
+          <div style="font-weight:700; font-size:0.88rem;">Trading Calculator</div>
+          <div class="fn-calc-grid">
+            <div class="fn-calc-btn" onclick="runQuickCalc('margin')">Margin</div>
+            <div class="fn-calc-btn" onclick="runQuickCalc('pnl')">Profit/Loss</div>
+            <div class="fn-calc-btn" onclick="runQuickCalc('lot')">Lot Size</div>
+            <div class="fn-calc-btn" onclick="runQuickCalc('swap')">Swap</div>
+          </div>
+          <div id="calc-output" style="margin-top:12px; font-size:0.8rem; color:#334155; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid var(--dash-border);">
+            Click any calculator above for instant risk sizing.
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
-
-  <footer>
-    <p><strong>FUNDEDTRADES</strong> / Simulated Proprietary Trading Evaluation Platform.</p>
-    <p style="margin-top:8px; max-width:800px; margin-inline:auto;">Disclaimer: All accounts provided by FUNDEDTRADES are demo accounts with simulated funds in a simulated trading environment. Past performance is not indicative of future results.</p>
-  </footer>
 
   <script>
     const GOOGLE_APPS_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
@@ -854,7 +867,13 @@
     let selectedPaymentTab = "crypto";
     let discountPercent = 0;
 
-    // Rule Details Data
+    function switchView(viewId) {
+      document.querySelectorAll(".app-view").forEach(v => v.classList.remove("active-view"));
+      document.getElementById(viewId).classList.add("active-view");
+      window.scrollTo(0, 0);
+    }
+
+    // Rule Details
     const RULE_DETAILS = {
       profit_share: {
         title: "15% Profit Share From Phase 1",
@@ -879,7 +898,6 @@
         summary: "Trade at your own speed with unlimited days to hit your profit target.",
         bullets: [
           "No minimum or maximum calendar deadline to complete Phase 1 or Phase 2.",
-          "Take breaks between sessions without risking time-expiry breaches.",
           "Focus on high-probability setups rather than rushing trades."
         ]
       },
@@ -888,7 +906,7 @@
         summary: "Full freedom to trade around news releases and hold positions over the weekend.",
         bullets: [
           "Positions can remain open over weekends across supported trading instruments.",
-          "High-impact economic news events are permitted; manage leverage carefully during volatility spikes."
+          "High-impact economic news events are permitted."
         ]
       },
       payout_24h: {
@@ -904,46 +922,27 @@
         summary: "Use Expert Advisors, risk managers, and trade copiers on your personal accounts.",
         bullets: [
           "Personal EAs and automated risk tools are allowed as long as they respect drawdown limits.",
-          "Copy trading your own personal accounts is permitted; third-party signal farming or latency abuse is prohibited."
+          "Copy trading your own personal accounts is permitted."
         ]
       }
     };
 
-    function openRuleModal(key) {
+    function openRuleView(key) {
       const r = RULE_DETAILS[key];
       if (!r) return;
-      document.getElementById("rule-modal-title").innerText = r.title;
-      document.getElementById("rule-modal-summary").innerText = r.summary;
-      document.getElementById("rule-modal-bullets").innerHTML = r.bullets.map(b => `<li>${b}</li>`).join("");
-      document.getElementById("rule-modal").style.display = "flex";
+      document.getElementById("rule-page-title").innerText = r.title;
+      document.getElementById("rule-page-summary").innerText = r.summary;
+      document.getElementById("rule-page-bullets").innerHTML = r.bullets.map(b =>
+        `<div style="background:#060918; border:1px solid var(--border); padding:16px 20px; border-radius:12px;">${b}</div>`
+      ).join("");
+      switchView("view-rule");
     }
-    function closeRuleModal() { document.getElementById("rule-modal").style.display = "none"; }
 
-    // Daily Auto-Shuffling Payouts
     function initDynamicPayouts() {
-      const dailyFigures = ["$3,000+", "$8,000+", "$4,500+", "$7,600+", "$10,000+", "$6,400+", "$9,200+"];
+      const dailyFigures = ["$3,000+", "$8,000+", "$4,500+", "$7,600+", "$10,000+"];
       const now = new Date();
-      const daySeed = Math.floor(now.getTime() / (1000 * 60 * 60 * 24));
-      const shuffledIndex = (daySeed * 3 + now.getDate()) % dailyFigures.length;
-
-      document.getElementById("today-payout-amount").innerText = dailyFigures[shuffledIndex];
+      document.getElementById("today-payout-amount").innerText = dailyFigures[now.getDate() % dailyFigures.length];
       document.getElementById("today-date-label").innerText = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-
-      const el = document.getElementById("total-paid-counter");
-      let current = 420000;
-      const target = 500000;
-      const timer = setInterval(() => {
-        current += 4000;
-        if (current >= target) { el.innerText = "$500,000+"; clearInterval(timer); }
-        else { el.innerText = "$" + current.toLocaleString() + "+"; }
-      }, 25);
-    }
-
-    function initScrollReveal() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("visible"); });
-      }, { threshold: 0.12 });
-      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
     }
 
     const MODELS = {
@@ -996,10 +995,8 @@
 
     function renderTable() {
       const m = MODELS[currentModel];
-      const tbody = document.getElementById("table-body");
       document.getElementById("col-p2").style.display = m.hasPhase2 ? "table-cell" : "none";
-
-      tbody.innerHTML = m.rows.map(r => `
+      document.getElementById("table-body").innerHTML = m.rows.map(r => `
         <tr>
           <td>${r[0]}</td>
           <td class="highlight-val">${r[1]}</td>
@@ -1007,7 +1004,6 @@
           <td>${r[3]}</td>
         </tr>
       `).join("");
-
       const price = m.prices[currentSize];
       document.getElementById("selected-summary").innerText = `${m.name} / $${currentSize.toLocaleString()}`;
       document.getElementById("plan-price").innerHTML = `$${price} <span>/ One-Time Fee (100% Refundable)</span>`;
@@ -1027,20 +1023,18 @@
       renderTable();
     }
 
-    // AUTH MODAL (SIGN IN & SIGN UP WITH 1 ACCOUNT PER EMAIL & PHONE)
-    function openAuthModal(tab) {
-      document.getElementById("auth-msg").innerText = "";
+    // AUTH FULL PAGE
+    function openAuthView(tab) {
       switchAuthTab(tab || "signin");
-      document.getElementById("auth-modal").style.display = "flex";
+      switchView("view-auth");
     }
-    function closeAuthModal() { document.getElementById("auth-modal").style.display = "none"; }
 
     function switchAuthTab(tab) {
       document.getElementById("auth-tab-signin").classList.toggle("active", tab === "signin");
       document.getElementById("auth-tab-signup").classList.toggle("active", tab === "signup");
       document.getElementById("signin-form").style.display = tab === "signin" ? "block" : "none";
       document.getElementById("signup-form").style.display = tab === "signup" ? "block" : "none";
-      document.getElementById("auth-modal-title").innerText = tab === "signin" ? "Trader Sign In" : "Create Trader Account";
+      document.getElementById("auth-page-title").innerText = tab === "signin" ? "Trader Sign In" : "Create Trader Account";
       document.getElementById("auth-msg").innerText = "";
     }
 
@@ -1057,13 +1051,9 @@
         msg.innerText = "Please fill all fields including Email and Phone Number.";
         return;
       }
-      if (GOOGLE_APPS_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
-        msg.innerText = "Paste your deployed Google Apps Script URL in code first.";
-        return;
-      }
 
-      msg.style.color = "var(--accent)";
-      msg.innerText = "Verifying unique email and phone number...";
+      msg.style.color = "#818cf8";
+      msg.innerText = "Creating account & checking unique email/phone...";
 
       try {
         const url = `${GOOGLE_APPS_SCRIPT_URL}?action=registerUser&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&country=${encodeURIComponent(country)}&password=${encodeURIComponent(password)}`;
@@ -1071,7 +1061,6 @@
         const data = await res.json();
         if (data.success) {
           currentUser = { name: data.name, email: data.email, phone: data.phone };
-          closeAuthModal();
           renderTraderDashboard(currentUser, null, null);
         } else {
           msg.style.color = "var(--danger)";
@@ -1079,7 +1068,7 @@
         }
       } catch (e) {
         msg.style.color = "var(--danger)";
-        msg.innerText = "Connection error. Check Apps Script deployment.";
+        msg.innerText = "Paste your deployed Google Apps Script URL first.";
       }
     }
 
@@ -1093,13 +1082,9 @@
         msg.innerText = "Enter both email and password.";
         return;
       }
-      if (GOOGLE_APPS_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
-        msg.innerText = "Paste your deployed Google Apps Script URL in code first.";
-        return;
-      }
 
-      msg.style.color = "var(--accent)";
-      msg.innerText = "Signing in to FUNDEDTRADES Portal...";
+      msg.style.color = "#818cf8";
+      msg.innerText = "Signing in to Trader Portal...";
 
       try {
         const url = `${GOOGLE_APPS_SCRIPT_URL}?action=loginUser&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`;
@@ -1107,7 +1092,6 @@
         const data = await res.json();
         if (data.success) {
           currentUser = data.user;
-          closeAuthModal();
           renderTraderDashboard(data.user, data.account, data.pendingOrder);
         } else {
           msg.style.color = "var(--danger)";
@@ -1115,73 +1099,18 @@
         }
       } catch (e) {
         msg.style.color = "var(--danger)";
-        msg.innerText = "Connection error. Ensure Apps Script is deployed as Anyone.";
+        msg.innerText = "Paste your deployed Google Apps Script URL first.";
       }
     }
 
-    function renderTraderDashboard(user, account, pendingOrder) {
-      document.getElementById("landing-view").style.display = "none";
-      document.getElementById("dashboard-view").style.display = "block";
-      document.getElementById("dash-welcome").innerText = `Welcome, ${user.name}`;
-      document.getElementById("dash-user-meta").innerText = `${user.email} / ${user.phone}`;
-
-      if (account) {
-        activeTraderLogin = account.login;
-        document.getElementById("no-account-banner").style.display = "none";
-        document.getElementById("active-account-panel").style.display = "block";
-        document.getElementById("dash-status").innerText = String(account.status || "ACTIVE").toUpperCase();
-        document.getElementById("cred-login").innerText = account.login;
-        document.getElementById("cred-pass").innerText = account.password;
-        document.getElementById("cred-server").innerText = account.server;
-        document.getElementById("dash-plan").innerText = account.plan;
-        document.getElementById("dash-balance").innerText = `$${account.balance}`;
-        document.getElementById("dash-equity").innerText = `$${account.equity}`;
-        document.getElementById("dash-dd").innerText = `${account.daily_dd}%`;
-
-        const ddVal = parseFloat(account.daily_dd) || 0;
-        const maxDdVal = parseFloat(account.max_dd) || 0;
-        const profitPct = Math.max(0, ((parseFloat(account.balance) - account.planSize) / account.planSize) * 100);
-        document.getElementById("prog-profit-label").innerText = `${profitPct.toFixed(2)}% / 8.00%`;
-        document.getElementById("prog-profit-bar").style.width = `${Math.min(100, (profitPct / 8) * 100)}%`;
-        document.getElementById("prog-daily-label").innerText = `${ddVal.toFixed(2)}% / 5.00%`;
-        document.getElementById("prog-daily-bar").style.width = `${Math.min(100, (ddVal / 5) * 100)}%`;
-        document.getElementById("prog-max-label").innerText = `${maxDdVal.toFixed(2)}% / 10.00%`;
-        document.getElementById("prog-max-bar").style.width = `${Math.min(100, (maxDdVal / 10) * 100)}%`;
-      } else {
-        document.getElementById("active-account-panel").style.display = "none";
-        document.getElementById("no-account-banner").style.display = "block";
-        if (pendingOrder) {
-          document.getElementById("no-account-text").innerText = `Your order ${pendingOrder.order_id} (${pendingOrder.model} $${Number(pendingOrder.planSize).toLocaleString()}) is currently ${pendingOrder.status}. Credentials appear here immediately upon verification.`;
-        }
-      }
-    }
-
-    function showLanding() {
-      document.getElementById("landing-view").style.display = "block";
-      document.getElementById("dashboard-view").style.display = "none";
-    }
-
-    function logoutTrader() {
-      currentUser = null;
-      showLanding();
-    }
-
-    function switchDashTab(tabName, btn) {
-      document.querySelectorAll(".dash-tab").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("dash-tab-overview").style.display = tabName === "overview" ? "block" : "none";
-      document.getElementById("dash-tab-objectives").style.display = tabName === "objectives" ? "block" : "none";
-      document.getElementById("dash-tab-payouts").style.display = tabName === "payouts" ? "block" : "none";
-    }
-
-    // CHECKOUT MODAL WITH COUPON, CRYPTO & CARD
+    // CHECKOUT FULL PAGE
     function updateCheckoutSummary() {
       const m = MODELS[currentModel];
       const base = m.prices[currentSize];
       const discountAmt = +(base * (discountPercent / 100)).toFixed(2);
       const finalAmt = Math.max(1, +(base - discountAmt).toFixed(2));
 
-      document.getElementById("checkout-modal-title").innerText = `${m.name} ($${currentSize.toLocaleString()}) Checkout`;
+      document.getElementById("checkout-page-title").innerText = `${m.name} ($${currentSize.toLocaleString()}) Checkout`;
       document.getElementById("sum-model").innerText = m.name;
       document.getElementById("sum-size").innerText = `$${currentSize.toLocaleString()}`;
       document.getElementById("sum-base").innerText = `$${base.toFixed(2)}`;
@@ -1190,7 +1119,7 @@
       return finalAmt;
     }
 
-    function openCheckoutModal() {
+    function openCheckoutView() {
       discountPercent = 0;
       document.getElementById("coupon-input").value = "";
       document.getElementById("coupon-status").innerText = "";
@@ -1201,9 +1130,8 @@
         document.getElementById("order-phone").value = currentUser.phone || "";
       }
       updateCheckoutSummary();
-      document.getElementById("checkout-modal").style.display = "flex";
+      switchView("view-checkout");
     }
-    function closeCheckoutModal() { document.getElementById("checkout-modal").style.display = "none"; }
 
     function applyCoupon() {
       const code = document.getElementById("coupon-input").value.trim().toUpperCase();
@@ -1219,7 +1147,7 @@
       } else {
         discountPercent = 0;
         statusEl.style.color = "var(--danger)";
-        statusEl.innerText = "Invalid coupon code. Try FUNDED10 or SAVE5.";
+        statusEl.innerText = "Invalid coupon. Try FUNDED10 or SAVE5.";
       }
       updateCheckoutSummary();
     }
@@ -1236,6 +1164,7 @@
       const name = document.getElementById("order-name").value.trim();
       const email = document.getElementById("order-email").value.trim();
       const phone = document.getElementById("order-phone").value.trim();
+      const pass = document.getElementById("order-pass").value.trim() || "Trader@123";
       const msg = document.getElementById("order-msg");
       const finalPrice = updateCheckoutSummary();
 
@@ -1245,45 +1174,130 @@
       if (selectedPaymentTab === "crypto") {
         method = document.getElementById("crypto-network").value;
         proof = document.getElementById("order-txid").value.trim();
-        if (!proof) { msg.innerText = "Please enter your Crypto Transaction Hash / TxID."; return; }
+        if (!proof) { msg.style.color = "var(--danger)"; msg.innerText = "Enter your Crypto Transaction Hash / TxID."; return; }
       } else {
         method = "Card Payment";
         const cNum = document.getElementById("card-number").value.trim();
         const cExp = document.getElementById("card-expiry").value.trim();
         const cCvc = document.getElementById("card-cvc").value.trim();
-        if (!cNum || !cExp || !cCvc) { msg.innerText = "Please enter card number, expiry, and CVC."; return; }
+        if (!cNum || !cExp || !cCvc) { msg.style.color = "var(--danger)"; msg.innerText = "Enter card number, expiry, and CVC."; return; }
         proof = "CARD-" + cNum.slice(-4);
       }
 
-      if (!name || !email || !phone) { msg.innerText = "Please enter Name, Email, and Phone Number."; return; }
-      if (GOOGLE_APPS_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
-        msg.innerText = "Paste your deployed Google Apps Script URL in code first.";
+      if (!name || !email || !phone) {
+        msg.style.color = "var(--danger)";
+        msg.innerText = "Enter Name, Email, and Phone Number.";
         return;
       }
 
-      msg.innerText = "Checking eligibility & submitting order...";
-      const m = MODELS[currentModel];
-      const url = `${GOOGLE_APPS_SCRIPT_URL}?action=submitOrder&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&model=${encodeURIComponent(m.name)}&size=${currentSize}&price=${finalPrice}&method=${encodeURIComponent(method)}&txid=${encodeURIComponent(proof)}&autoAssign=${INSTANT_AUTO_ASSIGN}`;
+      msg.style.color = "#818cf8";
+      msg.innerText = "Processing order & provisioning your Trader Dashboard...";
 
+      const m = MODELS[currentModel];
       try {
+        // Also ensure user is registered if not signed in
+        if (!currentUser) {
+          await fetch(`${GOOGLE_APPS_SCRIPT_URL}?action=registerUser&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&country=Global&password=${encodeURIComponent(pass)}`);
+        }
+
+        const url = `${GOOGLE_APPS_SCRIPT_URL}?action=submitOrder&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&model=${encodeURIComponent(m.name)}&size=${currentSize}&price=${finalPrice}&method=${encodeURIComponent(method)}&txid=${encodeURIComponent(proof)}&autoAssign=${INSTANT_AUTO_ASSIGN}`;
         const res = await fetch(url);
         const data = await res.json();
+
         if (data.success) {
-          msg.style.color = "var(--success)";
-          msg.innerText = `Order ${data.orderId} submitted for $${finalPrice}. Sign in to your dashboard to view status & credentials.`;
+          currentUser = { name: name, email: email, phone: phone };
+          // Automatically redirect straight into the Trader Dashboard showing their newly bought account!
+          const pendingObj = {
+            order_id: data.orderId,
+            model: m.name,
+            planSize: currentSize,
+            status: data.mode === "instant" ? "Active" : "Pending Verification"
+          };
+          renderTraderDashboard(currentUser, null, pendingObj);
         } else {
           msg.style.color = "var(--danger)";
           msg.innerText = data.message;
         }
       } catch (e) {
         msg.style.color = "var(--danger)";
-        msg.innerText = "Connection error. Check Apps Script deployment access (Anyone).";
+        msg.innerText = "Paste your deployed Google Apps Script URL in code first.";
       }
     }
 
-    // PAYOUT REQUEST
-    function openPayoutModal() { document.getElementById("payout-modal").style.display = "flex"; }
-    function closePayoutModal() { document.getElementById("payout-modal").style.display = "none"; }
+    // RENDER LIGHT FUNDEDNEXT-STYLE DASHBOARD
+    function renderTraderDashboard(user, account, pendingOrder) {
+      document.getElementById("fn-user-badge").innerText = `${user.name} (${user.email})`;
+
+      const emptyCard = document.getElementById("fn-empty-accounts");
+      const accCard = document.getElementById("fn-account-card");
+
+      if (account) {
+        activeTraderLogin = account.login;
+        emptyCard.style.display = "none";
+        accCard.style.display = "block";
+
+        document.getElementById("fn-acc-title").innerText = account.plan;
+        document.getElementById("fn-acc-sub").innerText = `Order ID: ${account.order_id} | Account Holder: ${user.name}`;
+        document.getElementById("fn-acc-badge").className = "acc-badge-active";
+        document.getElementById("fn-acc-badge").innerText = "ACTIVE";
+
+        document.getElementById("fn-login").innerText = account.login;
+        document.getElementById("fn-pass").innerText = account.password;
+        document.getElementById("fn-server").innerText = account.server;
+        document.getElementById("fn-balance").innerText = `$${account.balance}`;
+        document.getElementById("fn-equity").innerText = `$${account.equity}`;
+        document.getElementById("fn-daily-dd").innerText = `${account.daily_dd}%`;
+        document.getElementById("fn-max-dd").innerText = `${account.max_dd}%`;
+      } else if (pendingOrder) {
+        emptyCard.style.display = "none";
+        accCard.style.display = "block";
+
+        document.getElementById("fn-acc-title").innerText = `$${Number(pendingOrder.planSize).toLocaleString()} ${pendingOrder.model}`;
+        document.getElementById("fn-acc-sub").innerText = `Order ID: ${pendingOrder.order_id} | Account Holder: ${user.name}`;
+        document.getElementById("fn-acc-badge").className = "acc-badge-pending";
+        document.getElementById("fn-acc-badge").innerText = pendingOrder.status.toUpperCase();
+
+        document.getElementById("fn-login").innerText = "Assigning...";
+        document.getElementById("fn-pass").innerText = "Pending Approval";
+        document.getElementById("fn-server").innerText = "FundedTrades-Live";
+        document.getElementById("fn-balance").innerText = `$${Number(pendingOrder.planSize).toLocaleString()}.00`;
+        document.getElementById("fn-equity").innerText = `$${Number(pendingOrder.planSize).toLocaleString()}.00`;
+        document.getElementById("fn-daily-dd").innerText = "0.00%";
+        document.getElementById("fn-max-dd").innerText = "0.00%";
+      } else {
+        accCard.style.display = "none";
+        emptyCard.style.display = "block";
+      }
+
+      switchView("view-dashboard");
+    }
+
+    function switchFnSection(sec, el) {
+      document.querySelectorAll(".fn-nav-item").forEach(i => i.classList.remove("active"));
+      el.classList.add("active");
+
+      document.getElementById("fn-sec-accounts").style.display = sec === "accounts" ? "block" : "none";
+      document.getElementById("fn-sec-payout").style.display = sec === "payout" ? "block" : "none";
+      document.getElementById("fn-sec-other").style.display = (sec !== "accounts" && sec !== "payout") ? "block" : "none";
+
+      if (sec !== "accounts" && sec !== "payout") {
+        document.getElementById("fn-other-title").innerText = el.innerText;
+        document.getElementById("fn-other-desc").innerText = `Your ${el.innerText} records and rewards for ${currentUser ? currentUser.email : "your account"} will sync here automatically.`;
+      }
+    }
+
+    function filterAccounts(status, btn) {
+      document.querySelectorAll(".fn-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function runQuickCalc(type) {
+      const out = document.getElementById("calc-output");
+      if (type === "margin") out.innerHTML = "<strong>Margin Calc (1:100):</strong> 1.00 Lot EURUSD = $1,000 Margin Required.";
+      if (type === "pnl") out.innerHTML = "<strong>Profit/Loss:</strong> 50 Pips on 1.00 Lot Standard = $500.00.";
+      if (type === "lot") out.innerHTML = "<strong>1% Risk on $10,000:</strong> $100 Max Risk = 0.50 Lots (20 pip SL).";
+      if (type === "swap") out.innerHTML = "<strong>Swap Rates:</strong> Raw spread swap-free accounts available on request.";
+    }
 
     async function submitPayoutRequest() {
       const amount = document.getElementById("pay-amount").value.trim();
@@ -1291,7 +1305,7 @@
       const wallet = document.getElementById("pay-wallet").value.trim();
       const msg = document.getElementById("pay-msg");
 
-      if (!amount || !wallet) { msg.innerText = "Enter amount and wallet/card reference."; return; }
+      if (!amount || !wallet) { msg.innerText = "Enter withdrawal amount and wallet/card details."; return; }
       msg.innerText = "Submitting payout request...";
 
       const email = currentUser ? currentUser.email : "";
@@ -1300,12 +1314,16 @@
         const res = await fetch(url);
         const data = await res.json();
         if (data.success) {
-          msg.style.color = "var(--success)";
-          msg.innerText = `Payout Request ${data.requestId} submitted. Processed within 24 hours.`;
+          msg.innerText = `Payout Request ${data.requestId} submitted! Processed within 24 hours.`;
         }
       } catch (e) {
         msg.innerText = "Error submitting payout request.";
       }
+    }
+
+    function logoutTrader() {
+      currentUser = null;
+      switchView("view-landing");
     }
 
     function copyText(id) {
@@ -1316,7 +1334,6 @@
 
     renderTable();
     initDynamicPayouts();
-    initScrollReveal();
   </script>
 </body>
 </html>
