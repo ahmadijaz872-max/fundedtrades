@@ -142,7 +142,7 @@
     .rule-more { display: inline-block; margin-top: 12px; color: #818cf8; font-size: 0.82rem; font-weight: 700; }
 
     .fullpage-container { max-width: 1050px; margin: 0 auto; padding: 40px 5% 80px; }
-    .back-bar { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; }
+    .back-bar { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .full-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 34px; }
 
     .checkout-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; align-items: start; }
@@ -165,13 +165,28 @@
     .summary-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.92rem; }
     .summary-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.25rem; color: #fff; padding-top: 14px; }
 
+    /* FULL WINDOW CHALLENGE VIEW FROM DASHBOARD */
+    #view-challenge-window { background: var(--dash-bg); color: var(--dash-text); }
+    .cw-topbar {
+      background: #ffffff; border-bottom: 1px solid var(--dash-border);
+      padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 95;
+    }
+    .cw-container { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
+    .cw-card {
+      background: #ffffff; border: 1px solid var(--dash-border); border-radius: 18px;
+      padding: 28px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    .cw-table th { background: #f8fafc; color: #475569; border-bottom: 1px solid var(--dash-border); }
+    .cw-table td { border-bottom: 1px solid var(--dash-border); color: #0f172a; }
+
+    /* DASHBOARD */
     #view-dashboard { background: var(--dash-bg); color: var(--dash-text); }
 
     .fn-topbar {
       background: #ffffff; border-bottom: 1px solid var(--dash-border);
       padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 90;
     }
-    .fn-logo { font-size: 1.35rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+    .fn-logo { font-size: 1.35rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .fn-logo span { color: var(--primary); }
     .fn-top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .fn-btn-primary {
@@ -187,8 +202,12 @@
       background: #f1f5f9; color: #1e293b; border: 1px solid var(--dash-border); padding: 9px 14px;
       border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
     }
+    .fn-btn-locked {
+      background: #e2e8f0; color: #64748b; border: 1px solid #cbd5e1; padding: 9px 14px;
+      border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: not-allowed; opacity: 0.85;
+    }
 
-    .fn-shell { display: grid; grid-template-columns: 245px 1fr 310px; min-height: calc(100vh - 64px); }
+    .fn-shell { display: grid; grid-template-columns: 245px 1fr 320px; min-height: calc(100vh - 64px); }
 
     .fn-sidebar {
       background: var(--dash-sidebar); border-right: 1px solid var(--dash-border);
@@ -196,11 +215,20 @@
     }
     .fn-menu-label { font-size: 0.72rem; font-weight: 700; color: #64748b; letter-spacing: 0.8px; padding: 0 12px 10px; }
     .fn-nav-item {
-      display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 10px;
       color: #334155; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-bottom: 4px; transition: 0.2s;
     }
     .fn-nav-item:hover { background: rgba(91, 92, 230, 0.08); color: var(--primary); }
     .fn-nav-item.active { background: var(--dash-active-pill); color: var(--dash-active-text); font-weight: 700; }
+    .fn-nav-item.locked-nav { color: #94a3b8; }
+    .lock-pill {
+      font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: #fee2e2; color: #b91c1c;
+    }
+    .unlock-pill {
+      font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: #dcfce7; color: #15803d;
+    }
 
     .fn-promo-box {
       background: #e2e8f0; border-radius: 12px; padding: 14px; margin-top: 20px; font-size: 0.82rem; color: #1e293b;
@@ -224,7 +252,7 @@
 
     .fn-center-card {
       background: #ffffff; border: 1px solid var(--dash-border); border-radius: 16px;
-      padding: 32px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); margin-bottom: 22px;
+      padding: 28px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); margin-bottom: 22px;
     }
     .fn-empty-state { text-align: center; padding: 40px 20px; }
     .fn-empty-icon {
@@ -232,18 +260,72 @@
       display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 16px;
     }
 
+    /* REFERENCE SCREENSHOT ACCOUNT LIST CARD */
+    .ref-acc-card {
+      background: #ffffff; border: 1px solid var(--dash-border); border-radius: 14px;
+      padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .ref-acc-left { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .ref-plan-box {
+      background: #f8fafc; border: 1px solid var(--dash-border); border-radius: 12px;
+      padding: 14px 18px; min-width: 145px;
+    }
+    .ref-plan-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; color: #4f46e5;
+      background: #eef2ff; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;
+    }
+    .ref-plan-size { font-size: 1.4rem; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .ref-plan-phase { font-size: 0.72rem; font-weight: 700; color: #64748b; letter-spacing: 0.4px; margin-top: 2px; }
+
+    .ref-bal-label { font-size: 0.8rem; font-weight: 600; color: #64748b; }
+    .ref-bal-val { font-size: 1.65rem; font-weight: 800; color: #0f172a; line-height: 1.25; }
+    .ref-meta-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; font-size: 0.82rem; }
+    .ref-profit-pos { color: #059669; font-weight: 700; }
+    .ref-profit-neg { color: #dc2626; font-weight: 700; }
+    .ref-chip {
+      background: #f1f5f9; color: #334155; padding: 3px 9px; border-radius: 6px; font-weight: 700; font-size: 0.76rem;
+    }
+
+    /* ACCOUNT DETAILS VIEW (REF SS 2) */
     .acc-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--dash-border); padding-bottom: 16px; margin-bottom: 18px; }
     .acc-badge-active { background: #dcfce7; color: #15803d; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
-    .acc-badge-pending { background: #fef3c7; color: #b45309; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+    .acc-badge-breached { background: #fee2e2; color: #b91c1c; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+    .acc-badge-passed { background: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
 
-    .fn-cred-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .fn-cred-item { background: #f8fafc; border: 1px solid var(--dash-border); border-radius: 10px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
-    .fn-copy { background: #e0e7ff; color: var(--primary); border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .detail-tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--dash-border); margin-bottom: 20px; flex-wrap: wrap; }
+    .detail-tab {
+      padding: 8px 4px 12px; font-weight: 700; font-size: 0.9rem; color: var(--dash-muted);
+      cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .detail-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
-    .fn-metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .fn-metric-box { background: #f8fafc; border: 1px solid var(--dash-border); border-radius: 12px; padding: 14px; }
-    .fn-metric-box small { color: var(--dash-muted); font-size: 0.78rem; font-weight: 600; }
-    .fn-metric-box h4 { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
+    .obj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .obj-box {
+      background: #f8fafc; border: 1px solid var(--dash-border); border-radius: 12px; padding: 14px;
+    }
+    .obj-box small { color: var(--dash-muted); font-size: 0.76rem; font-weight: 700; display: block; }
+    .obj-box h4 { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 4px 0; }
+    .obj-sub { font-size: 0.78rem; font-weight: 700; color: #475569; }
+
+    .overview-split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .summary-kv { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; }
+    .summary-kv span { color: #64748b; }
+    .summary-kv strong { color: #0f172a; }
+
+    .sim-trade-box {
+      background: #f8fafc; border: 1px solid var(--dash-border); border-radius: 14px; padding: 16px; margin-bottom: 18px;
+    }
+    .sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+
+    .breach-banner {
+      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+      padding: 14px 18px; border-radius: 12px; margin-bottom: 18px; font-size: 0.88rem; font-weight: 700;
+    }
+    .pass-banner {
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      padding: 14px 18px; border-radius: 12px; margin-bottom: 18px; font-size: 0.88rem; font-weight: 700;
+    }
 
     .fn-right-col { padding: 24px 20px 24px 0; display: flex; flex-direction: column; gap: 18px; }
     .fn-widget-card { background: #ffffff; border: 1px solid var(--dash-border); border-radius: 16px; padding: 18px; }
@@ -259,12 +341,15 @@
     .fn-calc-btn:hover { border-color: var(--primary); color: var(--primary); background: #eef2ff; }
 
     .fn-input {
-      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--dash-border);
-      background: #f8fafc; color: #0f172a; font-size: 0.9rem; margin-top: 4px;
+      width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--dash-border);
+      background: #ffffff; color: #0f172a; font-size: 0.88rem;
     }
 
     footer { border-top: 1px solid var(--border); padding: 40px 5%; text-align: center; color: var(--text-muted); font-size: 0.84rem; }
 
+    @media (max-width: 1120px) {
+      .overview-split { grid-template-columns: 1fr; }
+    }
     @media (max-width: 1050px) {
       .fn-shell { grid-template-columns: 220px 1fr; }
       .fn-right-col { display: none; }
@@ -304,9 +389,9 @@
     </nav>
 
     <div class="hero">
-      <div class="hero-pill">15% Profit Share From Challenge Phase / Instant Demo Allotment</div>
+      <div class="hero-pill">5% Daily Loss / 10% Max Loss / 8% Phase 1 & 5% Phase 2 Target</div>
       <h1>Empowering Promising Traders With <span>Up To $300K</span> Capital</h1>
-      <p>Trade on raw spreads, zero time limits, balance-based drawdown, and receive instant demo credentials upon purchase.</p>
+      <p>Trade with clear 5% daily loss and 10% maximum drawdown rules, 8% Phase 1 & 5% Phase 2 profit targets, and instant demo credentials.</p>
       <div class="hero-btns">
         <a href="#models" class="btn btn-primary">Get Funded Now</a>
         <button class="btn btn-outline" onclick="openAuthView('signup')">Create Trader Account</button>
@@ -328,9 +413,9 @@
       </div>
 
       <div class="stats-grid">
-        <div class="stat-item"><h3>140+</h3><p>Supported Countries</p></div>
-        <div class="stat-item"><h3>Under 24 Hrs</h3><p>Payout Guarantee</p></div>
-        <div class="stat-item"><h3>Up to 95%</h3><p>Trader Profit Split</p></div>
+        <div class="stat-item"><h3>5% / 10%</h3><p>Daily / Max Loss Limits</p></div>
+        <div class="stat-item"><h3>8% / 5%</h3><p>Phase 1 / Phase 2 Target</p></div>
+        <div class="stat-item"><h3>7 Days</h3><p>Live Trade History Log</p></div>
         <div class="stat-item"><h3>4.9 / 5</h3><p>Verified Trader Rating</p></div>
       </div>
     </div>
@@ -376,7 +461,7 @@
             <div style="color: var(--text-muted); font-size: 0.9rem;">Selected Plan: <strong id="selected-summary" style="color:#fff;">Stellar 2-Step / $10,000</strong></div>
             <div class="price-tag" id="plan-price">$99 <span>/ One-Time Fee (100% Refundable)</span></div>
           </div>
-          <button class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem;" onclick="openCheckoutView()">
+          <button class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem;" onclick="openCheckoutView('view-landing')">
             Proceed to Checkout
           </button>
         </div>
@@ -386,25 +471,25 @@
     <section id="rules">
       <div class="section-header">
         <h2>Trading Rules & Guidelines</h2>
-        <p>Click any rule card below to open its full rulebook page.</p>
+        <p>Every account follows strict risk, profit target, and payout unlock rules.</p>
       </div>
       <div class="features-grid">
-        <div class="feature-card" onclick="openRuleView('profit_share')">
-          <div class="feature-icon">15%</div>
-          <h3>15% Profit Share From Phase 1</h3>
-          <p>Earn 15% of the profits generated during evaluation phases once you reach the Funded stage.</p>
+        <div class="feature-card" onclick="openRuleView('profit_target')">
+          <div class="feature-icon">8% / 5%</div>
+          <h3>Phase 1 (8%) & Phase 2 (5%) Target</h3>
+          <p>Reach 8% profit in Phase 1 and 5% in Phase 2. Payout & certificate unlock after passing.</p>
           <span class="rule-more">Open Full Rule Page</span>
         </div>
         <div class="feature-card" onclick="openRuleView('daily_dd')">
-          <div class="feature-icon">DD</div>
-          <h3>Balance-Based Drawdown</h3>
-          <p>Daily loss limit is calculated on starting daily balance rather than floating equity peaks.</p>
+          <div class="feature-icon">5% / 10%</div>
+          <h3>5% Daily & 10% Max Loss Rule</h3>
+          <p>Exceeding 5% daily loss or 10% account loss automatically breaches and disables the account.</p>
           <span class="rule-more">Open Full Rule Page</span>
         </div>
-        <div class="feature-card" onclick="openRuleView('time_limit')">
-          <div class="feature-icon">∞</div>
-          <h3>No Time Limits</h3>
-          <p>Complete your profit target at your own pace with zero time restrictions across phases.</p>
+        <div class="feature-card" onclick="openRuleView('payout_lock')">
+          <div class="feature-icon">LOCK</div>
+          <h3>Payout & Certificate Lock</h3>
+          <p>Withdrawal, payout, and certificate options stay locked until profit target is completed & passed.</p>
           <span class="rule-more">Open Full Rule Page</span>
         </div>
       </div>
@@ -490,13 +575,13 @@
   <!-- VIEW 4: FULL-PAGE PLAN CHECKOUT VIEW -->
   <div id="view-checkout" class="app-view">
     <nav class="top-nav">
-      <div class="logo" onclick="switchView('view-landing')">FUNDED<span>TRADES</span></div>
-      <button class="btn btn-outline" onclick="switchView('view-landing')">Change Plan</button>
+      <div class="logo" onclick="switchView(checkoutReturnView)">FUNDED<span>TRADES</span></div>
+      <button class="btn btn-outline" onclick="switchView(checkoutReturnView)">Back</button>
     </nav>
     <div class="fullpage-container">
       <div class="back-bar">
         <h2 id="checkout-page-title">Plan Checkout</h2>
-        <button class="btn btn-outline" onclick="switchView('view-landing')">Back to Plans</button>
+        <button class="btn btn-outline" onclick="switchView(checkoutReturnView)">Back to Previous Screen</button>
       </div>
 
       <div class="checkout-grid">
@@ -578,7 +663,7 @@
           <h3 style="margin-bottom:14px;">Order Summary</h3>
           <div class="summary-line"><span>Funding Model</span><strong id="sum-model" style="color:#fff;">Stellar 2-Step</strong></div>
           <div class="summary-line"><span>Account Size</span><strong id="sum-size" style="color:#fff;">$10,000</strong></div>
-          <div class="summary-line"><span>Demo Allotment</span><strong style="color:var(--success);">Instant from Pool</strong></div>
+          <div class="summary-line"><span>Rules Applied</span><strong style="color:#a5b4fc;">5% Daily / 10% Max Loss</strong></div>
           <div class="summary-line"><span>Base Fee</span><span id="sum-base">$99.00</span></div>
           <div class="summary-line"><span>Coupon Discount</span><span id="sum-discount" style="color:var(--success);">-$0.00</span></div>
           <div class="summary-total"><span>Total Due</span><span id="sum-final" style="color:#818cf8;">$99.00</span></div>
@@ -596,17 +681,62 @@
     </div>
   </div>
 
-  <!-- VIEW 5: LIGHT FUNDEDNEXT-STYLE TRADER DASHBOARD -->
+  <!-- VIEW 5: FULL WINDOW CHALLENGE ACCOUNTS VIEW (OPENED FROM DASHBOARD) -->
+  <div id="view-challenge-window" class="app-view">
+    <div class="cw-topbar">
+      <div class="fn-logo" onclick="backToDashboardFromChallenge()">FUNDED<span>TRADES</span> <span style="font-size:0.75rem; background:#eef2ff; color:#4f46e5; padding:3px 9px; border-radius:6px;">Challenge Window</span></div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="fn-btn-soft" onclick="backToDashboardFromChallenge()">Back to Dashboard</button>
+      </div>
+    </div>
+
+    <div class="cw-container">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <div>
+          <h2 style="font-size:1.6rem; font-weight:800; color:#0f172a;">Select Challenge Account</h2>
+          <p style="color:#64748b; font-size:0.9rem;">All accounts enforce 5% Daily Loss, 10% Max Loss, 8% Phase 1 & 5% Phase 2 Profit Targets.</p>
+        </div>
+        <button class="fn-btn-soft" onclick="backToDashboardFromChallenge()">Back to Dashboard</button>
+      </div>
+
+      <div class="cw-card">
+        <div class="tabs-row" style="justify-content:flex-start; margin-bottom:16px;">
+          <button class="fn-pill active" id="cw-model-stellar2" onclick="selectChallengeModel('stellar2')">Stellar 2-Step</button>
+          <button class="fn-pill" id="cw-model-stellar1" onclick="selectChallengeModel('stellar1')">Stellar 1-Step</button>
+          <button class="fn-pill" id="cw-model-express" onclick="selectChallengeModel('express')">Express Model</button>
+        </div>
+
+        <div class="table-wrapper" style="border-color:var(--dash-border);">
+          <table class="cw-table">
+            <thead>
+              <tr>
+                <th>Account Size</th>
+                <th>Phase 1 Target (8%)</th>
+                <th>Phase 2 Target (5%)</th>
+                <th>Daily Loss (5%)</th>
+                <th>Max Loss (10%)</th>
+                <th>Fee</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cw-accounts-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 6: TRADER DASHBOARD -->
   <div id="view-dashboard" class="app-view">
     <div class="fn-topbar">
-      <div class="fn-logo">FUNDED<span>TRADES</span></div>
+      <div class="fn-logo" onclick="returnToMainDashboard()">FUNDED<span>TRADES</span></div>
       <div class="fn-top-actions">
         <span style="display:inline-flex; align-items:center; gap:6px; background:#dcfce7; color:#15803d; padding:4px 10px; border-radius:20px; font-size:0.78rem; font-weight:700;">
           <span style="width:7px; height:7px; border-radius:50%; background:#16a34a;"></span> Online
         </span>
         <span id="fn-user-badge" style="font-size:0.85rem; font-weight:600; color:#475569;">Trader</span>
         <button class="fn-btn-green" onclick="openDepositSection()">+ Deposit Funds</button>
-        <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">Buy Account</button>
+        <button class="fn-btn-primary" onclick="openFullChallengeWindow()">Start Challenge</button>
         <button class="fn-btn-soft" onclick="logoutTrader()">Sign Out</button>
       </div>
     </div>
@@ -615,85 +745,258 @@
       <aside class="fn-sidebar">
         <div>
           <div class="fn-menu-label">MENUBAR</div>
-          <div class="fn-nav-item active" id="nav-accounts" onclick="switchFnSection('accounts', this)">Accounts</div>
-          <div class="fn-nav-item" id="nav-deposit" onclick="switchFnSection('deposit', this)">Deposit Funds</div>
-          <div class="fn-nav-item" onclick="switchFnSection('refer', this)">Refer & Earn</div>
-          <div class="fn-nav-item" onclick="switchFnSection('offers', this)">My Offers</div>
-          <div class="fn-nav-item" onclick="switchFnSection('competitions', this)">Competitions</div>
-          <div class="fn-nav-item" onclick="switchFnSection('certificates', this)">Certificates</div>
-          <div class="fn-nav-item" onclick="switchFnSection('transactions', this)">Transactions</div>
-          <div class="fn-nav-item" onclick="switchFnSection('support', this)">Help & Support</div>
+          <div class="fn-nav-item active" id="nav-accounts" onclick="switchFnSection('accounts', this)">
+            <span>Accounts</span>
+          </div>
+          <div class="fn-nav-item" id="nav-deposit" onclick="switchFnSection('deposit', this)">
+            <span>Deposit Funds</span>
+          </div>
+          <div class="fn-nav-item locked-nav" id="nav-payout" onclick="handleLockedMenuClick('Payout / Withdrawal', this)">
+            <span>Payout</span>
+            <span class="lock-pill" id="badge-payout">LOCKED</span>
+          </div>
+          <div class="fn-nav-item" id="nav-refer" onclick="switchFnSection('other', this)">
+            <span>Refer & Earn</span>
+          </div>
+          <div class="fn-nav-item" id="nav-offers" onclick="switchFnSection('other', this)">
+            <span>My Offers</span>
+          </div>
+          <div class="fn-nav-item" id="nav-competitions" onclick="switchFnSection('other', this)">
+            <span>Competitions</span>
+          </div>
+          <div class="fn-nav-item locked-nav" id="nav-certificates" onclick="handleLockedMenuClick('Certificates', this)">
+            <span>Certificates</span>
+            <span class="lock-pill" id="badge-certificates">LOCKED</span>
+          </div>
+          <div class="fn-nav-item" id="nav-transactions" onclick="switchFnSection('other', this)">
+            <span>Transactions</span>
+          </div>
+          <div class="fn-nav-item" id="nav-support" onclick="switchFnSection('other', this)">
+            <span>Help & Support</span>
+          </div>
         </div>
 
         <div class="fn-promo-box">
-          <strong>FT Markets</strong>
-          <p style="color:#475569; font-size:0.78rem; margin-top:4px;">Instant demo account delivery & fast deposit verification.</p>
+          <strong>Strict Account Rules</strong>
+          <p style="color:#475569; font-size:0.78rem; margin-top:4px;">5% Daily Loss • 10% Max Loss • 8% P1 / 5% P2 Target. Payout & Certificate unlock after passing.</p>
         </div>
       </aside>
 
       <main class="fn-main">
+        <!-- ACCOUNTS LIST & ACCOUNT DETAILS -->
         <div id="fn-sec-accounts">
           <div class="fn-subtabs">
-            <div class="fn-subtab active">CFDs</div>
-            <div class="fn-subtab">Futures</div>
+            <div class="fn-subtab active" id="subtab-cfds" onclick="switchAssetTab('CFDs', this)">CFDs</div>
+            <div class="fn-subtab" id="subtab-futures" onclick="switchAssetTab('Futures', this)">Futures</div>
           </div>
 
           <div class="fn-filter-bar">
             <div class="fn-pills">
-              <button class="fn-pill active">Active</button>
-              <button class="fn-pill">Inactive</button>
-              <button class="fn-pill">Breached</button>
+              <button class="fn-pill active" id="filter-active" onclick="filterAccountsByStatus('Active', this)">Active</button>
+              <button class="fn-pill" id="filter-inactive" onclick="filterAccountsByStatus('Inactive', this)">Inactive</button>
+              <button class="fn-pill" id="filter-breached" onclick="filterAccountsByStatus('Breached', this)">Breached</button>
             </div>
-            <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">+ Start Challenge</button>
+            <button class="fn-btn-primary" onclick="openFullChallengeWindow()">+ Start Challenge</button>
           </div>
 
+          <!-- EMPTY STATE WHEN NO ACCOUNT -->
           <div id="fn-empty-accounts" class="fn-center-card fn-empty-state">
             <div class="fn-empty-icon">+</div>
             <h3 style="font-size:1.2rem; margin-bottom:6px;">You don't have any accounts yet</h3>
-            <p style="color:var(--dash-muted); font-size:0.9rem; margin-bottom:20px;">Select any account size and your pre-configured demo version will be allotted automatically.</p>
-            <div style="display:flex; justify-content:center; gap:12px;">
-              <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">Start Challenge</button>
+            <p style="color:var(--dash-muted); font-size:0.9rem; margin-bottom:20px;">Click Start Challenge to open the full account selector window or deposit funds.</p>
+            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+              <button class="fn-btn-primary" onclick="openFullChallengeWindow()">Start Challenge</button>
               <button class="fn-btn-green" onclick="openDepositSection()">Deposit Funds</button>
             </div>
           </div>
 
-          <div id="fn-account-card" class="fn-center-card" style="display:none;">
+          <!-- REFERENCE SCREENSHOT ACCOUNT LIST CARD -->
+          <div id="fn-account-list-view" style="display:none;">
+            <div class="ref-acc-card">
+              <div class="ref-acc-left">
+                <div class="ref-plan-box">
+                  <div class="ref-plan-tag" id="ref-model-tag">Stellar 2-Step</div>
+                  <div class="ref-plan-size" id="ref-size-label">$50K</div>
+                  <div class="ref-plan-phase" id="ref-phase-label">PHASE 1 CHALLENGE</div>
+                </div>
+                <div>
+                  <div class="ref-bal-label">Current Balance</div>
+                  <div class="ref-bal-val" id="ref-current-balance">$50,000.00</div>
+                  <div class="ref-meta-row">
+                    <span id="ref-profit-text" class="ref-profit-pos">▲ Profit: $0.00</span>
+                    <span class="ref-chip">Login: <span id="ref-login-id">35548598</span></span>
+                    <span class="ref-chip">MT5</span>
+                    <span class="ref-chip" id="ref-status-chip">Active</span>
+                  </div>
+                </div>
+              </div>
+              <button class="fn-btn-primary" onclick="openAccountDetailsView()">View details</button>
+            </div>
+          </div>
+
+          <!-- ACCOUNT DETAILS VIEW (REFERENCE SCREENSHOT 2) -->
+          <div id="fn-account-details-view" class="fn-center-card" style="display:none;">
             <div class="acc-header-row">
-              <div>
-                <h3 id="fn-acc-title" style="font-size:1.2rem;">$10,000 Stellar 2-Step</h3>
-                <small id="fn-acc-sub" style="color:var(--dash-muted);">Order ID: FT-100001</small>
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <button class="fn-btn-soft" onclick="backToAccountListView()">← Back to Accounts</button>
+                <div>
+                  <h3 style="font-size:1.25rem; color:#0f172a;">Login ID : <span id="det-login-id">35548598</span></h3>
+                  <small id="det-sub-meta" style="color:var(--dash-muted);"></small>
+                </div>
               </div>
-              <span id="fn-acc-badge" class="acc-badge-active">ACTIVE</span>
-            </div>
-
-            <div class="fn-cred-grid">
-              <div class="fn-cred-item">
-                <div><small style="color:var(--dash-muted);">Allotted MT5 Login</small><div id="fn-login" style="font-weight:800;">--</div></div>
-                <button class="fn-copy" onclick="copyText('fn-login')">Copy</button>
-              </div>
-              <div class="fn-cred-item">
-                <div><small style="color:var(--dash-muted);">Allotted Password</small><div id="fn-pass" style="font-weight:800;">--</div></div>
-                <button class="fn-copy" onclick="copyText('fn-pass')">Copy</button>
-              </div>
-              <div class="fn-cred-item">
-                <div><small style="color:var(--dash-muted);">Server</small><div id="fn-server" style="font-weight:800;">--</div></div>
-                <button class="fn-copy" onclick="copyText('fn-server')">Copy</button>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span id="det-status-badge" class="acc-badge-active">Active</span>
+                <span style="font-size:0.8rem; color:#64748b; font-weight:600;" id="det-cycle-dates">Trading Cycle</span>
               </div>
             </div>
 
-            <div class="fn-metrics-row">
-              <div class="fn-metric-box"><small>Account Size / Balance</small><h4 id="fn-balance">$10,000.00</h4></div>
-              <div class="fn-metric-box"><small>Current Equity</small><h4 id="fn-equity">$10,000.00</h4></div>
-              <div class="fn-metric-box"><small>Daily Drawdown</small><h4 id="fn-daily-dd">0.00%</h4></div>
-              <div class="fn-metric-box"><small>Max Drawdown</small><h4 id="fn-max-dd">0.00%</h4></div>
+            <div id="det-alert-box"></div>
+
+            <div class="detail-tabs">
+              <div class="detail-tab active" id="dtab-overview" onclick="switchDetailTab('overview', this)">Overview</div>
+              <div class="detail-tab" id="dtab-calendar" onclick="switchDetailTab('calendar', this)">Calendar</div>
+              <div class="detail-tab" id="dtab-history" onclick="switchDetailTab('history', this)">History (7 Days)</div>
+              <div class="detail-tab" id="dtab-platform" onclick="switchDetailTab('platform', this)">Platform</div>
+            </div>
+
+            <!-- OVERVIEW TAB -->
+            <div id="dsec-overview">
+              <div class="obj-grid">
+                <div class="obj-box">
+                  <small>Profit Target (<span id="det-target-pct-label">8%</span>)</small>
+                  <h4 id="det-profit-target-amt">$4,000.00</h4>
+                  <div class="obj-sub" id="det-profit-progress-txt">Result: $0.00 (0.0%)</div>
+                </div>
+                <div class="obj-box">
+                  <small>Phase 2 Target (5%)</small>
+                  <h4 id="det-p2-target-amt">$2,500.00</h4>
+                  <div class="obj-sub" id="det-p2-status-txt">After Phase 1 (8%)</div>
+                </div>
+                <div class="obj-box">
+                  <small>Daily Loss Limit (-5%)</small>
+                  <h4 id="det-daily-limit-amt">$2,500.00</h4>
+                  <div class="obj-sub" id="det-daily-rem-txt">Remaining: $2,500.00</div>
+                </div>
+                <div class="obj-box">
+                  <small>Max Loss Limit (-10%)</small>
+                  <h4 id="det-max-limit-amt">$5,000.00</h4>
+                  <div class="obj-sub" id="det-max-rem-txt">Remaining: $5,000.00</div>
+                </div>
+              </div>
+
+              <!-- LIVE TRADE SIMULATOR / EXECUTION -->
+              <div class="sim-trade-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <strong style="font-size:0.92rem; color:#0f172a;">Execute / Simulate Live Trade (Updates Balance, Daily DD, Max DD & 7-Day History)</strong>
+                  <span style="font-size:0.78rem; color:#64748b;">5% Daily / 10% Max Loss Auto-Breach Active</span>
+                </div>
+                <div class="sim-controls">
+                  <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:#475569;">Symbol</label>
+                    <select id="trade-symbol" class="fn-input">
+                      <option value="XAUUSD">XAUUSD (Gold)</option>
+                      <option value="EURUSD">EURUSD</option>
+                      <option value="GBPUSD">GBPUSD</option>
+                      <option value="US30">US30</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:#475569;">Type</label>
+                    <select id="trade-side" class="fn-input">
+                      <option value="BUY">BUY</option>
+                      <option value="SELL">SELL</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:#475569;">Lot Size</label>
+                    <input type="number" id="trade-lots" class="fn-input" value="1.00" step="0.1" />
+                  </div>
+                  <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:#475569;">Result P&L ($)</label>
+                    <input type="number" id="trade-pnl" class="fn-input" placeholder="+500 or -2600" />
+                  </div>
+                  <div style="display:flex; align-items:flex-end;">
+                    <button id="btn-execute-trade" class="fn-btn-primary" style="width:100%; padding:10px;" onclick="executeSimulatedTrade()">Run Trade</button>
+                  </div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+                  <button id="btn-withdraw-action" class="fn-btn-locked" onclick="handleWithdrawalClick()">Withdrawal / Payout (Locked)</button>
+                  <button id="btn-cert-action" class="fn-btn-locked" onclick="handleCertificateClick()">Certificate (Locked)</button>
+                </div>
+                <p id="trade-feedback" style="margin-top:10px; font-size:0.84rem; font-weight:700;"></p>
+              </div>
+
+              <div class="overview-split">
+                <div class="obj-box" style="background:#fff;">
+                  <h4 style="font-size:0.95rem; margin-bottom:10px;">Account Status & Drawdown Tracker</h4>
+                  <div class="summary-kv"><span>Current Phase</span><strong id="det-phase-val">Phase 1 (Target 8%)</strong></div>
+                  <div class="summary-kv"><span>Daily Loss Used (Limit 5%)</span><strong id="det-daily-used-val">$0.00 (0.00%)</strong></div>
+                  <div class="summary-kv"><span>Max Loss Used (Limit 10%)</span><strong id="det-max-used-val">$0.00 (0.00%)</strong></div>
+                  <div class="summary-kv"><span>Payout & Certificate Status</span><strong id="det-unlock-status" style="color:#dc2626;">Locked (Target Incomplete)</strong></div>
+                </div>
+
+                <div class="obj-box" style="background:#fff;">
+                  <h4 style="font-size:0.95rem; margin-bottom:10px;">Account Balance Summary</h4>
+                  <div class="summary-kv"><span>Current balance</span><strong id="sum-cur-bal">$50,000.00</strong></div>
+                  <div class="summary-kv"><span>Initial balance</span><strong id="sum-init-bal">$50,000.00</strong></div>
+                  <div class="summary-kv"><span>Equity</span><strong id="sum-equity">$50,000.00</strong></div>
+                  <div class="summary-kv"><span>Profit/Loss</span><strong id="sum-pnl">$0.00</strong></div>
+                  <div class="summary-kv"><span>Floating Profit/Loss</span><strong>$0.00</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CALENDAR TAB -->
+            <div id="dsec-calendar" style="display:none;">
+              <h4 style="margin-bottom:10px; color:#0f172a;">Live Trading Calendar (<span id="cal-month-heading"></span>)</h4>
+              <p style="font-size:0.84rem; color:#64748b; margin-bottom:14px;">Today's date is highlighted automatically based on your live system clock.</p>
+              <div id="full-live-calendar" style="display:grid; grid-template-columns:repeat(7, 1fr); gap:8px; text-align:center;"></div>
+            </div>
+
+            <!-- 7 DAYS HISTORY TAB -->
+            <div id="dsec-history" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h4 style="color:#0f172a;">7 Days Trade History</h4>
+                <span style="font-size:0.78rem; color:#64748b; font-weight:600;">Showing last 7 days trades</span>
+              </div>
+              <div class="table-wrapper" style="border-color:var(--dash-border);">
+                <table class="cw-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Symbol</th>
+                      <th>Side</th>
+                      <th>Lots</th>
+                      <th>P&L ($)</th>
+                      <th>Balance After</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-7d-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- PLATFORM TAB -->
+            <div id="dsec-platform" style="display:none;">
+              <h4 style="margin-bottom:12px; color:#0f172a;">MT5 Credentials & Server Info</h4>
+              <div class="summary-kv"><span>Platform</span><strong>MetaTrader 5 (MT5)</strong></div>
+              <div class="summary-kv"><span>Login ID</span><strong id="plat-login">--</strong></div>
+              <div class="summary-kv"><span>Investor / Master Pass</span><strong id="plat-pass">--</strong></div>
+              <div class="summary-kv"><span>Server</span><strong id="plat-server">--</strong></div>
             </div>
           </div>
         </div>
 
+        <!-- DEPOSIT FUNDS SECTION -->
         <div id="fn-sec-deposit" style="display:none;">
           <div class="fn-center-card">
-            <h3 style="margin-bottom:6px;">Deposit Funds Box</h3>
-            <p style="color:var(--dash-muted); font-size:0.88rem; margin-bottom:18px;">Send funds to the official wallet below and submit your deposit details. It will immediately appear in the Admin Google Sheet.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <div>
+                <h3 style="margin-bottom:4px;">Deposit Funds Box</h3>
+                <p style="color:var(--dash-muted); font-size:0.88rem;">Send funds to official wallet and submit deposit details.</p>
+              </div>
+              <button class="fn-btn-soft" onclick="returnToMainDashboard()">Back to Dashboard</button>
+            </div>
 
             <div style="background:#eef2ff; border:1px dashed #6366f1; padding:14px; border-radius:10px; margin-bottom:18px; max-width:520px;">
               <small style="color:#475569; font-weight:600;">Official USDT (TRC20) Deposit Wallet:</small>
@@ -731,10 +1034,15 @@
           </div>
         </div>
 
+        <!-- OTHER DASHBOARD SECTIONS WITH BACK TO DASHBOARD OPTION -->
         <div id="fn-sec-other" style="display:none;">
           <div class="fn-center-card">
-            <h3 id="fn-other-title" style="margin-bottom:8px;">Section</h3>
-            <p id="fn-other-desc" style="color:var(--dash-muted); font-size:0.92rem;">Your activity will appear here automatically.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <h3 id="fn-other-title" style="margin:0;">Section</h3>
+              <button class="fn-btn-soft" onclick="returnToMainDashboard()">Back to Dashboard</button>
+            </div>
+            <p id="fn-other-desc" style="color:var(--dash-muted); font-size:0.92rem; margin-bottom:18px;">Your activity will appear here automatically.</p>
+            <button class="fn-btn-primary" onclick="returnToMainDashboard()">Back to Dashboard</button>
           </div>
         </div>
       </main>
@@ -746,17 +1054,13 @@
           <button class="fn-btn-green" style="width:100%;" onclick="openDepositSection()">Open Deposit Form</button>
         </div>
 
+        <!-- LIVE CURRENT DATE CALENDAR WIDGET -->
         <div class="fn-widget-card">
-          <div style="font-weight:700; font-size:0.88rem; margin-bottom:12px;">Economic Calendar</div>
-          <div class="fn-week-strip">
-            <div class="fn-day">SUN<br>22</div>
-            <div class="fn-day">MON<br>23</div>
-            <div class="fn-day">TUE<br>24</div>
-            <div class="fn-day">WED<br>25</div>
-            <div class="fn-day">THU<br>26</div>
-            <div class="fn-day">FRI<br>27</div>
-            <div class="fn-day today">SAT<br>28</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-weight:700; font-size:0.88rem;">Live Calendar</span>
+            <span id="sidebar-cal-month" style="font-size:0.75rem; font-weight:700; color:var(--primary);"></span>
           </div>
+          <div class="fn-week-strip" id="sidebar-live-week"></div>
         </div>
 
         <div class="fn-widget-card">
@@ -783,14 +1087,68 @@
     document.getElementById("dash-wallet").innerText = OFFICIAL_WALLET_ADDRESS;
 
     let currentUser = null;
+    let currentAccount = null;
     let presenceTimer = null;
     let selectedPaymentTab = "crypto";
     let discountPercent = 0;
+    let checkoutReturnView = "view-landing";
+    let challengeWindowModel = "stellar2";
 
     function switchView(viewId) {
       document.querySelectorAll(".app-view").forEach(v => v.classList.remove("active-view"));
       document.getElementById(viewId).classList.add("active-view");
       window.scrollTo(0, 0);
+    }
+
+    function returnToMainDashboard() {
+      switchFnSection("accounts", document.getElementById("nav-accounts"));
+      backToAccountListView();
+      switchView("view-dashboard");
+    }
+
+    function openFullChallengeWindow() {
+      selectChallengeModel(challengeWindowModel);
+      switchView("view-challenge-window");
+    }
+
+    function backToDashboardFromChallenge() {
+      switchView("view-dashboard");
+    }
+
+    function selectChallengeModel(modelKey) {
+      challengeWindowModel = modelKey;
+      ["stellar2", "stellar1", "express"].forEach(k => {
+        const el = document.getElementById("cw-model-" + k);
+        if (el) el.classList.toggle("active", k === modelKey);
+      });
+
+      const m = MODELS[modelKey];
+      const sizes = [5000, 10000, 25000, 50000, 100000, 200000];
+      document.getElementById("cw-accounts-tbody").innerHTML = sizes.map(sz => {
+        const p1Target = (sz * 0.08).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const p2Target = m.hasPhase2 ? (sz * 0.05).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "N/A";
+        const dailyLoss = (sz * 0.05).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const maxLoss = (sz * 0.10).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const fee = m.prices[sz];
+        return `
+          <tr>
+            <td><strong>$${sz.toLocaleString()}</strong></td>
+            <td style="color:#059669; font-weight:700;">$${p1Target} (8%)</td>
+            <td style="color:#4f46e5; font-weight:700;">${p2Target === "N/A" ? "N/A" : "$" + p2Target + " (5%)"}</td>
+            <td style="color:#dc2626; font-weight:700;">$${dailyLoss} (5%)</td>
+            <td style="color:#dc2626; font-weight:700;">$${maxLoss} (10%)</td>
+            <td><strong>$${fee}</strong></td>
+            <td><button class="fn-btn-primary" onclick="pickChallengeFromWindow('${modelKey}', ${sz})">Select Account</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function pickChallengeFromWindow(modelKey, size) {
+      currentModel = modelKey;
+      currentSize = size;
+      renderTable();
+      openCheckoutView("view-challenge-window");
     }
 
     function startOnlineTracking(email) {
@@ -817,20 +1175,31 @@
     window.addEventListener("beforeunload", markUserOffline);
 
     const RULE_DETAILS = {
-      profit_share: {
-        title: "15% Profit Share From Phase 1",
-        summary: "Earn 15% of simulated challenge profits once funded, plus up to 95% profit split on funded trades.",
-        bullets: ["15% profit bonus applies to net profits earned during your evaluation challenge."]
+      profit_target: {
+        title: "Phase 1 (8%) & Phase 2 (5%) Profit Target",
+        summary: "Complete 8% profit target in Phase 1 and 5% in Phase 2 across every account size.",
+        bullets: [
+          "Phase 1 Profit Target is strictly 8% of the initial account balance.",
+          "Phase 2 Profit Target is 5% of the account balance.",
+          "Payout / Withdrawal and Certificate options remain locked until the profit target is achieved and the account passes."
+        ]
       },
       daily_dd: {
-        title: "Balance-Based Daily Drawdown",
-        summary: "Calculated from your starting balance at 00:00 server time.",
-        bullets: ["Stellar 2-Step & Express allow 5% daily drawdown; Stellar 1-Step allows 3% daily drawdown."]
+        title: "5% Daily Loss & 10% Account Max Loss Rule",
+        summary: "Strict risk limits apply to every account without exception.",
+        bullets: [
+          "Maximum Daily Loss is 5% of the initial/starting balance.",
+          "Maximum Overall Account Loss is 10% of the initial account balance.",
+          "If daily loss exceeds 5% or overall loss exceeds 10%, the account is automatically Breached and trading is disabled."
+        ]
       },
-      time_limit: {
-        title: "No Time Limits",
-        summary: "Trade at your own speed with unlimited days to hit your profit target.",
-        bullets: ["No minimum or maximum calendar deadline to complete Phase 1 or Phase 2."]
+      payout_lock: {
+        title: "Payout & Certificate Lock Policy",
+        summary: "Withdrawals, payouts, and certificates unlock only after completing profit targets and passing evaluation.",
+        bullets: [
+          "While the profit target is incomplete, Withdrawal / Payout is locked.",
+          "Certificates are generated and unlocked only once the challenge phase is passed."
+        ]
       }
     };
 
@@ -850,6 +1219,52 @@
       const now = new Date();
       document.getElementById("today-payout-amount").innerText = dailyFigures[now.getDate() % dailyFigures.length];
       document.getElementById("today-date-label").innerText = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      renderLiveCalendars(now);
+    }
+
+    function renderLiveCalendars(now) {
+      const monthLabel = now.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+      const sidebarMonth = document.getElementById("sidebar-cal-month");
+      const calHeading = document.getElementById("cal-month-heading");
+      if (sidebarMonth) sidebarMonth.innerText = monthLabel;
+      if (calHeading) calHeading.innerText = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+      const dayNames = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+      const weekEl = document.getElementById("sidebar-live-week");
+      if (weekEl) {
+        const startOfWeek = new Date(now);
+        startOfWeek.setDate(now.getDate() - now.getDay());
+        let html = "";
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(startOfWeek);
+          d.setDate(startOfWeek.getDate() + i);
+          const isToday = d.toDateString() === now.toDateString();
+          html += `<div class="fn-day ${isToday ? "today" : ""}">${dayNames[d.getDay()]}<br>${d.getDate()}</div>`;
+        }
+        weekEl.innerHTML = html;
+      }
+
+      const fullCal = document.getElementById("full-live-calendar");
+      if (fullCal) {
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const firstDayIdx = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        let cells = dayNames.map(dn => `<div style="font-size:0.75rem; font-weight:800; color:#64748b; padding:6px;">${dn}</div>`).join("");
+        for (let b = 0; b < firstDayIdx; b++) {
+          cells += `<div></div>`;
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const isToday = day === now.getDate();
+          cells += `
+            <div style="padding:10px 4px; border-radius:10px; border:1px solid ${isToday ? "#4f46e5" : "#e2e8f0"}; background:${isToday ? "#4f46e5" : "#f8fafc"}; color:${isToday ? "#fff" : "#0f172a"}; font-weight:700; font-size:0.85rem;">
+              ${day}
+              <div style="font-size:0.65rem; opacity:0.85;">${isToday ? "TODAY" : "Live"}</div>
+            </div>
+          `;
+        }
+        fullCal.innerHTML = cells;
+      }
     }
 
     const MODELS = {
@@ -872,9 +1287,9 @@
         prices: { 5000: 65, 10000: 119, 25000: 229, 50000: 329, 100000: 599, 200000: 1099 },
         hasPhase2: false,
         rows: [
-          ["Profit Target", "10%", "-", "Unlimited"],
-          ["Maximum Daily Loss", "3%", "-", "3%"],
-          ["Maximum Overall Loss", "6%", "-", "6%"],
+          ["Profit Target", "8%", "-", "Unlimited"],
+          ["Maximum Daily Loss", "5%", "-", "5%"],
+          ["Maximum Overall Loss", "10%", "-", "10%"],
           ["Minimum Trading Days", "2 Days", "-", "None"],
           ["Trading Period", "Unlimited", "-", "Unlimited"],
           ["Profit Split", "15% (From P1)", "-", "Up to 95%"],
@@ -884,15 +1299,15 @@
       express: {
         name: "Express Model",
         prices: { 5000: 55, 10000: 95, 25000: 189, 50000: 289, 100000: 519, 200000: 949 },
-        hasPhase2: false,
+        hasPhase2: true,
         rows: [
-          ["Profit Target", "25%", "-", "Unlimited"],
-          ["Maximum Daily Loss", "5%", "-", "5%"],
-          ["Maximum Overall Loss", "10%", "-", "10%"],
-          ["Minimum Trading Days", "10 Days", "-", "None"],
-          ["Trading Period", "Unlimited", "-", "Unlimited"],
-          ["Profit Split", "15% Monthly", "-", "Up to 95%"],
-          ["Leverage", "1:100", "-", "1:100"]
+          ["Profit Target", "8%", "5%", "Unlimited"],
+          ["Maximum Daily Loss", "5%", "5%", "5%"],
+          ["Maximum Overall Loss", "10%", "10%", "10%"],
+          ["Minimum Trading Days", "10 Days", "5 Days", "None"],
+          ["Trading Period", "Unlimited", "Unlimited", "Unlimited"],
+          ["Profit Split", "15% Monthly", "15% Monthly", "Up to 95%"],
+          ["Leverage", "1:100", "1:100", "1:100"]
         ]
       }
     };
@@ -942,6 +1357,111 @@
       document.getElementById("signup-form").style.display = tab === "signup" ? "block" : "none";
       document.getElementById("auth-page-title").innerText = tab === "signin" ? "Trader Sign In" : "Create Trader Account";
       document.getElementById("auth-msg").innerText = "";
+    }
+
+    function normalizeAccountState(rawAcc, fallbackModel, fallbackSize, fallbackOrderId) {
+      const size = Number(rawAcc && rawAcc.planSize ? rawAcc.planSize : fallbackSize) || 10000;
+      const initBal = Number(rawAcc && rawAcc.initial_balance ? rawAcc.initial_balance : size) || size;
+      const bal = Number(rawAcc && rawAcc.balance !== undefined ? String(rawAcc.balance).replace(/[^0-9.-]/g, "") : initBal);
+      const safeBal = isNaN(bal) ? initBal : bal;
+      const modelName = (rawAcc && rawAcc.model) || (rawAcc && rawAcc.plan) || fallbackModel || "Stellar 2-Step";
+
+      const now = new Date();
+      const endDate = new Date(now);
+      endDate.setDate(now.getDate() + 13);
+
+      const state = {
+        order_id: (rawAcc && rawAcc.order_id) || fallbackOrderId || ("FT-" + Math.floor(100000 + Math.random() * 900000)),
+        model: modelName,
+        plan: `${modelName} / $${size.toLocaleString()}`,
+        planSize: size,
+        initialBalance: initBal,
+        balance: safeBal,
+        equity: safeBal,
+        dailyLossUsed: 0,
+        maxLossUsed: Math.max(0, initBal - safeBal),
+        phase: rawAcc && rawAcc.phase ? rawAcc.phase : 1,
+        status: rawAcc && rawAcc.status ? rawAcc.status : "Active",
+        breachReason: "",
+        passed: false,
+        login: (rawAcc && rawAcc.login) || String(Math.floor(30000000 + Math.random() * 69999999)),
+        password: (rawAcc && rawAcc.password) || "Trade@9921",
+        server: (rawAcc && rawAcc.server) || "FundedTrades-Server",
+        cycleText: `Trading Cycle: ${now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} to ${endDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`,
+        trades7d: Array.isArray(rawAcc && rawAcc.trades7d) ? rawAcc.trades7d : []
+      };
+
+      evaluateAccountRules(state);
+      return state;
+    }
+
+    function evaluateAccountRules(acc) {
+      const dailyLimitAmt = acc.initialBalance * 0.05;
+      const maxLimitAmt = acc.initialBalance * 0.10;
+      const p1TargetAmt = acc.initialBalance * 0.08;
+      const p2TargetAmt = acc.initialBalance * 0.05;
+      const netProfit = acc.balance - acc.initialBalance;
+
+      if (acc.dailyLossUsed > dailyLimitAmt) {
+        acc.status = "Breached";
+        acc.breachReason = `Daily Loss exceeded 5% limit ($${dailyLimitAmt.toFixed(2)}). Account breached and disabled.`;
+      } else if (acc.maxLossUsed > maxLimitAmt || netProfit < -maxLimitAmt) {
+        acc.status = "Breached";
+        acc.breachReason = `Account Loss exceeded 10% max loss limit ($${maxLimitAmt.toFixed(2)}). Account breached and disabled.`;
+      } else {
+        acc.breachReason = "";
+        if (acc.phase === 1 && netProfit >= p1TargetAmt) {
+          acc.phase = 2;
+          acc.passed = true;
+          acc.status = "Passed P1 (Phase 2)";
+        } else if (acc.phase === 2 && netProfit >= p2TargetAmt) {
+          acc.passed = true;
+          acc.status = "Funded Ready";
+        } else if (acc.status === "Breached") {
+          acc.status = "Active";
+        }
+      }
+
+      updatePayoutAndCertificateLocks(acc);
+    }
+
+    function updatePayoutAndCertificateLocks(acc) {
+      const unlocked = Boolean(acc && acc.passed && acc.status !== "Breached");
+      const payoutNav = document.getElementById("nav-payout");
+      const certNav = document.getElementById("nav-certificates");
+      const payoutBadge = document.getElementById("badge-payout");
+      const certBadge = document.getElementById("badge-certificates");
+      const btnWithdraw = document.getElementById("btn-withdraw-action");
+      const btnCert = document.getElementById("btn-cert-action");
+      const unlockStatusEl = document.getElementById("det-unlock-status");
+
+      if (unlocked) {
+        payoutNav.classList.remove("locked-nav");
+        certNav.classList.remove("locked-nav");
+        payoutBadge.className = "unlock-pill";
+        payoutBadge.innerText = "UNLOCKED";
+        certBadge.className = "unlock-pill";
+        certBadge.innerText = "UNLOCKED";
+        btnWithdraw.className = "fn-btn-green";
+        btnWithdraw.innerText = "Request Withdrawal / Payout";
+        btnCert.className = "fn-btn-primary";
+        btnCert.innerText = "View Pass Certificate";
+        unlockStatusEl.style.color = "#059669";
+        unlockStatusEl.innerText = "Unlocked (Target Completed)";
+      } else {
+        payoutNav.classList.add("locked-nav");
+        certNav.classList.add("locked-nav");
+        payoutBadge.className = "lock-pill";
+        payoutBadge.innerText = "LOCKED";
+        certBadge.className = "lock-pill";
+        certBadge.innerText = "LOCKED";
+        btnWithdraw.className = "fn-btn-locked";
+        btnWithdraw.innerText = "Withdrawal / Payout (Locked)";
+        btnCert.className = "fn-btn-locked";
+        btnCert.innerText = "Certificate (Locked)";
+        unlockStatusEl.style.color = "#dc2626";
+        unlockStatusEl.innerText = "Locked (Profit Target Incomplete)";
+      }
     }
 
     async function handleSignUp() {
@@ -1000,7 +1520,8 @@
         if (data.success) {
           currentUser = data.user;
           startOnlineTracking(currentUser.email);
-          renderTraderDashboard(data.user, data.account);
+          const acc = data.account ? normalizeAccountState(data.account) : null;
+          renderTraderDashboard(data.user, acc);
         } else {
           msg.style.color = "var(--danger)";
           msg.innerText = data.message;
@@ -1026,7 +1547,8 @@
       return finalAmt;
     }
 
-    function openCheckoutView() {
+    function openCheckoutView(returnViewId) {
+      checkoutReturnView = returnViewId || "view-landing";
       discountPercent = 0;
       document.getElementById("coupon-input").value = "";
       document.getElementById("coupon-status").innerText = "";
@@ -1111,7 +1633,8 @@
         if (data.success) {
           currentUser = { name: name, email: email, phone: phone };
           startOnlineTracking(currentUser.email);
-          renderTraderDashboard(currentUser, data.account);
+          const normalized = normalizeAccountState(data.account, m.name, currentSize);
+          renderTraderDashboard(currentUser, normalized);
         } else {
           msg.style.color = "var(--danger)";
           msg.innerText = data.message;
@@ -1122,34 +1645,274 @@
       }
     }
 
+    function formatShortK(amount) {
+      if (amount >= 1000 && amount % 1000 === 0) return "$" + (amount / 1000) + "K";
+      return "$" + amount.toLocaleString();
+    }
+
     function renderTraderDashboard(user, account) {
+      currentAccount = account;
       document.getElementById("fn-user-badge").innerText = `${user.name} (${user.email})`;
 
       const emptyCard = document.getElementById("fn-empty-accounts");
-      const accCard = document.getElementById("fn-account-card");
+      const listView = document.getElementById("fn-account-list-view");
+      const detailsView = document.getElementById("fn-account-details-view");
 
-      if (account) {
-        emptyCard.style.display = "none";
-        accCard.style.display = "block";
+      detailsView.style.display = "none";
+      updatePayoutAndCertificateLocks(currentAccount);
 
-        document.getElementById("fn-acc-title").innerText = account.plan;
-        document.getElementById("fn-acc-sub").innerText = `Order ID: ${account.order_id} | Account Size: $${Number(account.planSize).toLocaleString()}`;
-        document.getElementById("fn-acc-badge").className = account.status === "Active" ? "acc-badge-active" : "acc-badge-pending";
-        document.getElementById("fn-acc-badge").innerText = String(account.status).toUpperCase();
-
-        document.getElementById("fn-login").innerText = account.login;
-        document.getElementById("fn-pass").innerText = account.password;
-        document.getElementById("fn-server").innerText = account.server;
-        document.getElementById("fn-balance").innerText = `$${account.balance}`;
-        document.getElementById("fn-equity").innerText = `$${account.equity}`;
-        document.getElementById("fn-daily-dd").innerText = `${account.daily_dd}%`;
-        document.getElementById("fn-max-dd").innerText = `${account.max_dd}%`;
-      } else {
-        accCard.style.display = "none";
+      if (!currentAccount) {
+        listView.style.display = "none";
         emptyCard.style.display = "block";
+        switchView("view-dashboard");
+        return;
       }
 
+      emptyCard.style.display = "none";
+      listView.style.display = "block";
+
+      const netProfit = currentAccount.balance - currentAccount.initialBalance;
+      document.getElementById("ref-model-tag").innerText = currentAccount.model;
+      document.getElementById("ref-size-label").innerText = formatShortK(currentAccount.initialBalance);
+      document.getElementById("ref-phase-label").innerText = currentAccount.phase === 2 ? "PHASE 2 VERIFICATION" : "PHASE 1 CHALLENGE";
+      document.getElementById("ref-current-balance").innerText = "$" + currentAccount.balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const profitEl = document.getElementById("ref-profit-text");
+      if (netProfit >= 0) {
+        profitEl.className = "ref-profit-pos";
+        profitEl.innerText = `▲ Profit: $${netProfit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      } else {
+        profitEl.className = "ref-profit-neg";
+        profitEl.innerText = `▼ Loss: -$${Math.abs(netProfit).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      document.getElementById("ref-login-id").innerText = currentAccount.login;
+      document.getElementById("ref-status-chip").innerText = currentAccount.status;
+
+      renderAccountDetailsContent();
       switchView("view-dashboard");
+    }
+
+    function openAccountDetailsView() {
+      if (!currentAccount) return;
+      document.getElementById("fn-account-list-view").style.display = "none";
+      document.getElementById("fn-account-details-view").style.display = "block";
+      switchDetailTab("overview", document.getElementById("dtab-overview"));
+      renderAccountDetailsContent();
+    }
+
+    function backToAccountListView() {
+      document.getElementById("fn-account-details-view").style.display = "none";
+      if (currentAccount) {
+        document.getElementById("fn-account-list-view").style.display = "block";
+      }
+    }
+
+    function renderAccountDetailsContent() {
+      const acc = currentAccount;
+      if (!acc) return;
+
+      const initBal = acc.initialBalance;
+      const netProfit = acc.balance - initBal;
+      const p1Target = initBal * 0.08;
+      const p2Target = initBal * 0.05;
+      const activeTarget = acc.phase === 2 ? p2Target : p1Target;
+      const activeTargetPct = acc.phase === 2 ? "5%" : "8%";
+
+      const dailyLimit = initBal * 0.05;
+      const maxLimit = initBal * 0.10;
+      const dailyRem = Math.max(0, dailyLimit - acc.dailyLossUsed);
+      const maxRem = Math.max(0, maxLimit - acc.maxLossUsed);
+
+      document.getElementById("det-login-id").innerText = acc.login;
+      document.getElementById("det-sub-meta").innerText = `${acc.model} • $${initBal.toLocaleString()} • Order: ${acc.order_id}`;
+      document.getElementById("det-cycle-dates").innerText = acc.cycleText;
+
+      const badge = document.getElementById("det-status-badge");
+      if (acc.status === "Breached") {
+        badge.className = "acc-badge-breached";
+        badge.innerText = "Breached";
+      } else if (acc.passed) {
+        badge.className = "acc-badge-passed";
+        badge.innerText = acc.status;
+      } else {
+        badge.className = "acc-badge-active";
+        badge.innerText = "Active";
+      }
+
+      const alertBox = document.getElementById("det-alert-box");
+      if (acc.status === "Breached") {
+        alertBox.innerHTML = `<div class="breach-banner">ACCOUNT BREACHED: ${acc.breachReason} Trading and payouts are disabled on this account.</div>`;
+      } else if (acc.passed) {
+        alertBox.innerHTML = `<div class="pass-banner">TARGET ACHIEVED: Profit target completed! Payout and Certificate options are now unlocked.</div>`;
+      } else {
+        alertBox.innerHTML = "";
+      }
+
+      document.getElementById("btn-execute-trade").disabled = (acc.status === "Breached");
+
+      document.getElementById("det-target-pct-label").innerText = activeTargetPct;
+      document.getElementById("det-profit-target-amt").innerText = "$" + activeTarget.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const pctOfTarget = activeTarget > 0 ? ((netProfit / activeTarget) * 100).toFixed(1) : "0.0";
+      document.getElementById("det-profit-progress-txt").innerText = `Result: $${netProfit.toFixed(2)} (${pctOfTarget}%)`;
+
+      document.getElementById("det-p2-target-amt").innerText = "$" + p2Target.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("det-p2-status-txt").innerText = acc.phase >= 2 ? "Active Phase 2" : "Unlocks after 8% Phase 1";
+
+      document.getElementById("det-daily-limit-amt").innerText = "$" + dailyLimit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("det-daily-rem-txt").innerText = `Remaining: $${dailyRem.toFixed(2)}`;
+
+      document.getElementById("det-max-limit-amt").innerText = "$" + maxLimit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("det-max-rem-txt").innerText = `Remaining: $${maxRem.toFixed(2)}`;
+
+      document.getElementById("det-phase-val").innerText = acc.phase === 2 ? "Phase 2 (Target 5%)" : "Phase 1 (Target 8%)";
+      document.getElementById("det-daily-used-val").innerText = `$${acc.dailyLossUsed.toFixed(2)} (${((acc.dailyLossUsed / initBal) * 100).toFixed(2)}%)`;
+      document.getElementById("det-max-used-val").innerText = `$${acc.maxLossUsed.toFixed(2)} (${((acc.maxLossUsed / initBal) * 100).toFixed(2)}%)`;
+
+      const fmtMoney = v => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("sum-cur-bal").innerText = "$" + acc.balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("sum-init-bal").innerText = "$" + initBal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("sum-equity").innerText = "$" + acc.equity.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("sum-pnl").innerText = fmtMoney(netProfit);
+
+      document.getElementById("plat-login").innerText = acc.login;
+      document.getElementById("plat-pass").innerText = acc.password;
+      document.getElementById("plat-server").innerText = acc.server;
+
+      render7DaysHistory();
+    }
+
+    function executeSimulatedTrade() {
+      const fb = document.getElementById("trade-feedback");
+      if (!currentAccount) {
+        fb.style.color = "#dc2626";
+        fb.innerText = "No active account found.";
+        return;
+      }
+      if (currentAccount.status === "Breached") {
+        fb.style.color = "#dc2626";
+        fb.innerText = "Error: This account is already Breached. Trades cannot be executed.";
+        return;
+      }
+
+      const pnlRaw = parseFloat(document.getElementById("trade-pnl").value);
+      if (isNaN(pnlRaw)) {
+        fb.style.color = "#dc2626";
+        fb.innerText = "Please enter a valid Profit/Loss amount (e.g. 500 or -2600).";
+        return;
+      }
+
+      const symbol = document.getElementById("trade-symbol").value;
+      const side = document.getElementById("trade-side").value;
+      const lots = parseFloat(document.getElementById("trade-lots").value) || 1.0;
+
+      currentAccount.balance = +(currentAccount.balance + pnlRaw).toFixed(2);
+      currentAccount.equity = currentAccount.balance;
+
+      if (pnlRaw < 0) {
+        const lossAmt = Math.abs(pnlRaw);
+        currentAccount.dailyLossUsed = +(currentAccount.dailyLossUsed + lossAmt).toFixed(2);
+      }
+      currentAccount.maxLossUsed = Math.max(0, +(currentAccount.initialBalance - currentAccount.balance).toFixed(2));
+
+      const now = new Date();
+      currentAccount.trades7d.unshift({
+        date: now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+        timestamp: now.getTime(),
+        symbol: symbol,
+        side: side,
+        lots: lots.toFixed(2),
+        pnl: pnlRaw,
+        balanceAfter: currentAccount.balance
+      });
+
+      evaluateAccountRules(currentAccount);
+      renderTraderDashboard(currentUser, currentAccount);
+      document.getElementById("fn-account-list-view").style.display = "none";
+      document.getElementById("fn-account-details-view").style.display = "block";
+
+      const fbAfter = document.getElementById("trade-feedback");
+      if (currentAccount.status === "Breached") {
+        fbAfter.style.color = "#dc2626";
+        fbAfter.innerText = "ERROR: Account Breached! " + currentAccount.breachReason;
+      } else {
+        fbAfter.style.color = "#059669";
+        fbAfter.innerText = `Trade recorded (${symbol} ${side} ${lots.toFixed(2)} lots, ${pnlRaw >= 0 ? "+" : ""}$${pnlRaw.toFixed(2)}). Added to 7-Days History.`;
+      }
+      document.getElementById("trade-pnl").value = "";
+    }
+
+    function render7DaysHistory() {
+      const tbody = document.getElementById("history-7d-tbody");
+      if (!tbody) return;
+      const acc = currentAccount;
+      if (!acc || !acc.trades7d || acc.trades7d.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">No trades executed yet. Execute a trade in Overview to populate 7-days history.</td></tr>`;
+        return;
+      }
+
+      const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+      const recentTrades = acc.trades7d.filter(t => !t.timestamp || t.timestamp >= sevenDaysAgo);
+
+      tbody.innerHTML = recentTrades.map(t => {
+        const pnlColor = t.pnl >= 0 ? "#059669" : "#dc2626";
+        const pnlStr = (t.pnl >= 0 ? "+$" : "-$") + Math.abs(t.pnl).toFixed(2);
+        return `
+          <tr>
+            <td>${t.date}</td>
+            <td><strong>${t.symbol}</strong></td>
+            <td>${t.side}</td>
+            <td>${t.lots}</td>
+            <td style="color:${pnlColor}; font-weight:700;">${pnlStr}</td>
+            <td>$${Number(t.balanceAfter).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function switchDetailTab(tabName, el) {
+      document.querySelectorAll(".detail-tab").forEach(t => t.classList.remove("active"));
+      if (el) el.classList.add("active");
+      document.getElementById("dsec-overview").style.display = tabName === "overview" ? "block" : "none";
+      document.getElementById("dsec-calendar").style.display = tabName === "calendar" ? "block" : "none";
+      document.getElementById("dsec-history").style.display = tabName === "history" ? "block" : "none";
+      document.getElementById("dsec-platform").style.display = tabName === "platform" ? "block" : "none";
+      if (tabName === "history") render7DaysHistory();
+      if (tabName === "calendar") renderLiveCalendars(new Date());
+    }
+
+    function handleLockedMenuClick(label, el) {
+      if (!currentAccount || !currentAccount.passed || currentAccount.status === "Breached") {
+        alert(`${label} is LOCKED until your account profit target is completed and passed.`);
+        return;
+      }
+      switchFnSection("other", el);
+    }
+
+    function handleWithdrawalClick() {
+      if (!currentAccount || !currentAccount.passed || currentAccount.status === "Breached") {
+        alert("Withdrawal / Payout is LOCKED until the account profit target is completed and passed.");
+        return;
+      }
+      alert("Profit target completed! Withdrawal request initialized.");
+    }
+
+    function handleCertificateClick() {
+      if (!currentAccount || !currentAccount.passed || currentAccount.status === "Breached") {
+        alert("Certificate is LOCKED until the account is passed.");
+        return;
+      }
+      alert("Congratulations! Your Challenge Pass Certificate is unlocked.");
+    }
+
+    function switchAssetTab(tabName, el) {
+      document.querySelectorAll(".fn-subtab").forEach(s => s.classList.remove("active"));
+      if (el) el.classList.add("active");
+    }
+
+    function filterAccountsByStatus(statusName, el) {
+      document.querySelectorAll(".fn-filter-bar .fn-pill").forEach(p => p.classList.remove("active"));
+      if (el) el.classList.add("active");
     }
 
     function switchFnSection(sec, el) {
@@ -1160,9 +1923,12 @@
       document.getElementById("fn-sec-deposit").style.display = sec === "deposit" ? "block" : "none";
       document.getElementById("fn-sec-other").style.display = (sec !== "accounts" && sec !== "deposit") ? "block" : "none";
 
-      if (sec !== "accounts" && sec !== "deposit" && el) {
-        document.getElementById("fn-other-title").innerText = el.innerText;
-        document.getElementById("fn-other-desc").innerText = `Your ${el.innerText} details for ${currentUser ? currentUser.email : "your account"} will sync here automatically.`;
+      if (sec === "accounts") {
+        backToAccountListView();
+      } else if (sec !== "deposit" && el) {
+        const titleText = el.querySelector("span") ? el.querySelector("span").innerText : el.innerText;
+        document.getElementById("fn-other-title").innerText = titleText;
+        document.getElementById("fn-other-desc").innerText = `Viewing ${titleText} for ${currentUser ? currentUser.email : "your trader account"}. Use "Back to Dashboard" anytime to return to your main dashboard.`;
       }
     }
 
@@ -1220,6 +1986,7 @@
       if (presenceTimer) clearInterval(presenceTimer);
       markUserOffline();
       currentUser = null;
+      currentAccount = null;
       switchView("view-landing");
     }
 
