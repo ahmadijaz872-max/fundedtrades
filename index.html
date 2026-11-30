@@ -3,9 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="FUNDEDTRADES" />
   <title>FUNDEDTRADES | Prop Trading & Trader Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -14,14 +11,12 @@
       --bg-card: #0c1229;
       --primary: #5b5ce6;
       --primary-hover: #494ad4;
-      --accent: #00f2fe;
       --text-main: #ffffff;
       --text-muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.08);
       --success: #10b981;
       --danger: #ef4444;
 
-      /* Light Dashboard Theme */
       --dash-bg: #f3f5f9;
       --dash-sidebar: #eef1f8;
       --dash-card: #ffffff;
@@ -57,7 +52,7 @@
     .logo-badge { background: var(--primary); color: #fff; font-size: 0.68rem; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
 
     .nav-links { display: flex; gap: 26px; list-style: none; }
-    .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.92rem; transition: 0.25s; cursor: pointer; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.92rem; cursor: pointer; }
     .nav-links a:hover { color: #fff; }
 
     .btn {
@@ -170,7 +165,6 @@
     .summary-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.92rem; }
     .summary-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.25rem; color: #fff; padding-top: 14px; }
 
-    /* LIGHT DASHBOARD THEME */
     #view-dashboard { background: var(--dash-bg); color: var(--dash-text); }
 
     .fn-topbar {
@@ -179,15 +173,19 @@
     }
     .fn-logo { font-size: 1.35rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
     .fn-logo span { color: var(--primary); }
-    .fn-top-actions { display: flex; align-items: center; gap: 12px; }
+    .fn-top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .fn-btn-primary {
-      background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 8px;
-      font-weight: 600; font-size: 0.86rem; cursor: pointer;
+      background: var(--primary); color: #fff; border: none; padding: 9px 16px; border-radius: 8px;
+      font-weight: 600; font-size: 0.85rem; cursor: pointer;
     }
     .fn-btn-primary:hover { background: var(--primary-hover); }
+    .fn-btn-green {
+      background: #10b981; color: #fff; border: none; padding: 9px 16px; border-radius: 8px;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
     .fn-btn-soft {
-      background: #f1f5f9; color: #1e293b; border: 1px solid var(--dash-border); padding: 9px 16px;
-      border-radius: 8px; font-weight: 600; font-size: 0.86rem; cursor: pointer;
+      background: #f1f5f9; color: #1e293b; border: 1px solid var(--dash-border); padding: 9px 14px;
+      border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
     }
 
     .fn-shell { display: grid; grid-template-columns: 245px 1fr 310px; min-height: calc(100vh - 64px); }
@@ -247,16 +245,7 @@
     .fn-metric-box small { color: var(--dash-muted); font-size: 0.78rem; font-weight: 600; }
     .fn-metric-box h4 { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
 
-    .fn-prog-wrap { margin-bottom: 14px; }
-    .fn-prog-top { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
-    .fn-bar-bg { height: 8px; background: #e2e8f0; border-radius: 8px; overflow: hidden; }
-    .fn-bar-fill { height: 100%; background: var(--primary); border-radius: 8px; }
-
     .fn-right-col { padding: 24px 20px 24px 0; display: flex; flex-direction: column; gap: 18px; }
-    .fn-promo-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #fff;
-      border-radius: 16px; padding: 20px; position: relative; overflow: hidden;
-    }
     .fn-widget-card { background: #ffffff; border: 1px solid var(--dash-border); border-radius: 16px; padding: 18px; }
     .fn-week-strip { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 4px; font-size: 0.75rem; }
     .fn-day { padding: 6px 2px; border-radius: 8px; color: #475569; font-weight: 600; }
@@ -298,10 +287,7 @@
         <span class="ticker-item"><span class="live-dot"></span> UK Oliver W. received <strong>$9,200</strong> Bank Payout</span>
         <span class="ticker-item"><span class="live-dot"></span> Pakistan Hamza K. received <strong>$2,410</strong> USDT Payout</span>
         <span class="ticker-item"><span class="live-dot"></span> Germany Lukas B. received <strong>$6,750</strong> Crypto Payout</span>
-        <span class="ticker-item"><span class="live-dot"></span> Saudi Arabia Faisal A. received <strong>$11,300</strong> USDT Payout</span>
         <span class="ticker-item"><span class="live-dot"></span> UAE Tariq M. received <strong>$4,850</strong> USDT Payout</span>
-        <span class="ticker-item"><span class="live-dot"></span> UK Oliver W. received <strong>$9,200</strong> Bank Payout</span>
-        <span class="ticker-item"><span class="live-dot"></span> Pakistan Hamza K. received <strong>$2,410</strong> USDT Payout</span>
       </div>
     </div>
 
@@ -310,7 +296,6 @@
       <ul class="nav-links">
         <li><a href="#models">Models & Pricing</a></li>
         <li><a href="#rules">Trading Rules</a></li>
-        <li><a href="#faq">FAQ</a></li>
       </ul>
       <div style="display:flex; gap:10px;">
         <button class="btn btn-outline" onclick="openAuthView('signin')">Sign In</button>
@@ -319,9 +304,9 @@
     </nav>
 
     <div class="hero">
-      <div class="hero-pill">15% Profit Share From Challenge Phase / 24-Hour Payout Guarantee</div>
+      <div class="hero-pill">15% Profit Share From Challenge Phase / Instant Demo Allotment</div>
       <h1>Empowering Promising Traders With <span>Up To $300K</span> Capital</h1>
-      <p>Trade on raw spreads, zero time limits, balance-based drawdown, and keep up to 95% of your simulated profits with FUNDEDTRADES.</p>
+      <p>Trade on raw spreads, zero time limits, balance-based drawdown, and receive instant demo credentials upon purchase.</p>
       <div class="hero-btns">
         <a href="#models" class="btn btn-primary">Get Funded Now</a>
         <button class="btn btn-outline" onclick="openAuthView('signup')">Create Trader Account</button>
@@ -353,7 +338,7 @@
     <section id="models">
       <div class="section-header">
         <h2>Choose Your Funding Model</h2>
-        <p>Select your preferred evaluation model and account size. Click Proceed to Checkout to open the full checkout page.</p>
+        <p>Select your preferred evaluation model and account size.</p>
       </div>
 
       <div class="selector-box">
@@ -422,36 +407,6 @@
           <p>Complete your profit target at your own pace with zero time restrictions across phases.</p>
           <span class="rule-more">Open Full Rule Page</span>
         </div>
-        <div class="feature-card" onclick="openRuleView('news_weekend')">
-          <div class="feature-icon">NEWS</div>
-          <h3>News & Weekend Holding</h3>
-          <p>Trade high-impact news events and hold trades over weekends without forced closures.</p>
-          <span class="rule-more">Open Full Rule Page</span>
-        </div>
-        <div class="feature-card" onclick="openRuleView('payout_24h')">
-          <div class="feature-icon">24H</div>
-          <h3>24-Hour Payout Promise</h3>
-          <p>Receive profit withdrawals within 24 hours via Crypto (USDT) or Card/Bank settlement.</p>
-          <span class="rule-more">Open Full Rule Page</span>
-        </div>
-        <div class="feature-card" onclick="openRuleView('eas_copy')">
-          <div class="feature-icon">EA</div>
-          <h3>EAs & Copy Trading Allowed</h3>
-          <p>Run Expert Advisors, risk bots, and trade copiers across your personal accounts.</p>
-          <span class="rule-more">Open Full Rule Page</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="section-header"><h2>Frequently Asked Questions</h2></div>
-      <div class="full-card" style="padding:22px; margin-bottom:12px;">
-        <strong>Can I register multiple accounts with the same email or phone number?</strong>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">No. Only 1 account per email address and 1 account per phone number is allowed.</p>
-      </div>
-      <div class="full-card" style="padding:22px;">
-        <strong>Where does my purchased account appear?</strong>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">Immediately after completing checkout, you are redirected to your Trader Dashboard where your account order and MT5 credentials appear directly under Active Accounts.</p>
       </div>
     </section>
 
@@ -467,12 +422,7 @@
       <button class="btn btn-outline" onclick="switchView('view-landing')">Back to Home</button>
     </nav>
     <div class="fullpage-container">
-      <div class="back-bar">
-        <button class="btn btn-outline" onclick="switchView('view-landing')">Back to Rules</button>
-        <button class="btn btn-primary" onclick="openCheckoutView()">Start Challenge</button>
-      </div>
       <div class="full-card">
-        <div class="hero-pill" style="margin-bottom:14px;">Official FUNDEDTRADES Rulebook</div>
         <h1 id="rule-page-title" style="font-size:2rem; margin-bottom:10px;">Rule Title</h1>
         <p id="rule-page-summary" style="color:#a5b4fc; font-size:1.05rem; margin-bottom:24px;"></p>
         <div id="rule-page-bullets" style="display:flex; flex-direction:column; gap:14px;"></div>
@@ -489,7 +439,7 @@
     <div class="fullpage-container" style="max-width:520px;">
       <div class="full-card">
         <h2 id="auth-page-title" style="margin-bottom:6px;">Trader Sign In</h2>
-        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:20px;">1 Account per Email and Phone Number enforced.</p>
+        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:20px;">Live online status tracking enabled.</p>
 
         <div class="pay-method-tabs">
           <div class="pay-tab active" id="auth-tab-signin" onclick="switchAuthTab('signin')">Sign In</div>
@@ -514,11 +464,11 @@
             <input type="text" id="reg-name" placeholder="Ali Raza" />
           </div>
           <div class="input-group">
-            <label>Email Address (Unique)</label>
+            <label>Email Address</label>
             <input type="email" id="reg-email" placeholder="trader@example.com" />
           </div>
           <div class="input-group">
-            <label>Phone Number with Country Code (Unique)</label>
+            <label>Phone Number with Country Code</label>
             <input type="tel" id="reg-phone" placeholder="+923001234567" />
           </div>
           <div class="input-group">
@@ -557,11 +507,11 @@
             <input type="text" id="order-name" placeholder="Ali Raza" />
           </div>
           <div class="input-group">
-            <label>Trader Email (1 Account Per Email)</label>
+            <label>Trader Email</label>
             <input type="email" id="order-email" placeholder="trader@example.com" />
           </div>
           <div class="input-group">
-            <label>Phone Number with Country Code (1 Account Per Phone)</label>
+            <label>Phone Number with Country Code</label>
             <input type="tel" id="order-phone" placeholder="+923001234567" />
           </div>
           <div class="input-group">
@@ -619,7 +569,7 @@
           </div>
 
           <button class="btn btn-primary" style="width:100%; justify-content:center; padding:15px; font-size:1rem; margin-top:10px;" onclick="submitOrderToSheet()">
-            Complete Payment & Open Trader Dashboard
+            Complete Purchase & Allot Demo Account
           </button>
           <p id="order-msg" style="color:#818cf8; font-size:0.88rem; margin-top:12px;"></p>
         </div>
@@ -628,7 +578,7 @@
           <h3 style="margin-bottom:14px;">Order Summary</h3>
           <div class="summary-line"><span>Funding Model</span><strong id="sum-model" style="color:#fff;">Stellar 2-Step</strong></div>
           <div class="summary-line"><span>Account Size</span><strong id="sum-size" style="color:#fff;">$10,000</strong></div>
-          <div class="summary-line"><span>Profit Split</span><strong style="color:#fff;">Up to 95% + 15% P1</strong></div>
+          <div class="summary-line"><span>Demo Allotment</span><strong style="color:var(--success);">Instant from Pool</strong></div>
           <div class="summary-line"><span>Base Fee</span><span id="sum-base">$99.00</span></div>
           <div class="summary-line"><span>Coupon Discount</span><span id="sum-discount" style="color:var(--success);">-$0.00</span></div>
           <div class="summary-total"><span>Total Due</span><span id="sum-final" style="color:#818cf8;">$99.00</span></div>
@@ -651,8 +601,12 @@
     <div class="fn-topbar">
       <div class="fn-logo">FUNDED<span>TRADES</span></div>
       <div class="fn-top-actions">
+        <span style="display:inline-flex; align-items:center; gap:6px; background:#dcfce7; color:#15803d; padding:4px 10px; border-radius:20px; font-size:0.78rem; font-weight:700;">
+          <span style="width:7px; height:7px; border-radius:50%; background:#16a34a;"></span> Online
+        </span>
         <span id="fn-user-badge" style="font-size:0.85rem; font-weight:600; color:#475569;">Trader</span>
-        <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">Start Challenge</button>
+        <button class="fn-btn-green" onclick="openDepositSection()">+ Deposit Funds</button>
+        <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">Buy Account</button>
         <button class="fn-btn-soft" onclick="logoutTrader()">Sign Out</button>
       </div>
     </div>
@@ -661,8 +615,8 @@
       <aside class="fn-sidebar">
         <div>
           <div class="fn-menu-label">MENUBAR</div>
-          <div class="fn-nav-item active" onclick="switchFnSection('accounts', this)">Accounts</div>
-          <div class="fn-nav-item" onclick="switchFnSection('payout', this)">Payout</div>
+          <div class="fn-nav-item active" id="nav-accounts" onclick="switchFnSection('accounts', this)">Accounts</div>
+          <div class="fn-nav-item" id="nav-deposit" onclick="switchFnSection('deposit', this)">Deposit Funds</div>
           <div class="fn-nav-item" onclick="switchFnSection('refer', this)">Refer & Earn</div>
           <div class="fn-nav-item" onclick="switchFnSection('offers', this)">My Offers</div>
           <div class="fn-nav-item" onclick="switchFnSection('competitions', this)">Competitions</div>
@@ -673,7 +627,7 @@
 
         <div class="fn-promo-box">
           <strong>FT Markets</strong>
-          <p style="color:#475569; font-size:0.78rem; margin-top:4px;">Raw spreads & 24-hour guaranteed payouts on all funded accounts.</p>
+          <p style="color:#475569; font-size:0.78rem; margin-top:4px;">Instant demo account delivery & fast deposit verification.</p>
         </div>
       </aside>
 
@@ -681,25 +635,25 @@
         <div id="fn-sec-accounts">
           <div class="fn-subtabs">
             <div class="fn-subtab active">CFDs</div>
-            <div class="fn-subtab" onclick="alert('Futures evaluation coming soon.')">Futures</div>
+            <div class="fn-subtab">Futures</div>
           </div>
 
           <div class="fn-filter-bar">
             <div class="fn-pills">
-              <button class="fn-pill active" onclick="filterAccounts('all', this)">Active</button>
-              <button class="fn-pill" onclick="filterAccounts('inactive', this)">Inactive</button>
-              <button class="fn-pill" onclick="filterAccounts('breached', this)">Breached</button>
+              <button class="fn-pill active">Active</button>
+              <button class="fn-pill">Inactive</button>
+              <button class="fn-pill">Breached</button>
             </div>
-            <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">+ New Challenge</button>
+            <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">+ Start Challenge</button>
           </div>
 
           <div id="fn-empty-accounts" class="fn-center-card fn-empty-state">
             <div class="fn-empty-icon">+</div>
             <h3 style="font-size:1.2rem; margin-bottom:6px;">You don't have any accounts yet</h3>
-            <p style="color:var(--dash-muted); font-size:0.9rem; margin-bottom:20px;">Show your trading skills. Pass the evaluation process and earn a FUNDEDTRADES account.</p>
+            <p style="color:var(--dash-muted); font-size:0.9rem; margin-bottom:20px;">Select any account size and your pre-configured demo version will be allotted automatically.</p>
             <div style="display:flex; justify-content:center; gap:12px;">
               <button class="fn-btn-primary" onclick="switchView('view-landing'); location.href='#models';">Start Challenge</button>
-              <button class="fn-btn-soft" onclick="switchView('view-landing'); location.href='#rules';">View Rules</button>
+              <button class="fn-btn-green" onclick="openDepositSection()">Deposit Funds</button>
             </div>
           </div>
 
@@ -714,11 +668,11 @@
 
             <div class="fn-cred-grid">
               <div class="fn-cred-item">
-                <div><small style="color:var(--dash-muted);">MT5 Login</small><div id="fn-login" style="font-weight:800;">--</div></div>
+                <div><small style="color:var(--dash-muted);">Allotted MT5 Login</small><div id="fn-login" style="font-weight:800;">--</div></div>
                 <button class="fn-copy" onclick="copyText('fn-login')">Copy</button>
               </div>
               <div class="fn-cred-item">
-                <div><small style="color:var(--dash-muted);">Master Password</small><div id="fn-pass" style="font-weight:800;">--</div></div>
+                <div><small style="color:var(--dash-muted);">Allotted Password</small><div id="fn-pass" style="font-weight:800;">--</div></div>
                 <button class="fn-copy" onclick="copyText('fn-pass')">Copy</button>
               </div>
               <div class="fn-cred-item">
@@ -728,46 +682,51 @@
             </div>
 
             <div class="fn-metrics-row">
-              <div class="fn-metric-box"><small>Account Balance</small><h4 id="fn-balance">$10,000.00</h4></div>
+              <div class="fn-metric-box"><small>Account Size / Balance</small><h4 id="fn-balance">$10,000.00</h4></div>
               <div class="fn-metric-box"><small>Current Equity</small><h4 id="fn-equity">$10,000.00</h4></div>
               <div class="fn-metric-box"><small>Daily Drawdown</small><h4 id="fn-daily-dd">0.00%</h4></div>
               <div class="fn-metric-box"><small>Max Drawdown</small><h4 id="fn-max-dd">0.00%</h4></div>
             </div>
-
-            <div class="fn-prog-wrap">
-              <div class="fn-prog-top"><span>Profit Target (8.00%)</span><span id="fn-profit-txt">0.00%</span></div>
-              <div class="fn-bar-bg"><div class="fn-bar-fill" id="fn-profit-bar" style="width:5%;"></div></div>
-            </div>
-            <div class="fn-prog-wrap">
-              <div class="fn-prog-top"><span>Daily Loss Limit (5.00%)</span><span id="fn-dd-txt">0.00%</span></div>
-              <div class="fn-bar-bg"><div class="fn-bar-fill" id="fn-dd-bar" style="width:2%; background:#f59e0b;"></div></div>
-            </div>
           </div>
         </div>
 
-        <div id="fn-sec-payout" style="display:none;">
+        <div id="fn-sec-deposit" style="display:none;">
           <div class="fn-center-card">
-            <h3 style="margin-bottom:6px;">Request Profit Payout</h3>
-            <p style="color:var(--dash-muted); font-size:0.88rem; margin-bottom:18px;">24-hour guaranteed processing directly to your USDT wallet or Card.</p>
-            <div style="max-width:440px;">
+            <h3 style="margin-bottom:6px;">Deposit Funds Box</h3>
+            <p style="color:var(--dash-muted); font-size:0.88rem; margin-bottom:18px;">Send funds to the official wallet below and submit your deposit details. It will immediately appear in the Admin Google Sheet.</p>
+
+            <div style="background:#eef2ff; border:1px dashed #6366f1; padding:14px; border-radius:10px; margin-bottom:18px; max-width:520px;">
+              <small style="color:#475569; font-weight:600;">Official USDT (TRC20) Deposit Wallet:</small>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+                <strong id="dash-wallet" style="color:#0f172a; word-break:break-all;">TYourOfficialTRC20WalletAddressHere</strong>
+                <button class="fn-copy" type="button" onclick="copyText('dash-wallet')">Copy</button>
+              </div>
+            </div>
+
+            <div style="max-width:480px;">
               <div style="margin-bottom:12px;">
-                <label style="font-size:0.84rem; font-weight:600;">Withdrawal Amount (USD)</label>
-                <input type="number" id="pay-amount" class="fn-input" placeholder="500" />
+                <label style="font-size:0.84rem; font-weight:600;">Deposit Amount (USD)</label>
+                <input type="number" id="dep-amount" class="fn-input" placeholder="100" />
               </div>
               <div style="margin-bottom:12px;">
-                <label style="font-size:0.84rem; font-weight:600;">Payout Method</label>
-                <select id="pay-network" class="fn-input">
+                <label style="font-size:0.84rem; font-weight:600;">Payment Method</label>
+                <select id="dep-method" class="fn-input">
                   <option value="USDT (TRC20)">USDT (TRC20)</option>
                   <option value="USDT (BEP20)">USDT (BEP20)</option>
-                  <option value="Card / Bank Transfer">Card / Bank Transfer</option>
+                  <option value="Binance Pay">Binance Pay</option>
+                  <option value="Bank / Card">Bank / Card</option>
                 </select>
               </div>
-              <div style="margin-bottom:16px;">
-                <label style="font-size:0.84rem; font-weight:600;">Wallet Address / Card Reference</label>
-                <input type="text" id="pay-wallet" class="fn-input" placeholder="Paste receiving address" />
+              <div style="margin-bottom:12px;">
+                <label style="font-size:0.84rem; font-weight:600;">Transaction ID / Hash (TxID)</label>
+                <input type="text" id="dep-txid" class="fn-input" placeholder="Paste Transaction Hash / Reference ID" />
               </div>
-              <button class="fn-btn-primary" style="padding:11px 22px;" onclick="submitPayoutRequest()">Submit Payout Request</button>
-              <p id="pay-msg" style="color:var(--primary); font-size:0.86rem; margin-top:10px; font-weight:600;"></p>
+              <div style="margin-bottom:16px;">
+                <label style="font-size:0.84rem; font-weight:600;">Note / Desired Account Size (Optional)</label>
+                <input type="text" id="dep-note" class="fn-input" placeholder="e.g. Deposit for $10,000 Challenge" />
+              </div>
+              <button class="fn-btn-green" style="padding:12px 24px; font-size:0.92rem;" onclick="submitUserDeposit()">Submit Deposit</button>
+              <p id="dep-msg" style="color:var(--primary); font-size:0.88rem; margin-top:12px; font-weight:700;"></p>
             </div>
           </div>
         </div>
@@ -775,17 +734,16 @@
         <div id="fn-sec-other" style="display:none;">
           <div class="fn-center-card">
             <h3 id="fn-other-title" style="margin-bottom:8px;">Section</h3>
-            <p id="fn-other-desc" style="color:var(--dash-muted); font-size:0.92rem;">Details will appear here once your funded evaluation milestones are active.</p>
+            <p id="fn-other-desc" style="color:var(--dash-muted); font-size:0.92rem;">Your activity will appear here automatically.</p>
           </div>
         </div>
       </main>
 
       <aside class="fn-right-col">
-        <div class="fn-promo-banner">
-          <span style="background:rgba(255,255,255,0.14); padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700;">LIMITED OFFER</span>
-          <h4 style="font-size:1.1rem; margin:10px 0 6px;">10% OFF All Challenges</h4>
-          <p style="font-size:0.8rem; color:#cbd5e1; margin-bottom:12px;">Use code <strong>FUNDED10</strong> at checkout.</p>
-          <button class="fn-btn-primary" style="font-size:0.8rem; padding:7px 14px;" onclick="openCheckoutView()">Claim Offer</button>
+        <div class="fn-widget-card" style="border-left: 4px solid #10b981;">
+          <div style="font-weight:700; font-size:0.92rem; margin-bottom:6px;">Quick Deposit Box</div>
+          <p style="font-size:0.8rem; color:var(--dash-muted); margin-bottom:12px;">Fund your account anytime and notify admin immediately.</p>
+          <button class="fn-btn-green" style="width:100%;" onclick="openDepositSection()">Open Deposit Form</button>
         </div>
 
         <div class="fn-widget-card">
@@ -799,7 +757,6 @@
             <div class="fn-day">FRI<br>27</div>
             <div class="fn-day today">SAT<br>28</div>
           </div>
-          <p style="color:var(--dash-muted); font-size:0.8rem; text-align:center; margin-top:16px;">No high-impact news for today.</p>
         </div>
 
         <div class="fn-widget-card">
@@ -819,14 +776,14 @@
   </div>
 
   <script>
-    const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzs785rfiGEjGidlgmUG-jpfVYJRhKurGtkKp9fKcoZydejfcHx7sGLt0xgMQ3o88ra7w/exec";
+    const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwuMDGo8CbXX6xv7KJPzYEUYU-KxU-0Dt1RzJnSMpc8CEYGSJ5mrP-bqD8d2hR3v0D3fA/exec";
     const OFFICIAL_WALLET_ADDRESS = "TYourOfficialTRC20WalletAddressHere";
-    const INSTANT_AUTO_ASSIGN = false;
 
     document.getElementById("official-wallet").innerText = OFFICIAL_WALLET_ADDRESS;
+    document.getElementById("dash-wallet").innerText = OFFICIAL_WALLET_ADDRESS;
 
     let currentUser = null;
-    let activeTraderLogin = "";
+    let presenceTimer = null;
     let selectedPaymentTab = "crypto";
     let discountPercent = 0;
 
@@ -836,56 +793,44 @@
       window.scrollTo(0, 0);
     }
 
+    function startOnlineTracking(email) {
+      if (!email) return;
+      if (presenceTimer) clearInterval(presenceTimer);
+
+      const pingOnline = () => {
+        fetch(`${GOOGLE_APPS_SCRIPT_URL}?action=updatePresence&email=${encodeURIComponent(email)}&status=Online`).catch(() => {});
+      };
+      pingOnline();
+      presenceTimer = setInterval(pingOnline, 30000);
+    }
+
+    function markUserOffline() {
+      if (!currentUser || !currentUser.email) return;
+      const offlineUrl = `${GOOGLE_APPS_SCRIPT_URL}?action=updatePresence&email=${encodeURIComponent(currentUser.email)}&status=Offline`;
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(offlineUrl);
+      } else {
+        fetch(offlineUrl, { keepalive: true }).catch(() => {});
+      }
+    }
+
+    window.addEventListener("beforeunload", markUserOffline);
+
     const RULE_DETAILS = {
       profit_share: {
         title: "15% Profit Share From Phase 1",
         summary: "Earn 15% of simulated challenge profits once funded, plus up to 95% profit split on funded trades.",
-        bullets: [
-          "15% profit bonus applies to net profits earned during your evaluation challenge.",
-          "Paid out alongside your first funded profit withdrawal after passing verification.",
-          "Funded stage profit split scales up to 95% based on consistency and scaling milestones."
-        ]
+        bullets: ["15% profit bonus applies to net profits earned during your evaluation challenge."]
       },
       daily_dd: {
         title: "Balance-Based Daily Drawdown",
-        summary: "Calculated from your starting balance at 00:00 server time, never trailing floating equity peaks.",
-        bullets: [
-          "Stellar 2-Step & Express allow 5% daily drawdown; Stellar 1-Step allows 3% daily drawdown.",
-          "Resets automatically every day at 00:00 server time.",
-          "Floating gains during the day do not tighten your daily loss threshold."
-        ]
+        summary: "Calculated from your starting balance at 00:00 server time.",
+        bullets: ["Stellar 2-Step & Express allow 5% daily drawdown; Stellar 1-Step allows 3% daily drawdown."]
       },
       time_limit: {
         title: "No Time Limits",
         summary: "Trade at your own speed with unlimited days to hit your profit target.",
-        bullets: [
-          "No minimum or maximum calendar deadline to complete Phase 1 or Phase 2.",
-          "Focus on high-probability setups rather than rushing trades."
-        ]
-      },
-      news_weekend: {
-        title: "News & Weekend Holding",
-        summary: "Full freedom to trade around news releases and hold positions over the weekend.",
-        bullets: [
-          "Positions can remain open over weekends across supported trading instruments.",
-          "High-impact economic news events are permitted."
-        ]
-      },
-      payout_24h: {
-        title: "24-Hour Payout Promise",
-        summary: "Fast withdrawal processing within 24 hours via Crypto (USDT) or Card/Bank.",
-        bullets: [
-          "Submit withdrawal requests directly from your Trader Dashboard.",
-          "Average processing time is under 24 hours once eligibility requirements are met."
-        ]
-      },
-      eas_copy: {
-        title: "EAs & Copy Trading Allowed",
-        summary: "Use Expert Advisors, risk managers, and trade copiers on your personal accounts.",
-        bullets: [
-          "Personal EAs and automated risk tools are allowed as long as they respect drawdown limits.",
-          "Copy trading your own personal accounts is permitted."
-        ]
+        bullets: ["No minimum or maximum calendar deadline to complete Phase 1 or Phase 2."]
       }
     };
 
@@ -1014,7 +959,7 @@
       }
 
       msg.style.color = "#818cf8";
-      msg.innerText = "Creating account & checking unique email/phone...";
+      msg.innerText = "Creating account & logging you in...";
 
       try {
         const url = `${GOOGLE_APPS_SCRIPT_URL}?action=registerUser&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&country=${encodeURIComponent(country)}&password=${encodeURIComponent(password)}`;
@@ -1022,14 +967,15 @@
         const data = await res.json();
         if (data.success) {
           currentUser = { name: data.name, email: data.email, phone: data.phone };
-          renderTraderDashboard(currentUser, null, null);
+          startOnlineTracking(currentUser.email);
+          renderTraderDashboard(currentUser, null);
         } else {
           msg.style.color = "var(--danger)";
           msg.innerText = data.message;
         }
       } catch (e) {
         msg.style.color = "var(--danger)";
-        msg.innerText = "Connection error: Ensure Apps Script is deployed as Web App with 'Who has access: Anyone'.";
+        msg.innerText = "Connection error: Redeploy Apps Script Web App with 'Who has access: Anyone'.";
       }
     }
 
@@ -1045,7 +991,7 @@
       }
 
       msg.style.color = "#818cf8";
-      msg.innerText = "Signing in to Trader Portal...";
+      msg.innerText = "Signing in & updating online status...";
 
       try {
         const url = `${GOOGLE_APPS_SCRIPT_URL}?action=loginUser&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`;
@@ -1053,14 +999,15 @@
         const data = await res.json();
         if (data.success) {
           currentUser = data.user;
-          renderTraderDashboard(data.user, data.account, data.pendingOrder);
+          startOnlineTracking(currentUser.email);
+          renderTraderDashboard(data.user, data.account);
         } else {
           msg.style.color = "var(--danger)";
           msg.innerText = data.message;
         }
       } catch (e) {
         msg.style.color = "var(--danger)";
-        msg.innerText = "Connection error: Ensure Apps Script is deployed as Web App with 'Who has access: Anyone'.";
+        msg.innerText = "Connection error: Redeploy Apps Script Web App with 'Who has access: Anyone'.";
       }
     }
 
@@ -1107,7 +1054,7 @@
       } else {
         discountPercent = 0;
         statusEl.style.color = "var(--danger)";
-        statusEl.innerText = "Invalid coupon. Try FUNDED10 or SAVE5.";
+        statusEl.innerText = "Invalid coupon.";
       }
       updateCheckoutSummary();
     }
@@ -1138,9 +1085,7 @@
       } else {
         method = "Card Payment";
         const cNum = document.getElementById("card-number").value.trim();
-        const cExp = document.getElementById("card-expiry").value.trim();
-        const cCvc = document.getElementById("card-cvc").value.trim();
-        if (!cNum || !cExp || !cCvc) { msg.style.color = "var(--danger)"; msg.innerText = "Enter card number, expiry, and CVC."; return; }
+        if (!cNum) { msg.style.color = "var(--danger)"; msg.innerText = "Enter card number."; return; }
         proof = "CARD-" + cNum.slice(-4);
       }
 
@@ -1151,52 +1096,46 @@
       }
 
       msg.style.color = "#818cf8";
-      msg.innerText = "Processing order & provisioning your Trader Dashboard...";
+      msg.innerText = "Allotting your Demo Account from Inventory Pool...";
 
       const m = MODELS[currentModel];
       try {
         if (!currentUser) {
-          await fetch(`${GOOGLE_APPS_SCRIPT_URL}?action=registerUser&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&country=Global&password=${encodeURIComponent(pass)}`);
+          await fetch(`${GOOGLE_APPS_SCRIPT_URL}?action=registerUser&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&country=Pakistan&password=${encodeURIComponent(pass)}`);
         }
 
-        const url = `${GOOGLE_APPS_SCRIPT_URL}?action=submitOrder&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&model=${encodeURIComponent(m.name)}&size=${currentSize}&price=${finalPrice}&method=${encodeURIComponent(method)}&txid=${encodeURIComponent(proof)}&autoAssign=${INSTANT_AUTO_ASSIGN}`;
+        const url = `${GOOGLE_APPS_SCRIPT_URL}?action=buyAccount&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&model=${encodeURIComponent(m.name)}&size=${currentSize}&price=${finalPrice}&method=${encodeURIComponent(method)}&txid=${encodeURIComponent(proof)}`;
         const res = await fetch(url);
         const data = await res.json();
 
         if (data.success) {
           currentUser = { name: name, email: email, phone: phone };
-          const pendingObj = {
-            order_id: data.orderId,
-            model: m.name,
-            planSize: currentSize,
-            status: data.mode === "instant" ? "Active" : "Pending Verification"
-          };
-          renderTraderDashboard(currentUser, null, pendingObj);
+          startOnlineTracking(currentUser.email);
+          renderTraderDashboard(currentUser, data.account);
         } else {
           msg.style.color = "var(--danger)";
           msg.innerText = data.message;
         }
       } catch (e) {
         msg.style.color = "var(--danger)";
-        msg.innerText = "Connection error: Ensure Apps Script is deployed as Web App with 'Who has access: Anyone'.";
+        msg.innerText = "Connection error: Redeploy Apps Script Web App with 'Who has access: Anyone'.";
       }
     }
 
-    function renderTraderDashboard(user, account, pendingOrder) {
+    function renderTraderDashboard(user, account) {
       document.getElementById("fn-user-badge").innerText = `${user.name} (${user.email})`;
 
       const emptyCard = document.getElementById("fn-empty-accounts");
       const accCard = document.getElementById("fn-account-card");
 
       if (account) {
-        activeTraderLogin = account.login;
         emptyCard.style.display = "none";
         accCard.style.display = "block";
 
         document.getElementById("fn-acc-title").innerText = account.plan;
-        document.getElementById("fn-acc-sub").innerText = `Order ID: ${account.order_id} | Account Holder: ${user.name}`;
-        document.getElementById("fn-acc-badge").className = "acc-badge-active";
-        document.getElementById("fn-acc-badge").innerText = "ACTIVE";
+        document.getElementById("fn-acc-sub").innerText = `Order ID: ${account.order_id} | Account Size: $${Number(account.planSize).toLocaleString()}`;
+        document.getElementById("fn-acc-badge").className = account.status === "Active" ? "acc-badge-active" : "acc-badge-pending";
+        document.getElementById("fn-acc-badge").innerText = String(account.status).toUpperCase();
 
         document.getElementById("fn-login").innerText = account.login;
         document.getElementById("fn-pass").innerText = account.password;
@@ -1205,22 +1144,6 @@
         document.getElementById("fn-equity").innerText = `$${account.equity}`;
         document.getElementById("fn-daily-dd").innerText = `${account.daily_dd}%`;
         document.getElementById("fn-max-dd").innerText = `${account.max_dd}%`;
-      } else if (pendingOrder) {
-        emptyCard.style.display = "none";
-        accCard.style.display = "block";
-
-        document.getElementById("fn-acc-title").innerText = `$${Number(pendingOrder.planSize).toLocaleString()} ${pendingOrder.model}`;
-        document.getElementById("fn-acc-sub").innerText = `Order ID: ${pendingOrder.order_id} | Account Holder: ${user.name}`;
-        document.getElementById("fn-acc-badge").className = "acc-badge-pending";
-        document.getElementById("fn-acc-badge").innerText = pendingOrder.status.toUpperCase();
-
-        document.getElementById("fn-login").innerText = "Assigning...";
-        document.getElementById("fn-pass").innerText = "Pending Approval";
-        document.getElementById("fn-server").innerText = "FundedTrades-Live";
-        document.getElementById("fn-balance").innerText = `$${Number(pendingOrder.planSize).toLocaleString()}.00`;
-        document.getElementById("fn-equity").innerText = `$${Number(pendingOrder.planSize).toLocaleString()}.00`;
-        document.getElementById("fn-daily-dd").innerText = "0.00%";
-        document.getElementById("fn-max-dd").innerText = "0.00%";
       } else {
         accCard.style.display = "none";
         emptyCard.style.display = "block";
@@ -1231,21 +1154,58 @@
 
     function switchFnSection(sec, el) {
       document.querySelectorAll(".fn-nav-item").forEach(i => i.classList.remove("active"));
-      el.classList.add("active");
+      if (el) el.classList.add("active");
 
       document.getElementById("fn-sec-accounts").style.display = sec === "accounts" ? "block" : "none";
-      document.getElementById("fn-sec-payout").style.display = sec === "payout" ? "block" : "none";
-      document.getElementById("fn-sec-other").style.display = (sec !== "accounts" && sec !== "payout") ? "block" : "none";
+      document.getElementById("fn-sec-deposit").style.display = sec === "deposit" ? "block" : "none";
+      document.getElementById("fn-sec-other").style.display = (sec !== "accounts" && sec !== "deposit") ? "block" : "none";
 
-      if (sec !== "accounts" && sec !== "payout") {
+      if (sec !== "accounts" && sec !== "deposit" && el) {
         document.getElementById("fn-other-title").innerText = el.innerText;
-        document.getElementById("fn-other-desc").innerText = `Your ${el.innerText} records and rewards for ${currentUser ? currentUser.email : "your account"} will sync here automatically.`;
+        document.getElementById("fn-other-desc").innerText = `Your ${el.innerText} details for ${currentUser ? currentUser.email : "your account"} will sync here automatically.`;
       }
     }
 
-    function filterAccounts(status, btn) {
-      document.querySelectorAll(".fn-pill").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
+    function openDepositSection() {
+      const depNav = document.getElementById("nav-deposit");
+      switchFnSection("deposit", depNav);
+    }
+
+    async function submitUserDeposit() {
+      const amount = document.getElementById("dep-amount").value.trim();
+      const method = document.getElementById("dep-method").value;
+      const txid = document.getElementById("dep-txid").value.trim();
+      const note = document.getElementById("dep-note").value.trim();
+      const msg = document.getElementById("dep-msg");
+
+      if (!amount || !txid) {
+        msg.style.color = "var(--danger)";
+        msg.innerText = "Please enter Deposit Amount and Transaction ID / Proof.";
+        return;
+      }
+
+      msg.style.color = "var(--primary)";
+      msg.innerText = "Submitting deposit to Admin Sheet...";
+
+      const name = currentUser ? currentUser.name : "Trader";
+      const email = currentUser ? currentUser.email : "";
+      const phone = currentUser ? currentUser.phone : "";
+
+      try {
+        const url = `${GOOGLE_APPS_SCRIPT_URL}?action=submitDeposit&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&amount=${encodeURIComponent(amount)}&method=${encodeURIComponent(method)}&txid=${encodeURIComponent(txid)}¬e=${encodeURIComponent(note)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.success) {
+          msg.style.color = "#15803d";
+          msg.innerText = `Deposit Submitted! (ID: ${data.depositId}). Admin has been notified.`;
+          document.getElementById("dep-amount").value = "";
+          document.getElementById("dep-txid").value = "";
+          document.getElementById("dep-note").value = "";
+        }
+      } catch (e) {
+        msg.style.color = "var(--danger)";
+        msg.innerText = "Error submitting deposit.";
+      }
     }
 
     function runQuickCalc(type) {
@@ -1256,29 +1216,9 @@
       if (type === "swap") out.innerHTML = "<strong>Swap Rates:</strong> Raw spread swap-free accounts available on request.";
     }
 
-    async function submitPayoutRequest() {
-      const amount = document.getElementById("pay-amount").value.trim();
-      const network = document.getElementById("pay-network").value;
-      const wallet = document.getElementById("pay-wallet").value.trim();
-      const msg = document.getElementById("pay-msg");
-
-      if (!amount || !wallet) { msg.innerText = "Enter withdrawal amount and wallet/card details."; return; }
-      msg.innerText = "Submitting payout request...";
-
-      const email = currentUser ? currentUser.email : "";
-      try {
-        const url = `${GOOGLE_APPS_SCRIPT_URL}?action=requestPayout&email=${encodeURIComponent(email)}&login=${encodeURIComponent(activeTraderLogin)}&amount=${encodeURIComponent(amount)}&network=${encodeURIComponent(network)}&wallet=${encodeURIComponent(wallet)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data.success) {
-          msg.innerText = `Payout Request ${data.requestId} submitted! Processed within 24 hours.`;
-        }
-      } catch (e) {
-        msg.innerText = "Error submitting payout request.";
-      }
-    }
-
     function logoutTrader() {
+      if (presenceTimer) clearInterval(presenceTimer);
+      markUserOffline();
       currentUser = null;
       switchView("view-landing");
     }
