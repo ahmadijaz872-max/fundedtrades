@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GOAT FUNDED TRADES | Prop Trading & Trader Portal</title>
+  <title>FUNDEDTRADES | Prop Trading & Trader Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #060908;
-      --bg-card: #0e1512;
-      --primary: #10b981;
-      --primary-hover: #059669;
+      --bg-dark: #050505;
+      --bg-card: #0e0e0b;
+      --primary: #facc15;
+      --primary-hover: #eab308;
       --accent-gold: #f59e0b;
       --text-main: #ffffff;
-      --text-muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.09);
-      --success: #10b981;
+      --text-muted: #a1a1aa;
+      --border: rgba(250, 204, 21, 0.14);
+      --success: #facc15;
       --danger: #ef4444;
 
-      --dash-bg: #f3f5f9;
-      --dash-sidebar: #eef1f8;
+      --dash-bg: #f4f5f7;
+      --dash-sidebar: #eef0f4;
       --dash-card: #ffffff;
       --dash-text: #111827;
       --dash-muted: #6b7280;
       --dash-border: #e2e8f0;
-      --dash-active-pill: #d1fae5;
-      --dash-active-text: #047857;
+      --dash-active-pill: #fef08a;
+      --dash-active-text: #854d0e;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
@@ -35,41 +35,41 @@
     .app-view.active-view { display: block; }
 
     .live-ticker {
-      background: linear-gradient(90deg, rgba(16,185,129,0.18), rgba(245,158,11,0.16));
-      border-bottom: 1px solid rgba(16,185,129,0.3); padding: 8px 0; overflow: hidden; white-space: nowrap; font-size: 0.82rem;
+      background: linear-gradient(90deg, rgba(250,204,21,0.18), rgba(245,158,11,0.12));
+      border-bottom: 1px solid rgba(250,204,21,0.3); padding: 8px 0; overflow: hidden; white-space: nowrap; font-size: 0.82rem;
     }
     .ticker-track { display: inline-block; animation: marquee 28s linear infinite; }
-    .ticker-item { display: inline-flex; align-items: center; gap: 6px; margin: 0 24px; color: #ecfdf5; }
-    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+    .ticker-item { display: inline-flex; align-items: center; gap: 6px; margin: 0 24px; color: #fef9c3; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
     .top-nav {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(6, 9, 8, 0.92); backdrop-filter: blur(16px);
+      background: rgba(5, 5, 5, 0.94); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
     }
     .logo { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; cursor: pointer; color: #fff; }
     .logo span { color: var(--primary); }
-    .logo-badge { background: var(--accent-gold); color: #060908; font-size: 0.68rem; padding: 3px 8px; border-radius: 6px; font-weight: 800; }
+    .logo-badge { background: var(--primary); color: #050505; font-size: 0.68rem; padding: 3px 8px; border-radius: 6px; font-weight: 800; }
 
     .nav-links { display: flex; gap: 26px; list-style: none; }
     .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.92rem; cursor: pointer; }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover { color: var(--primary); }
 
     .btn {
       padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
       cursor: pointer; transition: all 0.25s ease; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
     }
-    .btn-outline { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: #fff; }
-    .btn-outline:hover { border-color: var(--primary); background: rgba(16, 185, 129, 0.14); }
-    .btn-primary { background: var(--primary); color: #05110d; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35); }
-    .btn-primary:hover { background: var(--primary-hover); color: #fff; transform: translateY(-1px); }
+    .btn-outline { background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: #fff; }
+    .btn-outline:hover { border-color: var(--primary); background: rgba(250, 204, 21, 0.14); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #050505; box-shadow: 0 4px 18px rgba(250, 204, 21, 0.3); }
+    .btn-primary:hover { background: var(--primary-hover); color: #050505; transform: translateY(-1px); }
 
     .hero { padding: 65px 5% 45px; text-align: center; max-width: 1150px; margin: 0 auto; }
     .hero-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4);
-      padding: 6px 18px; border-radius: 50px; font-size: 0.85rem; color: #6ee7b7; margin-bottom: 22px; font-weight: 600;
+      background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.45);
+      padding: 6px 18px; border-radius: 50px; font-size: 0.85rem; color: #fde047; margin-bottom: 22px; font-weight: 600;
     }
     .hero h1 { font-size: clamp(2.3rem, 5vw, 4.1rem); font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 20px; }
     .hero h1 span { color: var(--primary); }
@@ -78,12 +78,12 @@
 
     .payout-showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-bottom: 28px; text-align: left; }
     .payout-card {
-      background: linear-gradient(145deg, #111d18 0%, #090e0c 100%);
-      border: 1px solid rgba(16, 185, 129, 0.32); border-radius: 20px; padding: 26px;
+      background: linear-gradient(145deg, #16150b 0%, #090906 100%);
+      border: 1px solid rgba(250, 204, 21, 0.35); border-radius: 20px; padding: 26px;
     }
     .payout-badge {
       display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700;
-      padding: 4px 12px; border-radius: 20px; background: rgba(16, 185, 129, 0.15); color: var(--success); margin-bottom: 12px;
+      padding: 4px 12px; border-radius: 20px; background: rgba(250, 204, 21, 0.16); color: var(--primary); margin-bottom: 12px;
     }
     .payout-amount { font-size: clamp(2.1rem, 4vw, 2.8rem); font-weight: 800; color: #fff; }
     .payout-sub { color: var(--text-muted); font-size: 0.86rem; margin-top: 6px; display: flex; justify-content: space-between; }
@@ -106,26 +106,26 @@
       padding: 11px 22px; border-radius: 12px; background: rgba(255,255,255,0.03);
       border: 1px solid var(--border); color: var(--text-muted); font-weight: 700; cursor: pointer;
     }
-    .tab-btn.active { background: var(--primary); color: #05110d; border-color: transparent; }
+    .tab-btn.active { background: var(--primary); color: #050505; border-color: transparent; }
 
     .size-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
     .size-btn {
-      padding: 10px 20px; border-radius: 10px; background: #070c0a;
+      padding: 10px 20px; border-radius: 10px; background: #070705;
       border: 1px solid var(--border); color: #fff; font-weight: 700; cursor: pointer;
     }
-    .size-btn.active { border-color: var(--primary); background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .size-btn.active { border-color: var(--primary); background: rgba(250, 204, 21, 0.18); color: #fde047; }
 
     .table-wrapper { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; text-align: left; }
     th, td { padding: 15px 20px; border-bottom: 1px solid var(--border); font-size: 0.94rem; }
     th { background: rgba(255,255,255,0.03); color: var(--text-muted); font-weight: 600; }
-    .highlight-val { color: #34d399; font-weight: 700; }
+    .highlight-val { color: var(--primary); font-weight: 700; }
 
     .checkout-bar {
-      margin-top: 24px; padding: 22px; border-radius: 16px; background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+      margin-top: 24px; padding: 22px; border-radius: 16px; background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
     }
-    .price-tag { font-size: 2rem; font-weight: 800; }
+    .price-tag { font-size: 2rem; font-weight: 800; color: var(--primary); }
     .price-tag span { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; }
 
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
@@ -133,14 +133,14 @@
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 26px;
       transition: 0.25s; cursor: pointer;
     }
-    .feature-card:hover { transform: translateY(-5px); border-color: var(--primary); background: #12211b; }
+    .feature-card:hover { transform: translateY(-5px); border-color: var(--primary); background: #161409; }
     .feature-icon {
-      width: 48px; height: 48px; border-radius: 12px; background: rgba(16, 185, 129, 0.16);
-      display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 800; margin-bottom: 14px; color: #34d399;
+      width: 48px; height: 48px; border-radius: 12px; background: rgba(250, 204, 21, 0.16);
+      display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 800; margin-bottom: 14px; color: var(--primary);
     }
     .feature-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
     .feature-card p { color: var(--text-muted); font-size: 0.9rem; }
-    .rule-more { display: inline-block; margin-top: 12px; color: #34d399; font-size: 0.82rem; font-weight: 700; }
+    .rule-more { display: inline-block; margin-top: 12px; color: var(--primary); font-size: 0.82rem; font-weight: 700; }
 
     .fullpage-container { max-width: 1050px; margin: 0 auto; padding: 40px 5% 80px; }
     .back-bar { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -149,15 +149,15 @@
     .checkout-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; align-items: start; }
     .pay-method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
     .pay-tab {
-      padding: 12px; border-radius: 10px; background: #070c0a; border: 1px solid var(--border);
+      padding: 12px; border-radius: 10px; background: #070705; border: 1px solid var(--border);
       color: var(--text-muted); font-weight: 700; font-size: 0.88rem; cursor: pointer; text-align: center;
     }
-    .pay-tab.active { border-color: var(--primary); color: #fff; background: rgba(16, 185, 129, 0.22); }
+    .pay-tab.active { border-color: var(--primary); color: #050505; background: var(--primary); }
 
     .input-group { margin-bottom: 15px; }
     .input-group label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
     .input-group input, .input-group select {
-      width: 100%; padding: 12px 14px; border-radius: 10px; background: #070c0a;
+      width: 100%; padding: 12px 14px; border-radius: 10px; background: #070705;
       border: 1px solid var(--border); color: #fff; font-size: 0.94rem;
     }
     .coupon-row { display: flex; gap: 10px; }
@@ -188,15 +188,15 @@
       padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 90;
     }
     .fn-logo { font-size: 1.35rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .fn-logo span { color: var(--primary); }
+    .fn-logo span { color: #ca8a04; }
     .fn-top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .fn-btn-primary {
-      background: var(--primary); color: #05110d; border: none; padding: 9px 16px; border-radius: 8px;
+      background: var(--primary); color: #050505; border: none; padding: 9px 16px; border-radius: 8px;
       font-weight: 700; font-size: 0.85rem; cursor: pointer;
     }
-    .fn-btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .fn-btn-primary:hover { background: var(--primary-hover); }
     .fn-btn-green {
-      background: #10b981; color: #fff; border: none; padding: 9px 16px; border-radius: 8px;
+      background: #eab308; color: #050505; border: none; padding: 9px 16px; border-radius: 8px;
       font-weight: 700; font-size: 0.85rem; cursor: pointer;
     }
     .fn-btn-soft {
@@ -219,7 +219,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 10px;
       color: #334155; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-bottom: 4px; transition: 0.2s;
     }
-    .fn-nav-item:hover { background: rgba(16, 185, 129, 0.1); color: var(--primary-hover); }
+    .fn-nav-item:hover { background: rgba(250, 204, 21, 0.18); color: #854d0e; }
     .fn-nav-item.active { background: var(--dash-active-pill); color: var(--dash-active-text); font-weight: 700; }
     .fn-nav-item.locked-nav { color: #94a3b8; }
     .lock-pill {
@@ -228,11 +228,11 @@
     }
     .unlock-pill {
       font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-      background: #dcfce7; color: #15803d;
+      background: #fef08a; color: #854d0e;
     }
 
     .fn-promo-box {
-      background: #d1fae5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 14px; margin-top: 20px; font-size: 0.82rem; color: #064e3b;
+      background: #fef08a; border: 1px solid #fde047; border-radius: 12px; padding: 14px; margin-top: 20px; font-size: 0.82rem; color: #422006;
     }
 
     .fn-main { padding: 24px 28px; }
@@ -241,7 +241,7 @@
       padding: 8px 4px 12px; font-weight: 700; font-size: 0.92rem; color: var(--dash-muted);
       cursor: pointer; border-bottom: 2px solid transparent;
     }
-    .fn-subtab.active { color: var(--primary-hover); border-bottom-color: var(--primary); }
+    .fn-subtab.active { color: #a16207; border-bottom-color: #eab308; }
 
     .fn-filter-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
     .fn-pills { display: flex; gap: 8px; }
@@ -249,7 +249,7 @@
       padding: 6px 14px; border-radius: 8px; border: 1px solid var(--dash-border); background: #fff;
       color: #475569; font-size: 0.84rem; font-weight: 600; cursor: pointer;
     }
-    .fn-pill.active { background: var(--dash-active-pill); color: var(--dash-active-text); border-color: #a7f3d0; }
+    .fn-pill.active { background: var(--dash-active-pill); color: var(--dash-active-text); border-color: #fde047; }
 
     .fn-center-card {
       background: #ffffff; border: 1px solid var(--dash-border); border-radius: 16px;
@@ -257,8 +257,8 @@
     }
     .fn-empty-state { text-align: center; padding: 40px 20px; }
     .fn-empty-icon {
-      width: 68px; height: 68px; border-radius: 16px; background: #ecfdf5; color: var(--primary-hover);
-      display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 16px;
+      width: 68px; height: 68px; border-radius: 16px; background: #fef9c3; color: #a16207;
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 16px; font-weight: 800;
     }
 
     .ref-acc-card {
@@ -272,8 +272,8 @@
       padding: 14px 18px; min-width: 145px;
     }
     .ref-plan-tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 700; color: #047857;
-      background: #d1fae5; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;
+      display: inline-block; font-size: 0.72rem; font-weight: 700; color: #854d0e;
+      background: #fef08a; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;
     }
     .ref-plan-size { font-size: 1.4rem; font-weight: 800; color: #0f172a; line-height: 1.2; }
     .ref-plan-phase { font-size: 0.72rem; font-weight: 700; color: #64748b; letter-spacing: 0.4px; margin-top: 2px; }
@@ -288,7 +288,7 @@
     }
 
     .acc-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--dash-border); padding-bottom: 16px; margin-bottom: 18px; }
-    .acc-badge-active { background: #dcfce7; color: #15803d; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+    .acc-badge-active { background: #fef08a; color: #854d0e; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
     .acc-badge-breached { background: #fee2e2; color: #b91c1c; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
     .acc-badge-passed { background: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
 
@@ -297,7 +297,7 @@
       padding: 8px 4px 12px; font-weight: 700; font-size: 0.9rem; color: var(--dash-muted);
       cursor: pointer; border-bottom: 2px solid transparent;
     }
-    .detail-tab.active { color: var(--primary-hover); border-bottom-color: var(--primary); }
+    .detail-tab.active { color: #a16207; border-bottom-color: #eab308; }
 
     .obj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
     .obj-box {
@@ -322,7 +322,7 @@
       padding: 14px 18px; border-radius: 12px; margin-bottom: 18px; font-size: 0.88rem; font-weight: 700;
     }
     .pass-banner {
-      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      background: #fefce8; border: 1px solid #fde047; color: #854d0e;
       padding: 14px 18px; border-radius: 12px; margin-bottom: 18px; font-size: 0.88rem; font-weight: 700;
     }
 
@@ -330,14 +330,14 @@
     .fn-widget-card { background: #ffffff; border: 1px solid var(--dash-border); border-radius: 16px; padding: 18px; }
     .fn-week-strip { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 4px; font-size: 0.75rem; }
     .fn-day { padding: 6px 2px; border-radius: 8px; color: #475569; font-weight: 600; }
-    .fn-day.today { background: var(--primary); color: #05110d; font-weight: 800; }
+    .fn-day.today { background: var(--primary); color: #050505; font-weight: 800; }
 
     .fn-calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
     .fn-calc-btn {
       background: #f8fafc; border: 1px solid var(--dash-border); border-radius: 10px; padding: 10px 4px;
       text-align: center; font-size: 0.74rem; font-weight: 700; color: #334155; cursor: pointer;
     }
-    .fn-calc-btn:hover { border-color: var(--primary); color: var(--primary-hover); background: #ecfdf5; }
+    .fn-calc-btn:hover { border-color: #eab308; color: #854d0e; background: #fef9c3; }
 
     .fn-input {
       width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--dash-border);
@@ -376,7 +376,7 @@
     </div>
 
     <nav class="top-nav">
-      <div class="logo" onclick="switchView('view-landing')">GOAT<span>FUNDED</span> <span class="logo-badge">50% OFF</span></div>
+      <div class="logo" onclick="switchView('view-landing')">FUNDED<span>TRADES</span> <span class="logo-badge">50% OFF</span></div>
       <ul class="nav-links">
         <li><a href="#models">Models & Pricing</a></li>
         <li><a href="#rules">Trading Rules</a></li>
@@ -389,7 +389,7 @@
 
     <div class="hero">
       <div class="hero-pill">50% OFF PROMO • CODE: firstGFT / CYBERMONDAY50 • REWARDS IN 2 DAYS</div>
-      <h1>Trade Like The Greatest With <span>Goat Funded</span> Capital</h1>
+      <h1>Trade Like The Greatest With <span>FUNDEDTRADES</span> Capital</h1>
       <p>100% refundable fees, no time limits, rewards in 2 days or extra $1,000, plus strict 5% daily loss, 10% max loss, and 8% P1 / 5% P2 targets.</p>
       <div class="hero-btns">
         <a href="#models" class="btn btn-primary">Get Funded Now</a>
@@ -401,13 +401,13 @@
           <div class="payout-badge"><span class="live-dot"></span> VERIFIED CUMULATIVE REWARDS</div>
           <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 4px;">Total Rewarded to Traders</div>
           <div class="payout-amount">$32,000,000+</div>
-          <div class="payout-sub"><span>100% Refundable Fees & Up to 100% Split</span><span style="color: #34d399; font-weight: 700;">Live Verified</span></div>
+          <div class="payout-sub"><span>100% Refundable Fees & Up to 100% Split</span><span style="color: var(--primary); font-weight: 700;">Live Verified</span></div>
         </div>
         <div class="payout-card">
           <div class="payout-badge"><span class="live-dot"></span> ACTIVE PROMO OFFERS</div>
           <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 4px;">Today's Offer (<span id="today-date-label">Live</span>) — 50% OFF</div>
           <div class="payout-amount" id="today-payout-amount">$17 From $5K</div>
-          <div class="payout-sub"><span>Use Code: <strong>firstGFT</strong> / <strong>CYBERMONDAY50</strong></span><span style="color: var(--success); font-weight: 700;">Active Today</span></div>
+          <div class="payout-sub"><span>Use Code: <strong>firstGFT</strong> / <strong>CYBERMONDAY50</strong></span><span style="color: var(--primary); font-weight: 700;">Active Today</span></div>
         </div>
       </div>
 
@@ -421,7 +421,7 @@
 
     <section id="models">
       <div class="section-header">
-        <h2>Choose Your Goat Funded Model</h2>
+        <h2>Choose Your FUNDEDTRADES Model</h2>
         <p>Select your model and account size. Promo offers & pricing applied.</p>
       </div>
 
@@ -458,7 +458,7 @@
         <div class="checkout-bar">
           <div>
             <div style="color: var(--text-muted); font-size: 0.9rem;">Selected Plan: <strong id="selected-summary" style="color:#fff;">2-Step GOAT / $10,000</strong></div>
-            <div class="price-tag" id="plan-price">$49 <span>/ 50% OFF Promo Fee (100% Refundable)</span></div>
+            <div class="price-tag" id="plan-price">$49 <span>/ Promo Fee (100% Refundable)</span></div>
           </div>
           <button class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem;" onclick="openCheckoutView('view-landing')">
             Proceed to Checkout
@@ -495,20 +495,20 @@
     </section>
 
     <footer>
-      <p><strong>GOAT FUNDED TRADES</strong> / Simulated Proprietary Trading Evaluation Platform.</p>
+      <p><strong>FUNDEDTRADES</strong> / Simulated Proprietary Trading Evaluation Platform.</p>
     </footer>
   </div>
 
   <!-- VIEW 2: FULL-PAGE RULE BOOK VIEW -->
   <div id="view-rule" class="app-view">
     <nav class="top-nav">
-      <div class="logo" onclick="switchView('view-landing')">GOAT<span>FUNDED</span></div>
+      <div class="logo" onclick="switchView('view-landing')">FUNDED<span>TRADES</span></div>
       <button class="btn btn-outline" onclick="switchView('view-landing')">Back to Home</button>
     </nav>
     <div class="fullpage-container">
       <div class="full-card">
         <h1 id="rule-page-title" style="font-size:2rem; margin-bottom:10px;">Rule Title</h1>
-        <p id="rule-page-summary" style="color:#6ee7b7; font-size:1.05rem; margin-bottom:24px;"></p>
+        <p id="rule-page-summary" style="color:#fde047; font-size:1.05rem; margin-bottom:24px;"></p>
         <div id="rule-page-bullets" style="display:flex; flex-direction:column; gap:14px;"></div>
       </div>
     </div>
@@ -517,7 +517,7 @@
   <!-- VIEW 3: FULL-PAGE SIGN IN & SIGN UP VIEW -->
   <div id="view-auth" class="app-view">
     <nav class="top-nav">
-      <div class="logo" onclick="switchView('view-landing')">GOAT<span>FUNDED</span></div>
+      <div class="logo" onclick="switchView('view-landing')">FUNDED<span>TRADES</span></div>
       <button class="btn btn-outline" onclick="switchView('view-landing')">Back to Home</button>
     </nav>
     <div class="fullpage-container" style="max-width:520px;">
@@ -566,7 +566,7 @@
           <button class="btn btn-primary" style="width:100%; justify-content:center; padding:13px;" onclick="handleSignUp()">Create Account & Open Dashboard</button>
         </div>
 
-        <p id="auth-msg" style="color:#34d399; font-size:0.86rem; margin-top:14px;"></p>
+        <p id="auth-msg" style="color:var(--primary); font-size:0.86rem; margin-top:14px;"></p>
       </div>
     </div>
   </div>
@@ -574,7 +574,7 @@
   <!-- VIEW 4: FULL-PAGE PLAN CHECKOUT VIEW -->
   <div id="view-checkout" class="app-view">
     <nav class="top-nav">
-      <div class="logo" onclick="switchView(checkoutReturnView)">GOAT<span>FUNDED</span></div>
+      <div class="logo" onclick="switchView(checkoutReturnView)">FUNDED<span>TRADES</span></div>
       <button class="btn btn-outline" onclick="switchView(checkoutReturnView)">Back</button>
     </nav>
     <div class="fullpage-container">
@@ -618,7 +618,7 @@
                 <option value="Binance Pay">Binance Pay</option>
               </select>
             </div>
-            <div style="background:#070c0a; border:1px dashed var(--primary); padding:14px; border-radius:10px; margin-bottom:14px;">
+            <div style="background:#070705; border:1px dashed var(--primary); padding:14px; border-radius:10px; margin-bottom:14px;">
               <small style="color:var(--text-muted);">Send exact payable total to official wallet:</small>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
                 <strong id="official-wallet" style="word-break:break-all;">TYourOfficialTRC20WalletAddressHere</strong>
@@ -655,16 +655,16 @@
           <button class="btn btn-primary" style="width:100%; justify-content:center; padding:15px; font-size:1rem; margin-top:10px;" onclick="submitOrderToSheet()">
             Complete Purchase & Allot Demo Account
           </button>
-          <p id="order-msg" style="color:#34d399; font-size:0.88rem; margin-top:12px;"></p>
+          <p id="order-msg" style="color:var(--primary); font-size:0.88rem; margin-top:12px;"></p>
         </div>
 
         <div class="full-card">
           <h3 style="margin-bottom:14px;">Order Summary</h3>
           <div class="summary-line"><span>Funding Model</span><strong id="sum-model" style="color:#fff;">2-Step GOAT</strong></div>
           <div class="summary-line"><span>Account Size</span><strong id="sum-size" style="color:#fff;">$10,000</strong></div>
-          <div class="summary-line"><span>Rules Applied</span><strong style="color:#34d399;">5% Daily / 10% Max Loss</strong></div>
+          <div class="summary-line"><span>Rules Applied</span><strong style="color:var(--primary);">5% Daily / 10% Max Loss</strong></div>
           <div class="summary-line"><span>Base Fee</span><span id="sum-base">$49.00</span></div>
-          <div class="summary-line"><span>Coupon Discount</span><span id="sum-discount" style="color:var(--success);">-$0.00</span></div>
+          <div class="summary-line"><span>Coupon Discount</span><span id="sum-discount" style="color:var(--primary);">-$0.00</span></div>
           <div class="summary-total"><span>Total Due</span><span id="sum-final" style="color:var(--primary);">$49.00</span></div>
 
           <div class="input-group" style="margin-top:22px;">
@@ -673,7 +673,7 @@
               <input type="text" id="coupon-input" placeholder="Enter code" />
               <button class="btn btn-outline" type="button" onclick="applyCoupon()">Apply</button>
             </div>
-            <small id="coupon-status" style="color:var(--success); font-size:0.8rem;"></small>
+            <small id="coupon-status" style="color:var(--primary); font-size:0.8rem;"></small>
           </div>
         </div>
       </div>
@@ -683,7 +683,7 @@
   <!-- VIEW 5: FULL WINDOW CHALLENGE ACCOUNTS VIEW (OPENED FROM DASHBOARD) -->
   <div id="view-challenge-window" class="app-view">
     <div class="cw-topbar">
-      <div class="fn-logo" onclick="backToDashboardFromChallenge()">GOAT<span>FUNDED</span> <span style="font-size:0.75rem; background:#d1fae5; color:#047857; padding:3px 9px; border-radius:6px;">Challenge Window</span></div>
+      <div class="fn-logo" onclick="backToDashboardFromChallenge()">FUNDED<span>TRADES</span> <span style="font-size:0.75rem; background:#fef08a; color:#854d0e; padding:3px 9px; border-radius:6px;">Challenge Window</span></div>
       <div style="display:flex; gap:10px; align-items:center;">
         <button class="fn-btn-soft" onclick="backToDashboardFromChallenge()">Back to Dashboard</button>
       </div>
@@ -692,7 +692,7 @@
     <div class="cw-container">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
         <div>
-          <h2 style="font-size:1.6rem; font-weight:800; color:#0f172a;">Select Goat Funded Challenge Account</h2>
+          <h2 style="font-size:1.6rem; font-weight:800; color:#0f172a;">Select FUNDEDTRADES Challenge Account</h2>
           <p style="color:#64748b; font-size:0.9rem;">All accounts enforce 5% Daily Loss, 10% Max Loss, 8% Phase 1 & 5% Phase 2 Profit Targets.</p>
         </div>
         <button class="fn-btn-soft" onclick="backToDashboardFromChallenge()">Back to Dashboard</button>
@@ -728,10 +728,10 @@
   <!-- VIEW 6: TRADER DASHBOARD -->
   <div id="view-dashboard" class="app-view">
     <div class="fn-topbar">
-      <div class="fn-logo" onclick="returnToMainDashboard()">GOAT<span>FUNDED</span></div>
+      <div class="fn-logo" onclick="returnToMainDashboard()">FUNDED<span>TRADES</span></div>
       <div class="fn-top-actions">
-        <span style="display:inline-flex; align-items:center; gap:6px; background:#dcfce7; color:#15803d; padding:4px 10px; border-radius:20px; font-size:0.78rem; font-weight:700;">
-          <span style="width:7px; height:7px; border-radius:50%; background:#16a34a;"></span> Online
+        <span style="display:inline-flex; align-items:center; gap:6px; background:#fef9c3; color:#854d0e; padding:4px 10px; border-radius:20px; font-size:0.78rem; font-weight:700;">
+          <span style="width:7px; height:7px; border-radius:50%; background:#eab308;"></span> Online
         </span>
         <span id="fn-user-badge" style="font-size:0.85rem; font-weight:600; color:#475569;">Trader</span>
         <button class="fn-btn-green" onclick="openDepositSection()">+ Deposit Funds</button>
@@ -776,8 +776,8 @@
         </div>
 
         <div class="fn-promo-box">
-          <strong>GFT Promo: 50% OFF</strong>
-          <p style="color:#065f46; font-size:0.78rem; margin-top:4px;">Code: <strong>firstGFT</strong> / <strong>CYBERMONDAY50</strong> • 5% Daily / 10% Max Loss • 8% P1 / 5% P2 Target.</p>
+          <strong>FUNDEDTRADES Promo: 50% OFF</strong>
+          <p style="color:#713f12; font-size:0.78rem; margin-top:4px;">Code: <strong>firstGFT</strong> / <strong>CYBERMONDAY50</strong> • 5% Daily / 10% Max Loss • 8% P1 / 5% P2 Target.</p>
         </div>
       </aside>
 
@@ -987,11 +987,11 @@
               <button class="fn-btn-soft" onclick="returnToMainDashboard()">Back to Dashboard</button>
             </div>
 
-            <div style="background:#ecfdf5; border:1px dashed var(--primary); padding:14px; border-radius:10px; margin-bottom:18px; max-width:520px;">
+            <div style="background:#fefce8; border:1px dashed #eab308; padding:14px; border-radius:10px; margin-bottom:18px; max-width:520px;">
               <small style="color:#475569; font-weight:600;">Official USDT (TRC20) Deposit Wallet:</small>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
                 <strong id="dash-wallet" style="color:#0f172a; word-break:break-all;">TYourOfficialTRC20WalletAddressHere</strong>
-                <button class="fn-copy" style="background:#d1fae5; color:#047857;" type="button" onclick="copyText('dash-wallet')">Copy</button>
+                <button class="fn-pill active" type="button" onclick="copyText('dash-wallet')">Copy</button>
               </div>
             </div>
 
@@ -1018,7 +1018,7 @@
                 <input type="text" id="dep-note" class="fn-input" placeholder="e.g. Deposit for $10,000 Challenge" />
               </div>
               <button class="fn-btn-green" style="padding:12px 24px; font-size:0.92rem;" onclick="submitUserDeposit()">Submit Deposit</button>
-              <p id="dep-msg" style="color:var(--primary-hover); font-size:0.88rem; margin-top:12px; font-weight:700;"></p>
+              <p id="dep-msg" style="color:#a16207; font-size:0.88rem; margin-top:12px; font-weight:700;"></p>
             </div>
           </div>
         </div>
@@ -1036,7 +1036,7 @@
       </main>
 
       <aside class="fn-right-col">
-        <div class="fn-widget-card" style="border-left: 4px solid #10b981;">
+        <div class="fn-widget-card" style="border-left: 4px solid #eab308;">
           <div style="font-weight:700; font-size:0.92rem; margin-bottom:6px;">Quick Deposit Box</div>
           <p style="font-size:0.8rem; color:var(--dash-muted); margin-bottom:12px;">Fund your account anytime and notify admin immediately.</p>
           <button class="fn-btn-green" style="width:100%;" onclick="openDepositSection()">Open Deposit Form</button>
@@ -1045,7 +1045,7 @@
         <div class="fn-widget-card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <span style="font-weight:700; font-size:0.88rem;">Live Calendar</span>
-            <span id="sidebar-cal-month" style="font-size:0.75rem; font-weight:700; color:var(--primary-hover);"></span>
+            <span id="sidebar-cal-month" style="font-size:0.75rem; font-weight:700; color:#a16207;"></span>
           </div>
           <div class="fn-week-strip" id="sidebar-live-week"></div>
         </div>
@@ -1119,876 +1119,6 @@
         const fee = m.prices[sz];
         return `
           <tr>
-            <td><strong>$${sz.toLocaleString()}</strong></td>
-            <td style="color:#059669; font-weight:700;">$${p1Target} (8%)</td>
+            <td><strong>$${sz.toLocaleString()}</strong></td> <td style="color:#059669; font-weight:700;">$${p1Target} (8%)</td>
             <td style="color:#047857; font-weight:700;">${p2Target === "N/A" ? "N/A" : "$" + p2Target + " (5%)"}</td>
-            <td style="color:#dc2626; font-weight:700;">$${dailyLoss} (5%)</td>
-            <td style="color:#dc2626; font-weight:700;">$${maxLoss} (10%)</td>
-            <td><strong>$${fee}</strong></td>
-            <td><button class="fn-btn-primary" onclick="pickChallengeFromWindow('${modelKey}', ${sz})">Select Account</button></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function pickChallengeFromWindow(modelKey, size) {
-      currentModel = modelKey;
-      currentSize = size;
-      renderTable();
-      openCheckoutView("view-challenge-window");
-    }
-
-    function startOnlineTracking(email) {
-      if (!email) return;
-      if (presenceTimer) clearInterval(presenceTimer);
-
-      const pingOnline = () => {
-        fetch(`${GOOGLE_APPS_SCRIPT_URL}?action=updatePresence&email=${encodeURIComponent(email)}&status=Online`).catch(() => {});
-      };
-      pingOnline();
-      presenceTimer = setInterval(pingOnline, 30000);
-    }
-
-    function markUserOffline() {
-      if (!currentUser || !currentUser.email) return;
-      const offlineUrl = `${GOOGLE_APPS_SCRIPT_URL}?action=updatePresence&email=${encodeURIComponent(currentUser.email)}&status=Offline`;
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(offlineUrl);
-      } else {
-        fetch(offlineUrl, { keepalive: true }).catch(() => {});
-      }
-    }
-
-    window.addEventListener("beforeunload", markUserOffline);
-
-    const RULE_DETAILS = {
-      profit_target: {
-        title: "Phase 1 (8%) & Phase 2 (5%) Profit Target",
-        summary: "Complete 8% profit target in Phase 1 and 5% in Phase 2 across every account size.",
-        bullets: [
-          "Phase 1 Profit Target is 8% of the initial account balance.",
-          "Phase 2 Profit Target is 5% of the account balance.",
-          "Payout / Withdrawal and Certificate options remain locked until the profit target is achieved and the account passes."
-        ]
-      },
-      daily_dd: {
-        title: "5% Daily Loss & 10% Account Max Loss Rule",
-        summary: "Strict risk limits apply to every account without exception.",
-        bullets: [
-          "Maximum Daily Loss is 5% of the initial/starting balance.",
-          "Maximum Overall Account Loss is 10% of the initial account balance.",
-          "If daily loss exceeds 5% or overall loss exceeds 10%, the account is automatically Breached and trading is disabled."
-        ]
-      },
-      payout_lock: {
-        title: "Payout & Certificate Lock Policy",
-        summary: "Withdrawals, payouts, and certificates unlock only after completing profit targets and passing evaluation.",
-        bullets: [
-          "While the profit target is incomplete, Withdrawal / Payout is locked.",
-          "Certificates are generated and unlocked only once the challenge phase is passed."
-        ]
-      }
-    };
-
-    function openRuleView(key) {
-      const r = RULE_DETAILS[key];
-      if (!r) return;
-      document.getElementById("rule-page-title").innerText = r.title;
-      document.getElementById("rule-page-summary").innerText = r.summary;
-      document.getElementById("rule-page-bullets").innerHTML = r.bullets.map(b =>
-        `<div style="background:#070c0a; border:1px solid var(--border); padding:16px 20px; border-radius:12px;">${b}</div>`
-      ).join("");
-      switchView("view-rule");
-    }
-
-    function initDynamicPayouts() {
-      const promoOffers = ["$17 From $5K", "$49 From $10K", "$69 From $50K", "$99 Promo Offer", "50% OFF Today"];
-      const now = new Date();
-      document.getElementById("today-payout-amount").innerText = promoOffers[now.getDate() % promoOffers.length];
-      document.getElementById("today-date-label").innerText = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-      renderLiveCalendars(now);
-    }
-
-    function renderLiveCalendars(now) {
-      const monthLabel = now.toLocaleDateString("en-US", { month: "short", year: "numeric" });
-      const sidebarMonth = document.getElementById("sidebar-cal-month");
-      const calHeading = document.getElementById("cal-month-heading");
-      if (sidebarMonth) sidebarMonth.innerText = monthLabel;
-      if (calHeading) calHeading.innerText = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-
-      const dayNames = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-      const weekEl = document.getElementById("sidebar-live-week");
-      if (weekEl) {
-        const startOfWeek = new Date(now);
-        startOfWeek.setDate(now.getDate() - now.getDay());
-        let html = "";
-        for (let i = 0; i < 7; i++) {
-          const d = new Date(startOfWeek);
-          d.setDate(startOfWeek.getDate() + i);
-          const isToday = d.toDateString() === now.toDateString();
-          html += `<div class="fn-day ${isToday ? "today" : ""}">${dayNames[d.getDay()]}<br>${d.getDate()}</div>`;
-        }
-        weekEl.innerHTML = html;
-      }
-
-      const fullCal = document.getElementById("full-live-calendar");
-      if (fullCal) {
-        const year = now.getFullYear();
-        const month = now.getMonth();
-        const firstDayIdx = new Date(year, month, 1).getDay();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        let cells = dayNames.map(dn => `<div style="font-size:0.75rem; font-weight:800; color:#64748b; padding:6px;">${dn}</div>`).join("");
-        for (let b = 0; b < firstDayIdx; b++) {
-          cells += `<div></div>`;
-        }
-        for (let day = 1; day <= daysInMonth; day++) {
-          const isToday = day === now.getDate();
-          cells += `
-            <div style="padding:10px 4px; border-radius:10px; border:1px solid ${isToday ? "#10b981" : "#e2e8f0"}; background:${isToday ? "#10b981" : "#f8fafc"}; color:${isToday ? "#05110d" : "#0f172a"}; font-weight:700; font-size:0.85rem;">
-              ${day}
-              <div style="font-size:0.65rem; opacity:0.85;">${isToday ? "TODAY" : "Live"}</div>
-            </div>
-          `;
-        }
-        fullCal.innerHTML = cells;
-      }
-    }
-
-    const MODELS = {
-      goat2step: {
-        name: "2-Step GOAT",
-        prices: { 5000: 17, 10000: 49, 25000: 64, 50000: 95, 100000: 99, 200000: 289 },
-        hasPhase2: true,
-        rows: [
-          ["Profit Target", "8%", "5%", "Unlimited"],
-          ["Maximum Daily Loss", "5%", "5%", "5%"],
-          ["Maximum Overall Loss", "10%", "10%", "10%"],
-          ["Minimum Trading Days", "2 Days", "2 Days", "None"],
-          ["Trading Period", "Unlimited", "Unlimited", "Unlimited"],
-          ["Profit Split & Refund", "Up to 100% Split", "100% Fee Refund", "Rewards in 2 Days"],
-          ["Leverage", "1:100", "1:100", "1:100"]
-        ]
-      },
-      goat1step: {
-        name: "1-Step Model",
-        prices: { 5000: 29, 10000: 55, 25000: 79, 50000: 119, 100000: 149, 200000: 329 },
-        hasPhase2: false,
-        rows: [
-          ["Profit Target", "8%", "-", "Unlimited"],
-          ["Maximum Daily Loss", "5%", "-", "5%"],
-          ["Maximum Overall Loss", "10%", "-", "10%"],
-          ["Minimum Trading Days", "2 Days", "-", "None"],
-          ["Trading Period", "Unlimited", "-", "Unlimited"],
-          ["Profit Split & Refund", "Up to 100% Split", "-", "Rewards in 2 Days"],
-          ["Leverage", "1:100", "-", "1:100"]
-        ]
-      },
-      instant_hero: {
-        name: "Instant HERO",
-        prices: { 5000: 39, 10000: 59, 25000: 132, 50000: 196, 100000: 299, 200000: 447 },
-        hasPhase2: false,
-        rows: [
-          ["Profit Target", "8%", "-", "Unlimited"],
-          ["Maximum Daily Loss", "5%", "-", "5%"],
-          ["Maximum Overall Loss", "10%", "-", "10%"],
-          ["Minimum Trading Days", "0 Days", "-", "None"],
-          ["Trading Period", "Unlimited", "-", "Unlimited"],
-          ["Profit Split & Speed", "Up to 100% Split", "-", "Rewards in 2 Days"],
-          ["Leverage", "1:100", "-", "1:100"]
-        ]
-      }
-    };
-
-    let currentModel = "goat2step";
-    let currentSize = 10000;
-
-    function renderTable() {
-      const m = MODELS[currentModel];
-      document.getElementById("col-p2").style.display = m.hasPhase2 ? "table-cell" : "none";
-      document.getElementById("table-body").innerHTML = m.rows.map(r => `
-        <tr>
-          <td>${r[0]}</td>
-          <td class="highlight-val">${r[1]}</td>
-          ${m.hasPhase2 ? `<td>${r[2]}</td>` : ""}
-          <td>${r[3]}</td>
-        </tr>
-      `).join("");
-      const price = m.prices[currentSize];
-      document.getElementById("selected-summary").innerText = `${m.name} / $${currentSize.toLocaleString()}`;
-      document.getElementById("plan-price").innerHTML = `$${price} <span>/ GFT Promo Fee (100% Refundable)</span>`;
-    }
-
-    function selectModel(modelKey, btn) {
-      currentModel = modelKey;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderTable();
-    }
-
-    function selectSize(size, btn) {
-      currentSize = size;
-      document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderTable();
-    }
-
-    function openAuthView(tab) {
-      switchAuthTab(tab || "signin");
-      switchView("view-auth");
-    }
-
-    function switchAuthTab(tab) {
-      document.getElementById("auth-tab-signin").classList.toggle("active", tab === "signin");
-      document.getElementById("auth-tab-signup").classList.toggle("active", tab === "signup");
-      document.getElementById("signin-form").style.display = tab === "signin" ? "block" : "none";
-      document.getElementById("signup-form").style.display = tab === "signup" ? "block" : "none";
-      document.getElementById("auth-page-title").innerText = tab === "signin" ? "Trader Sign In" : "Create Trader Account";
-      document.getElementById("auth-msg").innerText = "";
-    }
-
-    function normalizeAccountState(rawAcc, fallbackModel, fallbackSize, fallbackOrderId) {
-      const size = Number(rawAcc && rawAcc.planSize ? rawAcc.planSize : fallbackSize) || 10000;
-      const initBal = Number(rawAcc && rawAcc.initial_balance ? rawAcc.initial_balance : size) || size;
-      const bal = Number(rawAcc && rawAcc.balance !== undefined ? String(rawAcc.balance).replace(/[^0-9.-]/g, "") : initBal);
-      const safeBal = isNaN(bal) ? initBal : bal;
-      const modelName = (rawAcc && rawAcc.model) || (rawAcc && rawAcc.plan) || fallbackModel || "2-Step GOAT";
-
-      const now = new Date();
-      const endDate = new Date(now);
-      endDate.setDate(now.getDate() + 13);
-
-      const state = {
-        order_id: (rawAcc && rawAcc.order_id) || fallbackOrderId || ("GFT-" + Math.floor(100000 + Math.random() * 900000)),
-        model: modelName,
-        plan: `${modelName} / $${size.toLocaleString()}`,
-        planSize: size,
-        initialBalance: initBal,
-        balance: safeBal,
-        equity: safeBal,
-        dailyLossUsed: 0,
-        maxLossUsed: Math.max(0, initBal - safeBal),
-        phase: rawAcc && rawAcc.phase ? rawAcc.phase : 1,
-        status: rawAcc && rawAcc.status ? rawAcc.status : "Active",
-        breachReason: "",
-        passed: false,
-        login: (rawAcc && rawAcc.login) || String(Math.floor(30000000 + Math.random() * 69999999)),
-        password: (rawAcc && rawAcc.password) || "Goat@2026",
-        server: (rawAcc && rawAcc.server) || "GoatFunded-Server",
-        cycleText: `Trading Cycle: ${now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} to ${endDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`,
-        trades7d: Array.isArray(rawAcc && rawAcc.trades7d) ? rawAcc.trades7d : []
-      };
-
-      evaluateAccountRules(state);
-      return state;
-    }
-
-    function evaluateAccountRules(acc) {
-      const dailyLimitAmt = acc.initialBalance * 0.05;
-      const maxLimitAmt = acc.initialBalance * 0.10;
-      const p1TargetAmt = acc.initialBalance * 0.08;
-      const p2TargetAmt = acc.initialBalance * 0.05;
-      const netProfit = acc.balance - acc.initialBalance;
-
-      if (acc.dailyLossUsed > dailyLimitAmt) {
-        acc.status = "Breached";
-        acc.breachReason = `Daily Loss exceeded 5% limit ($${dailyLimitAmt.toFixed(2)}). Account breached and disabled.`;
-      } else if (acc.maxLossUsed > maxLimitAmt || netProfit < -maxLimitAmt) {
-        acc.status = "Breached";
-        acc.breachReason = `Account Loss exceeded 10% max loss limit ($${maxLimitAmt.toFixed(2)}). Account breached and disabled.`;
-      } else {
-        acc.breachReason = "";
-        if (acc.phase === 1 && netProfit >= p1TargetAmt) {
-          acc.phase = 2;
-          acc.passed = true;
-          acc.status = "Passed P1 (Phase 2)";
-        } else if (acc.phase === 2 && netProfit >= p2TargetAmt) {
-          acc.passed = true;
-          acc.status = "Funded Ready";
-        } else if (acc.status === "Breached") {
-          acc.status = "Active";
-        }
-      }
-
-      updatePayoutAndCertificateLocks(acc);
-    }
-
-    function updatePayoutAndCertificateLocks(acc) {
-      const unlocked = Boolean(acc && acc.passed && acc.status !== "Breached");
-      const payoutNav = document.getElementById("nav-payout");
-      const certNav = document.getElementById("nav-certificates");
-      const payoutBadge = document.getElementById("badge-payout");
-      const certBadge = document.getElementById("badge-certificates");
-      const btnWithdraw = document.getElementById("btn-withdraw-action");
-      const btnCert = document.getElementById("btn-cert-action");
-      const unlockStatusEl = document.getElementById("det-unlock-status");
-
-      if (unlocked) {
-        payoutNav.classList.remove("locked-nav");
-        certNav.classList.remove("locked-nav");
-        payoutBadge.className = "unlock-pill";
-        payoutBadge.innerText = "UNLOCKED";
-        certBadge.className = "unlock-pill";
-        certBadge.innerText = "UNLOCKED";
-        btnWithdraw.className = "fn-btn-green";
-        btnWithdraw.innerText = "Request Withdrawal / Payout";
-        btnCert.className = "fn-btn-primary";
-        btnCert.innerText = "View Pass Certificate";
-        unlockStatusEl.style.color = "#059669";
-        unlockStatusEl.innerText = "Unlocked (Target Completed)";
-      } else {
-        payoutNav.classList.add("locked-nav");
-        certNav.classList.add("locked-nav");
-        payoutBadge.className = "lock-pill";
-        payoutBadge.innerText = "LOCKED";
-        certBadge.className = "lock-pill";
-        certBadge.innerText = "LOCKED";
-        btnWithdraw.className = "fn-btn-locked";
-        btnWithdraw.innerText = "Withdrawal / Payout (Locked)";
-        btnCert.className = "fn-btn-locked";
-        btnCert.innerText = "Certificate (Locked)";
-        unlockStatusEl.style.color = "#dc2626";
-        unlockStatusEl.innerText = "Locked (Profit Target Incomplete)";
-      }
-    }
-
-    async function handleSignUp() {
-      const name = document.getElementById("reg-name").value.trim();
-      const email = document.getElementById("reg-email").value.trim();
-      const phone = document.getElementById("reg-phone").value.trim();
-      const country = document.getElementById("reg-country").value.trim();
-      const password = document.getElementById("reg-pass").value.trim();
-      const msg = document.getElementById("auth-msg");
-
-      if (!name || !email || !phone || !password) {
-        msg.style.color = "var(--danger)";
-        msg.innerText = "Please fill all fields including Email and Phone Number.";
-        return;
-      }
-
-      msg.style.color = "#34d399";
-      msg.innerText = "Creating account & logging you in...";
-
-      try {
-        const url = `${GOOGLE_APPS_SCRIPT_URL}?action=registerUser&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&country=${encodeURIComponent(country)}&password=${encodeURIComponent(password)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data.success) {
-          currentUser = { name: data.name, email: data.email, phone: data.phone };
-          startOnlineTracking(currentUser.email);
-          renderTraderDashboard(currentUser, null);
-        } else {
-          msg.style.color = "var(--danger)";
-          msg.innerText = data.message;
-        }
-      } catch (e) {
-        msg.style.color = "var(--danger)";
-        msg.innerText = "Connection error: Redeploy Apps Script Web App with 'Who has access: Anyone'.";
-      }
-    }
-
-    async function handleSignIn() {
-      const email = document.getElementById("signin-email").value.trim();
-      const password = document.getElementById("signin-pass").value.trim();
-      const msg = document.getElementById("auth-msg");
-
-      if (!email || !password) {
-        msg.style.color = "var(--danger)";
-        msg.innerText = "Enter both email and password.";
-        return;
-      }
-
-      msg.style.color = "#34d399";
-      msg.innerText = "Signing in & updating online status...";
-
-      try {
-        const url = `${GOOGLE_APPS_SCRIPT_URL}?action=loginUser&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data.success) {
-          currentUser = data.user;
-          startOnlineTracking(currentUser.email);
-          const acc = data.account ? normalizeAccountState(data.account) : null;
-          renderTraderDashboard(data.user, acc);
-        } else {
-          msg.style.color = "var(--danger)";
-          msg.innerText = data.message;
-        }
-      } catch (e) {
-        msg.style.color = "var(--danger)";
-        msg.innerText = "Connection error: Redeploy Apps Script Web App with 'Who has access: Anyone'.";
-      }
-    }
-
-    function updateCheckoutSummary() {
-      const m = MODELS[currentModel];
-      const base = m.prices[currentSize];
-      const discountAmt = +(base * (discountPercent / 100)).toFixed(2);
-      const finalAmt = Math.max(1, +(base - discountAmt).toFixed(2));
-
-      document.getElementById("checkout-page-title").innerText = `${m.name} ($${currentSize.toLocaleString()}) Checkout`;
-      document.getElementById("sum-model").innerText = m.name;
-      document.getElementById("sum-size").innerText = `$${currentSize.toLocaleString()}`;
-      document.getElementById("sum-base").innerText = `$${base.toFixed(2)}`;
-      document.getElementById("sum-discount").innerText = `-$${discountAmt.toFixed(2)}`;
-      document.getElementById("sum-final").innerText = `$${finalAmt.toFixed(2)}`;
-      return finalAmt;
-    }
-
-    function openCheckoutView(returnViewId) {
-      checkoutReturnView = returnViewId || "view-landing";
-      discountPercent = 0;
-      document.getElementById("coupon-input").value = "";
-      document.getElementById("coupon-status").innerText = "";
-      document.getElementById("order-msg").innerText = "";
-      if (currentUser) {
-        document.getElementById("order-name").value = currentUser.name || "";
-        document.getElementById("order-email").value = currentUser.email || "";
-        document.getElementById("order-phone").value = currentUser.phone || "";
-      }
-      updateCheckoutSummary();
-      switchView("view-checkout");
-    }
-
-    function applyCoupon() {
-      const code = document.getElementById("coupon-input").value.trim().toUpperCase();
-      const statusEl = document.getElementById("coupon-status");
-      if (code === "FIRSTGFT" || code === "CYBERMONDAY50" || code === "GOAT50") {
-        discountPercent = 50;
-        statusEl.style.color = "var(--success)";
-        statusEl.innerText = `50% GFT discount (${code}) applied!`;
-      } else if (code === "FUNDED10") {
-        discountPercent = 10;
-        statusEl.style.color = "var(--success)";
-        statusEl.innerText = "10% discount applied!";
-      } else if (code === "SAVE5") {
-        discountPercent = 5;
-        statusEl.style.color = "var(--success)";
-        statusEl.innerText = "5% discount applied!";
-      } else {
-        discountPercent = 0;
-        statusEl.style.color = "var(--danger)";
-        statusEl.innerText = "Invalid code. Try firstGFT or CYBERMONDAY50.";
-      }
-      updateCheckoutSummary();
-    }
-
-    function selectPayMethod(type) {
-      selectedPaymentTab = type;
-      document.getElementById("tab-crypto").classList.toggle("active", type === "crypto");
-      document.getElementById("tab-card").classList.toggle("active", type === "card");
-      document.getElementById("crypto-fields").style.display = type === "crypto" ? "block" : "none";
-      document.getElementById("card-fields").style.display = type === "card" ? "block" : "none";
-    }
-
-    async function submitOrderToSheet() {
-      const name = document.getElementById("order-name").value.trim();
-      const email = document.getElementById("order-email").value.trim();
-      const phone = document.getElementById("order-phone").value.trim();
-      const pass = document.getElementById("order-pass").value.trim() || "Trader@123";
-      const msg = document.getElementById("order-msg");
-      const finalPrice = updateCheckoutSummary();
-
-      let method = "";
-      let proof = "";
-
-      if (selectedPaymentTab === "crypto") {
-        method = document.getElementById("crypto-network").value;
-        proof = document.getElementById("order-txid").value.trim();
-        if (!proof) { msg.style.color = "var(--danger)"; msg.innerText = "Enter your Crypto Transaction Hash / TxID."; return; }
-      } else {
-        method = "Card Payment";
-        const cNum = document.getElementById("card-number").value.trim();
-        if (!cNum) { msg.style.color = "var(--danger)"; msg.innerText = "Enter card number."; return; }
-        proof = "CARD-" + cNum.slice(-4);
-      }
-
-      if (!name || !email || !phone) {
-        msg.style.color = "var(--danger)";
-        msg.innerText = "Enter Name, Email, and Phone Number.";
-        return;
-      }
-
-      msg.style.color = "#34d399";
-      msg.innerText = "Allotting your Demo Account from Inventory Pool...";
-
-      const m = MODELS[currentModel];
-      try {
-        if (!currentUser) {
-          await fetch(`${GOOGLE_APPS_SCRIPT_URL}?action=registerUser&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&country=Pakistan&password=${encodeURIComponent(pass)}`);
-        }
-
-        const url = `${GOOGLE_APPS_SCRIPT_URL}?action=buyAccount&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&model=${encodeURIComponent(m.name)}&size=${currentSize}&price=${finalPrice}&method=${encodeURIComponent(method)}&txid=${encodeURIComponent(proof)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (data.success) {
-          currentUser = { name: name, email: email, phone: phone };
-          startOnlineTracking(currentUser.email);
-          const normalized = normalizeAccountState(data.account, m.name, currentSize);
-          renderTraderDashboard(currentUser, normalized);
-        } else {
-          msg.style.color = "var(--danger)";
-          msg.innerText = data.message;
-        }
-      } catch (e) {
-        msg.style.color = "var(--danger)";
-        msg.innerText = "Connection error: Redeploy Apps Script Web App with 'Who has access: Anyone'.";
-      }
-    }
-
-    function formatShortK(amount) {
-      if (amount >= 1000 && amount % 1000 === 0) return "$" + (amount / 1000) + "K";
-      return "$" + amount.toLocaleString();
-    }
-
-    function renderTraderDashboard(user, account) {
-      currentAccount = account;
-      document.getElementById("fn-user-badge").innerText = `${user.name} (${user.email})`;
-
-      const emptyCard = document.getElementById("fn-empty-accounts");
-      const listView = document.getElementById("fn-account-list-view");
-      const detailsView = document.getElementById("fn-account-details-view");
-
-      detailsView.style.display = "none";
-      updatePayoutAndCertificateLocks(currentAccount);
-
-      if (!currentAccount) {
-        listView.style.display = "none";
-        emptyCard.style.display = "block";
-        switchView("view-dashboard");
-        return;
-      }
-
-      emptyCard.style.display = "none";
-      listView.style.display = "block";
-
-      const netProfit = currentAccount.balance - currentAccount.initialBalance;
-      document.getElementById("ref-model-tag").innerText = currentAccount.model;
-      document.getElementById("ref-size-label").innerText = formatShortK(currentAccount.initialBalance);
-      document.getElementById("ref-phase-label").innerText = currentAccount.phase === 2 ? "PHASE 2 VERIFICATION" : "PHASE 1 CHALLENGE";
-      document.getElementById("ref-current-balance").innerText = "$" + currentAccount.balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-      const profitEl = document.getElementById("ref-profit-text");
-      if (netProfit >= 0) {
-        profitEl.className = "ref-profit-pos";
-        profitEl.innerText = `▲ Profit: $${netProfit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      } else {
-        profitEl.className = "ref-profit-neg";
-        profitEl.innerText = `▼ Loss: -$${Math.abs(netProfit).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      }
-
-      document.getElementById("ref-login-id").innerText = currentAccount.login;
-      document.getElementById("ref-status-chip").innerText = currentAccount.status;
-
-      renderAccountDetailsContent();
-      switchView("view-dashboard");
-    }
-
-    function openAccountDetailsView() {
-      if (!currentAccount) return;
-      document.getElementById("fn-account-list-view").style.display = "none";
-      document.getElementById("fn-account-details-view").style.display = "block";
-      switchDetailTab("overview", document.getElementById("dtab-overview"));
-      renderAccountDetailsContent();
-    }
-
-    function backToAccountListView() {
-      document.getElementById("fn-account-details-view").style.display = "none";
-      if (currentAccount) {
-        document.getElementById("fn-account-list-view").style.display = "block";
-      }
-    }
-
-    function renderAccountDetailsContent() {
-      const acc = currentAccount;
-      if (!acc) return;
-
-      const initBal = acc.initialBalance;
-      const netProfit = acc.balance - initBal;
-      const p1Target = initBal * 0.08;
-      const p2Target = initBal * 0.05;
-      const activeTarget = acc.phase === 2 ? p2Target : p1Target;
-      const activeTargetPct = acc.phase === 2 ? "5%" : "8%";
-
-      const dailyLimit = initBal * 0.05;
-      const maxLimit = initBal * 0.10;
-      const dailyRem = Math.max(0, dailyLimit - acc.dailyLossUsed);
-      const maxRem = Math.max(0, maxLimit - acc.maxLossUsed);
-
-      document.getElementById("det-login-id").innerText = acc.login;
-      document.getElementById("det-sub-meta").innerText = `${acc.model} • $${initBal.toLocaleString()} • Order: ${acc.order_id}`;
-      document.getElementById("det-cycle-dates").innerText = acc.cycleText;
-
-      const badge = document.getElementById("det-status-badge");
-      if (acc.status === "Breached") {
-        badge.className = "acc-badge-breached";
-        badge.innerText = "Breached";
-      } else if (acc.passed) {
-        badge.className = "acc-badge-passed";
-        badge.innerText = acc.status;
-      } else {
-        badge.className = "acc-badge-active";
-        badge.innerText = "Active";
-      }
-
-      const alertBox = document.getElementById("det-alert-box");
-      if (acc.status === "Breached") {
-        alertBox.innerHTML = `<div class="breach-banner">ACCOUNT BREACHED: ${acc.breachReason} Trading and payouts are disabled on this account.</div>`;
-      } else if (acc.passed) {
-        alertBox.innerHTML = `<div class="pass-banner">TARGET ACHIEVED: Profit target completed! Payout and Certificate options are now unlocked.</div>`;
-      } else {
-        alertBox.innerHTML = "";
-      }
-
-      document.getElementById("btn-execute-trade").disabled = (acc.status === "Breached");
-
-      document.getElementById("det-target-pct-label").innerText = activeTargetPct;
-      document.getElementById("det-profit-target-amt").innerText = "$" + activeTarget.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const pctOfTarget = activeTarget > 0 ? ((netProfit / activeTarget) * 100).toFixed(1) : "0.0";
-      document.getElementById("det-profit-progress-txt").innerText = `Result: $${netProfit.toFixed(2)} (${pctOfTarget}%)`;
-
-      document.getElementById("det-p2-target-amt").innerText = "$" + p2Target.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById("det-p2-status-txt").innerText = acc.phase >= 2 ? "Active Phase 2" : "Unlocks after 8% Phase 1";
-
-      document.getElementById("det-daily-limit-amt").innerText = "$" + dailyLimit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById("det-daily-rem-txt").innerText = `Remaining: $${dailyRem.toFixed(2)}`;
-
-      document.getElementById("det-max-limit-amt").innerText = "$" + maxLimit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById("det-max-rem-txt").innerText = `Remaining: $${maxRem.toFixed(2)}`;
-
-      document.getElementById("det-phase-val").innerText = acc.phase === 2 ? "Phase 2 (Target 5%)" : "Phase 1 (Target 8%)";
-      document.getElementById("det-daily-used-val").innerText = `$${acc.dailyLossUsed.toFixed(2)} (${((acc.dailyLossUsed / initBal) * 100).toFixed(2)}%)`;
-      document.getElementById("det-max-used-val").innerText = `$${acc.maxLossUsed.toFixed(2)} (${((acc.maxLossUsed / initBal) * 100).toFixed(2)}%)`;
-
-      const fmtMoney = v => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById("sum-cur-bal").innerText = "$" + acc.balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById("sum-init-bal").innerText = "$" + initBal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById("sum-equity").innerText = "$" + acc.equity.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById("sum-pnl").innerText = fmtMoney(netProfit);
-
-      document.getElementById("plat-login").innerText = acc.login;
-      document.getElementById("plat-pass").innerText = acc.password;
-      document.getElementById("plat-server").innerText = acc.server;
-
-      render7DaysHistory();
-    }
-
-    function executeSimulatedTrade() {
-      const fb = document.getElementById("trade-feedback");
-      if (!currentAccount) {
-        fb.style.color = "#dc2626";
-        fb.innerText = "No active account found.";
-        return;
-      }
-      if (currentAccount.status === "Breached") {
-        fb.style.color = "#dc2626";
-        fb.innerText = "Error: This account is already Breached. Trades cannot be executed.";
-        return;
-      }
-
-      const pnlRaw = parseFloat(document.getElementById("trade-pnl").value);
-      if (isNaN(pnlRaw)) {
-        fb.style.color = "#dc2626";
-        fb.innerText = "Please enter a valid Profit/Loss amount (e.g. 500 or -2600).";
-        return;
-      }
-
-      const symbol = document.getElementById("trade-symbol").value;
-      const side = document.getElementById("trade-side").value;
-      const lots = parseFloat(document.getElementById("trade-lots").value) || 1.0;
-
-      currentAccount.balance = +(currentAccount.balance + pnlRaw).toFixed(2);
-      currentAccount.equity = currentAccount.balance;
-
-      if (pnlRaw < 0) {
-        const lossAmt = Math.abs(pnlRaw);
-        currentAccount.dailyLossUsed = +(currentAccount.dailyLossUsed + lossAmt).toFixed(2);
-      }
-      currentAccount.maxLossUsed = Math.max(0, +(currentAccount.initialBalance - currentAccount.balance).toFixed(2));
-
-      const now = new Date();
-      currentAccount.trades7d.unshift({
-        date: now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
-        timestamp: now.getTime(),
-        symbol: symbol,
-        side: side,
-        lots: lots.toFixed(2),
-        pnl: pnlRaw,
-        balanceAfter: currentAccount.balance
-      });
-
-      evaluateAccountRules(currentAccount);
-      renderTraderDashboard(currentUser, currentAccount);
-      document.getElementById("fn-account-list-view").style.display = "none";
-      document.getElementById("fn-account-details-view").style.display = "block";
-
-      const fbAfter = document.getElementById("trade-feedback");
-      if (currentAccount.status === "Breached") {
-        fbAfter.style.color = "#dc2626";
-        fbAfter.innerText = "ERROR: Account Breached! " + currentAccount.breachReason;
-      } else {
-        fbAfter.style.color = "#059669";
-        fbAfter.innerText = `Trade recorded (${symbol} ${side} ${lots.toFixed(2)} lots, ${pnlRaw >= 0 ? "+" : ""}$${pnlRaw.toFixed(2)}). Added to 7-Days History.`;
-      }
-      document.getElementById("trade-pnl").value = "";
-    }
-
-    function render7DaysHistory() {
-      const tbody = document.getElementById("history-7d-tbody");
-      if (!tbody) return;
-      const acc = currentAccount;
-      if (!acc || !acc.trades7d || acc.trades7d.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">No trades executed yet. Execute a trade in Overview to populate 7-days history.</td></tr>`;
-        return;
-      }
-
-      const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
-      const recentTrades = acc.trades7d.filter(t => !t.timestamp || t.timestamp >= sevenDaysAgo);
-
-      tbody.innerHTML = recentTrades.map(t => {
-        const pnlColor = t.pnl >= 0 ? "#059669" : "#dc2626";
-        const pnlStr = (t.pnl >= 0 ? "+$" : "-$") + Math.abs(t.pnl).toFixed(2);
-        return `
-          <tr>
-            <td>${t.date}</td>
-            <td><strong>${t.symbol}</strong></td>
-            <td>${t.side}</td>
-            <td>${t.lots}</td>
-            <td style="color:${pnlColor}; font-weight:700;">${pnlStr}</td>
-            <td>$${Number(t.balanceAfter).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function switchDetailTab(tabName, el) {
-      document.querySelectorAll(".detail-tab").forEach(t => t.classList.remove("active"));
-      if (el) el.classList.add("active");
-      document.getElementById("dsec-overview").style.display = tabName === "overview" ? "block" : "none";
-      document.getElementById("dsec-calendar").style.display = tabName === "calendar" ? "block" : "none";
-      document.getElementById("dsec-history").style.display = tabName === "history" ? "block" : "none";
-      document.getElementById("dsec-platform").style.display = tabName === "platform" ? "block" : "none";
-      if (tabName === "history") render7DaysHistory();
-      if (tabName === "calendar") renderLiveCalendars(new Date());
-    }
-
-    function handleLockedMenuClick(label, el) {
-      if (!currentAccount || !currentAccount.passed || currentAccount.status === "Breached") {
-        alert(`${label} is LOCKED until your account profit target is completed and passed.`);
-        return;
-      }
-      switchFnSection("other", el);
-    }
-
-    function handleWithdrawalClick() {
-      if (!currentAccount || !currentAccount.passed || currentAccount.status === "Breached") {
-        alert("Withdrawal / Payout is LOCKED until the account profit target is completed and passed.");
-        return;
-      }
-      alert("Profit target completed! Withdrawal request initialized.");
-    }
-
-    function handleCertificateClick() {
-      if (!currentAccount || !currentAccount.passed || currentAccount.status === "Breached") {
-        alert("Certificate is LOCKED until the account is passed.");
-        return;
-      }
-      alert("Congratulations! Your Challenge Pass Certificate is unlocked.");
-    }
-
-    function switchAssetTab(tabName, el) {
-      document.querySelectorAll(".fn-subtab").forEach(s => s.classList.remove("active"));
-      if (el) el.classList.add("active");
-    }
-
-    function filterAccountsByStatus(statusName, el) {
-      document.querySelectorAll(".fn-filter-bar .fn-pill").forEach(p => p.classList.remove("active"));
-      if (el) el.classList.add("active");
-    }
-
-    function switchFnSection(sec, el) {
-      document.querySelectorAll(".fn-nav-item").forEach(i => i.classList.remove("active"));
-      if (el) el.classList.add("active");
-
-      document.getElementById("fn-sec-accounts").style.display = sec === "accounts" ? "block" : "none";
-      document.getElementById("fn-sec-deposit").style.display = sec === "deposit" ? "block" : "none";
-      document.getElementById("fn-sec-other").style.display = (sec !== "accounts" && sec !== "deposit") ? "block" : "none";
-
-      if (sec === "accounts") {
-        backToAccountListView();
-      } else if (sec !== "deposit" && el) {
-        const titleText = el.querySelector("span") ? el.querySelector("span").innerText : el.innerText;
-        document.getElementById("fn-other-title").innerText = titleText;
-        document.getElementById("fn-other-desc").innerText = `Viewing ${titleText} for ${currentUser ? currentUser.email : "your trader account"}. Use "Back to Dashboard" anytime to return to your main dashboard.`;
-      }
-    }
-
-    function openDepositSection() {
-      const depNav = document.getElementById("nav-deposit");
-      switchFnSection("deposit", depNav);
-    }
-
-    async function submitUserDeposit() {
-      const amount = document.getElementById("dep-amount").value.trim();
-      const method = document.getElementById("dep-method").value;
-      const txid = document.getElementById("dep-txid").value.trim();
-      const note = document.getElementById("dep-note").value.trim();
-      const msg = document.getElementById("dep-msg");
-
-      if (!amount || !txid) {
-        msg.style.color = "var(--danger)";
-        msg.innerText = "Please enter Deposit Amount and Transaction ID / Proof.";
-        return;
-      }
-
-      msg.style.color = "var(--primary-hover)";
-      msg.innerText = "Submitting deposit to Admin Sheet...";
-
-      const name = currentUser ? currentUser.name : "Trader";
-      const email = currentUser ? currentUser.email : "";
-      const phone = currentUser ? currentUser.phone : "";
-
-      try {
-        const url = `${GOOGLE_APPS_SCRIPT_URL}?action=submitDeposit&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&amount=${encodeURIComponent(amount)}&method=${encodeURIComponent(method)}&txid=${encodeURIComponent(txid)}&note=${encodeURIComponent(note)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data.success) {
-          msg.style.color = "#15803d";
-          msg.innerText = `Deposit Submitted! (ID: ${data.depositId}). Admin has been notified.`;
-          document.getElementById("dep-amount").value = "";
-          document.getElementById("dep-txid").value = "";
-          document.getElementById("dep-note").value = "";
-        }
-      } catch (e) {
-        msg.style.color = "var(--danger)";
-        msg.innerText = "Error submitting deposit.";
-      }
-    }
-
-    function runQuickCalc(type) {
-      const out = document.getElementById("calc-output");
-      if (type === "margin") out.innerHTML = "<strong>Margin Calc (1:100):</strong> 1.00 Lot EURUSD = $1,000 Margin Required.";
-      if (type === "pnl") out.innerHTML = "<strong>Profit/Loss:</strong> 50 Pips on 1.00 Lot Standard = $500.00.";
-      if (type === "lot") out.innerHTML = "<strong>1% Risk on $10,000:</strong> $100 Max Risk = 0.50 Lots (20 pip SL).";
-      if (type === "swap") out.innerHTML = "<strong>Swap Rates:</strong> Raw spread swap-free accounts available on request.";
-    }
-
-    function logoutTrader() {
-      if (presenceTimer) clearInterval(presenceTimer);
-      markUserOffline();
-      currentUser = null;
-      currentAccount = null;
-      switchView("view-landing");
-    }
-
-    function copyText(id) {
-      const txt = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(txt);
-      alert("Copied: " + txt);
-    }
-
-    renderTable();
-    initDynamicPayouts();
-  </script>
-</body>
-</html>
+            <td style="color:#dc2626; font-weight:700;">$${dailyLoss} (5\%)</td> <td style="color:#dc2626; font-weight:700;">$${maxLoss} (10
